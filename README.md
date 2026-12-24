@@ -129,8 +129,8 @@ new ones, update alt text and captions, and update the credits file.
 3. Import the repository into Vercel.
 4. Framework preset: Next.js. Build command: `npm run build`.
 5. Add the environment variables in Vercel project settings.
-6. Add `majesticrentals.com.np` in Vercel and configure DNS as instructed.
-7. Verify HTTPS, the apex-domain canonical and the `www` → apex redirect.
+6. Add `majesticrentals.com.np` and `www.majesticrentals.com.np` in Vercel and configure DNS as instructed.
+7. Verify HTTPS and that the apex domain redirects to `https://www.majesticrentals.com.np` (the canonical host).
 8. Open `/robots.txt` and `/sitemap.xml` on the production domain.
 9. Submit the sitemap in Google Search Console after launch.
 

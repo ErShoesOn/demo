@@ -42,7 +42,7 @@ export type SiteConfig = {
 export const siteConfig: SiteConfig = {
   name: "Majestic Rentals",
   legalName: "Majestic Rentals",
-  url: "https://majesticrentals.com.np",
+  url: "https://www.majesticrentals.com.np",
   tagline: "Premium professionally-driven car rentals across Nepal",
   description:
     "Majestic Rentals arranges premium professionally-driven car rentals, EV rentals, airport transfers and private travel across Nepal. Based in Kathmandu, serving travellers nationwide. Send an inquiry for availability and a quotation.",
@@ -57,7 +57,10 @@ export const siteConfig: SiteConfig = {
     hours: "",
   },
   social: [
-    { label: "Google", href: "https://share.google/75TOP5BCysHz0GBxD" },
+    {
+      label: "Google",
+      href: "https://share.google/JD1NWPVo8eccFhNhk",
+    },
     { label: "Facebook", href: "https://www.facebook.com/MajesticRentalsNepal" },
   ],
   allowIndexing: true,

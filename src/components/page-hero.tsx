@@ -29,7 +29,7 @@ export function PageHero({
     <section className="relative overflow-hidden bg-navy-950 text-white">
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(194,146,53,0.18),transparent_42%)]"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(252,79,1,0.18),transparent_42%)]"
       />
       <div aria-hidden="true" className="pattern-grid absolute inset-0 opacity-40" />
       <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20">

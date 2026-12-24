@@ -5,34 +5,23 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  MapPin,
+  ShieldCheck,
+  Star,
 } from "lucide-react";
-import { ButtonLink } from "@/components/button-link";
-import {
-  ArticleCard,
-  DestinationCard,
-  PackageCard,
-  ServiceCard,
-  VehicleCard,
-} from "@/components/cards";
-import { CheckList } from "@/components/check-list";
+import { PackageCard, ServiceCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
+import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { JsonLd } from "@/components/json-ld";
+import { QuickInquiryCard } from "@/components/quick-inquiry-card";
 import { SectionHeading } from "@/components/section-heading";
-import { articles } from "@/data/blog";
-import { destinations } from "@/data/destinations";
 import { homepageFaqs } from "@/data/faqs";
 import { tourPackages } from "@/data/packages";
 import { services } from "@/data/services";
-import {
-  siteConfig,
-  whatsappHref,
-} from "@/data/site";
-import { vehicleCategories } from "@/data/vehicles";
-import {
-  faqSchema,
-  howToSchema,
-} from "@/lib/schema";import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/data/site";
+import { faqSchema, howToSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Majestic Rentals | professionally-Driven Car Rentals in Nepal",
@@ -65,10 +54,6 @@ const pillars = [
   },
 ];
 
-const latestArticles = [...articles]
-  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-  .slice(0, 3);
-
 const steps = [
   {
     number: "01",
@@ -92,96 +77,123 @@ const steps = [
   },
 ];
 
-const whatsappUrl = whatsappHref() ?? "https://wa.me/9779801085455";
-
 export default function HomePage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-navy-950 text-white">
-        <Image
-          src="/images/hero-road.jpg"
-          alt="A highway winding through green hills in Nepal"
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-center opacity-80"
-        />
+      <section className="hero-sky relative isolate overflow-hidden">
+        <h1 className="sr-only">
+          Private, professionally-driven car rentals across Nepal
+        </h1>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/25"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40"
-        />
-        <div
-          aria-hidden="true"
-          className="pattern-grid absolute inset-0 opacity-40"
-        />
+          className="absolute inset-y-0 right-0 hidden w-[62%] lg:block"
+        >
+          <Image
+            src="/images/hero-road.jpg"
+            alt=""
+            fill
+            sizes="62vw"
+            className="object-cover object-center opacity-75"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F0F8FF] via-[#F0F8FF]/90 to-[#F0F8FF]/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#F0F8FF]/75 via-transparent to-[#F0F8FF]/40" />
+        </div>
 
-        <div className="relative mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-7xl flex-col justify-end px-5 pb-12 pt-20 sm:px-8 sm:pb-16 lg:min-h-[43rem] lg:justify-center lg:pb-20">
-          <div className="max-w-3xl animate-rise">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-200 backdrop-blur-sm">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-gold-300"
-                aria-hidden="true"
-              />
-              Kathmandu · Nationwide Nepal on request
-            </p>
-            <h1 className="mt-6 text-balance text-4xl font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-              Premium car rental in Nepal, with a professional professionally.
-            </h1>
-            <p className="mt-6 max-w-2xl text-pretty text-base leading-7 text-navy-100/85 sm:text-lg sm:leading-8">
-              Private vehicles for airport transfers, city travel, business
-              itineraries and journeys across Nepal. Tell us the plan; we confirm
-              the vehicle, the route and a clear written quotation.
-            </p>
+        <div className="relative mx-auto max-w-7xl px-5 pb-8 pt-6 sm:px-8 lg:pb-10 lg:pt-8">
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,600px)_minmax(0,450px)] lg:justify-between">
+            <QuickInquiryCard />
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <ButtonLink
-                href={whatsappUrl}
-                variant="gold"
-                size="lg"
-                className="animate-rise-delay bg-[#1f9d55] text-white hover:bg-[#188247]"
-              >
-                Book Now on WhatsApp
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </ButtonLink>
+            <div className="mx-auto w-full max-w-[450px] pt-2">
+              <p className="text-center text-[1.35rem] font-bold text-[#143A77]">
+                Why Travel with Majestic Rentals?
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {[
+                  {
+                    title: "Written Quotations",
+                    text: "Know the route, vehicle and included terms upfront.",
+                  },
+                  {
+                    title: "Kathmandu and Beyond",
+                    text: "Private intercity travel across Nepal on request.",
+                  },
+                  {
+                    title: "Professional Drivers",
+                    text: "Every vehicle is arranged with a professional driver.",
+                  },
+                  {
+                    title: "Verified Reviews Only",
+                    text: "We do not publish invented ratings or testimonials.",
+                  },
+                ].map(({ title, text }) => (
+                  <li
+                    key={title}
+                    className="flex items-start gap-3 rounded-[10px] border border-white/90 bg-white/75 px-4 py-3 shadow-[0_6px_18px_-12px_rgba(20,58,119,0.45)] backdrop-blur-[3px]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#10B768] text-[13px] font-bold leading-none text-white shadow-[0_5px_12px_rgba(16,183,104,0.24)]"
+                    >
+                      ✓
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold text-[#143A77]">{title}</p>
+                      <p className="mt-0.5 text-xs leading-5 text-[#5B6472]">
+                        {text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className="mt-4 text-xs leading-5 text-navy-200">
-              Inquiry only. A request is not a confirmed booking; availability
-              and the final price are confirmed by our team.
-            </p>
           </div>
 
-          <div className="mt-10 grid overflow-hidden rounded-2xl border border-white/10 bg-navy-950/55 backdrop-blur-sm sm:grid-cols-3 sm:divide-x sm:divide-white/10">
+          <div className="mt-5 grid divide-y divide-[#e3edf5] overflow-hidden rounded-lg border border-[#dbe8f2] bg-gradient-to-r from-white via-[#f9fcff] to-[#f3f9ff] shadow-[0_10px_28px_rgba(26,72,108,0.08)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {[
-              ["Driver included", "No self-drive option"],
-              ["Clear quotations", "Inclusions stated in writing"],
-              ["Nationwide on request", "Kathmandu-based team"],
-            ].map(([title, text]) => (
-              <div key={title} className="px-5 py-4">
-                <p className="text-sm font-bold text-white">{title}</p>
-                <p className="mt-1 text-xs text-navy-200">{text}</p>
-              </div>
+              {
+                icon: ShieldCheck,
+                title: "Book worry-free!",
+                text: "Written quotation before confirmation",
+                href: "/contact#inquiry",
+              },
+              {
+                icon: MapPin,
+                title: "Kathmandu & beyond",
+                text: "Nationwide Nepal on request",
+                href: "/destinations",
+              },
+              {
+                icon: Star,
+                title: "Honest reviews",
+                text: "Verified reviews only",
+                href: "/reviews",
+              },
+            ].map(({ icon: Icon, title, text, href }) => (
+              <Link
+                key={title}
+                href={href}
+                className="flex min-h-[74px] items-center justify-center gap-3 px-4 py-3 text-left transition-colors hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3476E1]"
+              >
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e5f8ed] text-[#10B768]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="flex flex-col leading-tight">
+                  <strong className="text-[0.95rem] font-bold text-[#102a43]">
+                    {title}
+                  </strong>
+                  <span className="mt-1 text-xs font-medium text-[#60758a]">
+                    {text}
+                  </span>
+                </span>
+              </Link>
             ))}
           </div>
-
-          <p className="mt-4 text-[11px] leading-5 text-navy-300">
-            Illustrative photograph: Prithvi Highway, Nepal — not a fleet
-            vehicle.{" "}
-            <Link
-              href="/photography-credits"
-              className="underline decoration-white/30 underline-offset-2 hover:text-white"
-            >
-              Photography credit
-            </Link>
-            .
-          </p>
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <GoogleReviewsSection />
+
+      <section className="bg-white pb-16 sm:pb-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div>
@@ -282,75 +294,6 @@ export default function HomePage() {
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              eyebrow="Our fleet"
-              title="Vehicle categories, confirmed for your dates."
-              description="We publish categories rather than a live inventory. The exact make, model and condition are confirmed with your quotation, based on your route, passengers and luggage."
-            />
-            <Link
-              href="/fleet"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-navy-200 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
-            >
-              Explore the fleet
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {vehicleCategories.map((category) => (
-              <VehicleCard key={category.slug} category={category} />
-            ))}
-          </div>
-          <p className="mt-6 max-w-3xl text-xs leading-6 text-slate-500">
-            Vehicle illustrations are category descriptions, not photographs of
-            a confirmed fleet. We do not guarantee a specific model until
-            availability is confirmed in writing.
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-navy-950 py-16 text-white sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              tone="dark"
-              eyebrow="Destinations"
-              title="Where would you like to go?"
-              description="Practical destination notes for travellers heading beyond Kathmandu, with the transport questions worth settling before you confirm a route."
-            />
-            <Link
-              href="/destinations"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
-            >
-              All destinations
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {destinations.map((destination) => (
-              <DestinationCard
-                key={destination.slug}
-                destination={destination}
-              />
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-navy-200">
-            <Link
-              href="/routes"
-              className="inline-flex items-center gap-1.5 font-semibold text-gold-300 hover:text-gold-200"
-            >
-              Read the route guides
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-            <span className="text-xs text-navy-300">
-              Destination information is general guidance. Conditions can change.
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <SectionHeading
               eyebrow="How it works"
@@ -408,88 +351,12 @@ export default function HomePage() {
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <div>
-              <SectionHeading
-                eyebrow="Our approach"
-                title="Premium, without the invented claims."
-                description="A polished website is not a substitute for a clear promise. We keep the claims modest, the process transparent and the decisions with you."
-              />
-              <CheckList
-                className="mt-8"
-                items={[
-                  "professionally-driven only — we do not offer self-drive rentals.",
-                  "Vehicle categories, not a pretend live inventory.",
-                  "Written quotations before any booking is confirmed.",
-                  "Verified reviews only. We do not invent testimonials or ratings.",
-                ]}
-              />
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="/about" variant="secondary" size="md">
-                  About Majestic Rentals
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </ButtonLink>
-                <ButtonLink href="/reviews" variant="ghost" size="md">
-                  Read our review policy
-                </ButtonLink>
-              </div>
-            </div>
-
-            <figure className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-navy-100 shadow-soft">
-                <Image
-                  src="/images/boudhanath-stupa.jpg"
-                  alt="Boudhanath Stupa in Kathmandu"
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-navy-950/40 via-transparent to-transparent"
-                />
-              </div>
-              <figcaption className="mt-3 text-[11px] leading-5 text-slate-500">
-                Boudhanath Stupa, Kathmandu. Photo: Nabin K. Sapkota, CC BY-SA
-                4.0, via Wikimedia Commons. Illustrative travel photography.
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              eyebrow="Travel guides"
-              title="Useful reading before you commit to a route."
-              description="Practical guidance on vehicles, airport arrivals, road journeys and EV travel in Nepal. Written for planning, with sources where conditions can change."
-            />
-            <Link
-              href="/travel-guides"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-navy-200 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
-            >
-              All travel guides
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {latestArticles.map((article) => (
-              <ArticleCard key={article.slug} article={article} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div>
               <SectionHeading
                 eyebrow="Questions"
                 title="The answers that matter before you inquire."
-                description="A few common questions about availability, professionallys, quotations and how a request becomes a booking."
+                description="A few common questions about availability, drivers, quotations and how a request becomes a booking."
               />
               <div className="mt-8 rounded-2xl border border-navy-100 bg-navy-50/70 p-5">
                 <p className="text-sm font-bold text-navy-950">

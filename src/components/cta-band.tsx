@@ -24,7 +24,7 @@ export function CtaBand({
         <div className="relative overflow-hidden rounded-3xl bg-navy-950 px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-14">
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(194,146,53,0.22),transparent_40%)]"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(252,79,1,0.22),transparent_40%)]"
           />
           <div
             aria-hidden="true"

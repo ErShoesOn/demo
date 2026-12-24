@@ -106,7 +106,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
               Explore
             </h2>
             <ul className="mt-5 space-y-3 text-sm">
@@ -124,7 +124,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
               Services
             </h2>
             <ul className="mt-5 space-y-3 text-sm">
@@ -142,7 +142,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
               Company
             </h2>
             <ul className="mt-5 space-y-3 text-sm">

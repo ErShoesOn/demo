@@ -26,7 +26,7 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={`mb-3 text-xs font-bold uppercase tracking-[0.22em] ${
-            isDark ? "text-gold-300" : "text-gold-700"
+            isDark ? "text-gold-300" : "text-navy-600"
           }`}
         >
           {eyebrow}

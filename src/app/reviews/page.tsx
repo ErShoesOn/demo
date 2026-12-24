@@ -7,14 +7,14 @@ import { JsonLd } from "@/components/json-ld";
 import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
-import { reviewsNote, testimonials } from "@/data/testimonials";
+import { googleReviewsProfile, reviewsNote, testimonials } from "@/data/testimonials";
 import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Reviews and Customer Feedback",
   description:
-    "Read the Majestic Rentals review policy. We publish only feedback we can verify and have permission to share, and we do not display invented reviews or ratings.",
+    "Read verified Google reviews of Majestic Rentals and our review policy. We publish only genuine feedback and never invent names, quotes, ratings or dates.",
   path: "/reviews",
 });
 
@@ -24,43 +24,82 @@ export default function ReviewsPage() {
       <PageHero
         eyebrow="Reviews"
         title="Genuine feedback, published honestly."
-        description="We would rather show you an empty page than a wall of invented testimonials. This page explains what we publish, what we do not, and how verified feedback will appear as it is collected."
+        description="Genuine feedback from our official Google Business Profile, reproduced as published. Below are our review policy and the verified reviews we display."
         crumbs={[{ label: "Reviews" }]}
         actions={
-          <ButtonLink href="/contact" variant="gold" size="lg">
-            Contact our team
+          <a
+            href={googleReviewsProfile.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-[#FF7A3D] to-[#FC4F01] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_22px_-8px_rgba(252,79,1,0.55)] transition-transform hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#143A77] focus-visible:ring-offset-2"
+          >
+            {googleReviewsProfile.rating.toFixed(1)} on Google (
+            {googleReviewsProfile.count} reviews)
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </ButtonLink>
+          </a>
         }
       />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           {testimonials.length > 0 ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {testimonials.map((testimonial) => (
-                <article
-                  key={`${testimonial.name}-${testimonial.date}`}
-                  className="rounded-2xl border border-navy-100 bg-white p-6 shadow-card"
+            <>
+              <p className="mx-auto mb-8 max-w-2xl text-center text-sm leading-7 text-slate-600">
+                {reviewsNote}{" "}
+                <a
+                  href={googleReviewsProfile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#0867b2] underline underline-offset-2 hover:text-[#064e87]"
                 >
-                  <div className="flex items-center gap-1 text-gold-500" aria-hidden="true">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <Star key={index} className="h-4 w-4 fill-current" />
-                    ))}
-                  </div>
-                  <blockquote className="mt-4 text-sm leading-7 text-slate-700">
-                    “{testimonial.quote}”
-                  </blockquote>
-                  <footer className="mt-5 border-t border-navy-100 pt-4 text-xs text-slate-500">
-                    <p className="font-bold text-navy-950">{testimonial.name}</p>
-                    <p className="mt-0.5">
-                      {testimonial.location} · {testimonial.date}
-                      {testimonial.source ? ` · ${testimonial.source}` : ""}
-                    </p>
-                  </footer>
-                </article>
-              ))}
-            </div>
+                  Read all {googleReviewsProfile.count} reviews on Google
+                </a>
+                .
+              </p>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {testimonials.map((testimonial) => (
+                  <article
+                    key={`${testimonial.name}-${testimonial.date}`}
+                    className="relative overflow-hidden rounded-2xl border border-navy-100 bg-white p-6 shadow-card"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#3476E1] to-[#FC4F01]"
+                    />
+                    <div
+                      className="flex items-center gap-1 text-[#f5b400]"
+                      aria-label={`${testimonial.rating.toFixed(1)} out of 5 stars`}
+                    >
+                      {Array.from({ length: testimonial.rating }).map(
+                        (_, index) => (
+                          <Star
+                            key={index}
+                            className="h-4 w-4 fill-current"
+                            aria-hidden="true"
+                          />
+                        ),
+                      )}
+                      <span className="ml-1.5 text-xs font-semibold text-slate-500">
+                        {testimonial.rating.toFixed(1)}
+                      </span>
+                    </div>
+                    <blockquote className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-700">
+                      “{testimonial.quote}”
+                    </blockquote>
+                    <footer className="mt-5 border-t border-navy-100 pt-4 text-xs text-slate-500">
+                      <p className="font-bold text-navy-950">
+                        {testimonial.name}
+                      </p>
+                      <p className="mt-0.5">
+                        {[testimonial.location, testimonial.date, testimonial.source]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                    </footer>
+                  </article>
+                ))}
+              </div>
+            </>
           ) : (
             <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
               <div>
