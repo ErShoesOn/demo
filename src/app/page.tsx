@@ -193,9 +193,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <GoogleReviewsSection />
-
-<section className="overflow-hidden bg-white py-16 sm:py-20">
+<section className="overflow-hidden border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-700">
@@ -291,6 +289,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+
+      <GoogleReviewsSection />
 
       <section className="border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">

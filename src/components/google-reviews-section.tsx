@@ -146,7 +146,7 @@ export function GoogleReviewsSection() {
     "absolute top-1/2 z-10 inline-flex h-[42px] w-[42px] -translate-y-1/2 items-center justify-center rounded-full border border-[#d6e3ee] bg-white/95 text-[#143A77] shadow-[0_8px_20px_rgba(31,67,96,0.16)] opacity-90 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3476E1] focus-visible:ring-offset-2";
 
   return (
-    <section className="overflow-hidden bg-[#E5F2FF] py-16 sm:py-20">
+    <section className="overflow-hidden bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-8">
         <div className="mx-auto max-w-[720px] text-center">
           <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#102a43] sm:text-[2rem]">
