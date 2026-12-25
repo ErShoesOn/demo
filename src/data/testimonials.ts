@@ -13,19 +13,29 @@ export type Testimonial = {
  *
  * Do not add invented names, quotes, ratings or dates. Every entry below is a
  * public 5-star review copied verbatim from Majestic Rentals' official Google
- * Business Profile (https://share.google/JD1NWPVo8eccFhNhk), checked on
- * 24 December 2026. Relative dates reflect how Google displayed them at that
- * time; keep the original source link with each entry.
+ * Business Profile (https://share.google/JD1NWPVo8eccFhNhk). Review texts were
+ * checked on 24 December 2026; profile review count was updated to 43 per owner
+ * update (review texts for newly added reviews not yet provided/verified here).
  */
 export const googleReviewsProfile = {
   rating: 5.0,
-  count: 41,
+  count: 43,
   url: "https://share.google/JD1NWPVo8eccFhNhk",
 } as const;
 
 const googleSource = googleReviewsProfile.url;
 
 export const testimonials: Testimonial[] = [
+  {
+    // Displayed English translation of the original Nepali review (Google "Translated by Google").
+    name: "Samir Pokhrel",
+    quote:
+      "One of the best car rental experiences I've ever had. Everything from the prompt customer service to the pick-up and drop-off process was beyond expectations. The car was as clean as new and very comfortable for long trips. Great value for money and the team is very reliable.",
+    date: "15 hours ago",
+    rating: 5,
+    source: "Google",
+    sourceUrl: googleSource,
+  },
   {
     name: "Sujan Neupane",
     quote:
