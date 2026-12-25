@@ -1,91 +1,82 @@
 import type { Metadata } from "next";
-import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ButtonLink } from "@/components/button-link";
+import { ContactEnquiryForm } from "@/components/contact-enquiry-form";
 import { JsonLd } from "@/components/json-ld";
 import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { services } from "@/data/services";
 import {
   emailHref,
   hasPublicContactDetails,
   phoneHref,
   siteConfig,
 } from "@/data/site";
-import {
-  breadcrumbSchema,
-  howToSchema,
-} from "@/lib/schema";
+import { vehicleCategories } from "@/data/vehicles";
+import { breadcrumbSchema, howToSchema } from "@/lib/schema";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 const WHATSAPP_NUMBER = "9779801085455";
 
-function buildWhatsAppUrl(inquiry: {
-  name?: string;
-  phone?: string;
-  email?: string;
-  service?: string;
-  travelDate?: string;
-  passengers?: string;
-  pickup?: string;
-  destination?: string;
-  message?: string;
-}): string {
-  const bodyParts: string[] = [];
-  bodyParts.push("Hello Majestic Rentals, I would like to inquire about a professionally-driven rental.");
-  bodyParts.push("");
-  if (inquiry.name) bodyParts.push(`Name: ${inquiry.name}`);
-  if (inquiry.phone) bodyParts.push(`Phone: ${inquiry.phone}`);
-  if (inquiry.email) bodyParts.push(`Email: ${inquiry.email}`);
-  if (inquiry.service) bodyParts.push(`Service: ${inquiry.service}`);
-  if (inquiry.travelDate) bodyParts.push(`Travel Date: ${inquiry.travelDate}`);
-  if (inquiry.passengers) bodyParts.push(`Passengers: ${inquiry.passengers}`);
-  if (inquiry.pickup) bodyParts.push(`Pickup: ${inquiry.pickup}`);
-  if (inquiry.destination) bodyParts.push(`Destination: ${inquiry.destination}`);
-  if (inquiry.message) bodyParts.push(`Message: ${inquiry.message}`);
-  bodyParts.push("");
-  bodyParts.push("Please check availability and send a written quotation.");
-
-  const body = encodeURIComponent(bodyParts.join("\n"));
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${body}`;
+function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Majestic Rentals",
+  title: "Contact",
   description:
-    "Contact Majestic Rentals for professionally-driven car rentals in Nepal. Message us on WhatsApp for availability and a written quotation.",
+    "Send an enquiry to Majestic Rentals for chauffeur-driven car rental in Nepal. Share your trip details and we will follow up on WhatsApp with availability and a written quotation.",
   path: "/contact",
 });
+
+const contactPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": absoluteUrl("/contact#webpage"),
+  url: absoluteUrl("/contact"),
+  name: "Contact Majestic Rentals",
+  description:
+    "Send an enquiry to Majestic Rentals for chauffeur-driven car rental, airport transfer, and private travel in Nepal.",
+  isPartOf: { "@id": absoluteUrl("/#website") },
+  about: { "@id": absoluteUrl("/#localbusiness") },
+};
 
 export default function ContactPage() {
   const phone = phoneHref();
   const email = emailHref();
+  const whatsappUrl = buildWhatsAppUrl(
+    "Hello Majestic Rentals, I would like to inquire about a professionally-driven rental.\n\nTravel date:\nPickup location:\nDestination:\nPassengers:\nLuggage:\n\nPlease check availability and send a quotation.",
+  );
 
-  const contactPageSchema = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    name: "Contact Majestic Rentals",
-    url: absoluteUrl("/contact"),
-    description:
-      "Contact information for Majestic Rentals, a professionally-driven car rental service based in Kathmandu, Nepal.",
-    about: { "@id": `${siteConfig.url}/#organization` },
-  };
-
-  const whatsappUrl = buildWhatsAppUrl({});
+  const serviceOptions = services.map((service) => ({
+    value: service.name,
+    label: service.name,
+  }));
+  const vehicleOptions = vehicleCategories.map((category) => ({
+    value: category.name,
+    label: category.name,
+  }));
 
   return (
     <>
       <PageHero
         eyebrow="Contact"
-        title="Tell us where you need to go."
-        description="Message us on WhatsApp. Share your dates, pickup point, destination, passengers and luggage, and we will confirm availability and a written quotation."
-        crumbs={[{ label: "Contact" }]}
+        title="Send your enquiry. We are available 24x7."
+        description="Share your travel details and we will follow up on WhatsApp with availability and a written quotation. Every journey is professionally driven and confirmed in writing before it is finalised."
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Contact" },
+        ]}
+        image={{
+          src: "/images/kathmandu-durbar-square.jpg",
+          alt: "Kathmandu Durbar Square, a common starting point for travel in Nepal",
+          caption:
+            "Illustrative image: Kathmandu Durbar Square. Photography credited on our photography credits page.",
+        }}
         actions={
           <>
-            <ButtonLink
-              href={whatsappUrl}
-              variant="gold"
-              size="lg"
-            >
+            <ButtonLink href={whatsappUrl} variant="gold" size="lg">
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               Message on WhatsApp
             </ButtonLink>
@@ -99,58 +90,29 @@ export default function ContactPage() {
         }
       />
 
-      <section className="bg-white py-16 sm:py-20">
+      <section id="inquiry" className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
+          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
             <div>
               <SectionHeading
-                eyebrow="WhatsApp"
-                title="Send your inquiry on WhatsApp or call +977 9801085455."
-                description="Tap the button below to open a WhatsApp chat with our team. Your inquiry details will be pre-filled — just add your travel dates, pickup point, destination, passenger count and luggage, then send."
+                eyebrow="Enquiry form"
+                title="Tell us about your trip."
+                description="Fill in the details below and submit. Your enquiry will open in WhatsApp with the information ready to send."
               />
-              <div className="mt-8 flex flex-col gap-3">
-                <ButtonLink
-                  href={whatsappUrl}
-                  variant="gold"
-                  size="lg"
-                  className="w-full sm:w-auto"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Open WhatsApp Chat
-                </ButtonLink>
-                <p className="text-xs leading-5 text-slate-500">
-                  Opens WhatsApp with your inquiry pre-filled. Add your travel
-                  details and send.
-                </p>
+
+              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-2 text-sm font-semibold text-green-800">
+                <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-600" />
+                </span>
+                Available 24/7 for enquiries and trip support
               </div>
 
-              <div className="mt-12 rounded-3xl border border-navy-100 bg-white p-5 shadow-card sm:p-8">
-                <SectionHeading
-                  eyebrow="What to share"
-                  title="Details that help us reply faster."
-                  description=""
-                  align="left"
+              <div className="mt-8 rounded-3xl border border-navy-100 bg-white p-5 shadow-card sm:p-8">
+                <ContactEnquiryForm
+                  serviceOptions={serviceOptions}
+                  vehicleOptions={vehicleOptions}
                 />
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {[
-                    "Travel date(s)",
-                    "Pickup location (hotel, home, airport)",
-                    "Destination",
-                    "Number of passengers",
-                    "Luggage count and sizes",
-                    "Any special requirements",
-                  ].map((item, index) => (
-                    <div
-                      key={item}
-                      className="flex items-start gap-2 text-sm leading-6 text-slate-600"
-                    >
-                      <span className="shrink-0 text-gold-700">
-                        {index + 1}.
-                      </span>
-                      {item}
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
 
@@ -160,8 +122,8 @@ export default function ContactPage() {
                   Contact our team
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
-                  Direct contact details are published when they are verified.
-                  WhatsApp is available now.
+                  Send your enquiry any time. We are available 24x7 to assist
+                  with bookings, availability checks, and travel questions.
                 </p>
 
                 <div className="mt-5 space-y-3 text-sm">
@@ -217,20 +179,19 @@ export default function ContactPage() {
                       </p>
                     </div>
                   </div>
-                  {siteConfig.contact.hours ? (
-                    <div className="flex items-start gap-3 rounded-xl border border-navy-200 bg-white px-4 py-3">
-                      <Clock
-                        className="mt-0.5 h-4 w-4 shrink-0 text-gold-700"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <p className="font-semibold text-navy-950">Hours</p>
-                        <p className="mt-0.5 text-xs leading-5 text-slate-500">
-                          {siteConfig.contact.hours}
-                        </p>
-                      </div>
+                  <div className="flex items-start gap-3 rounded-xl border border-navy-200 bg-white px-4 py-3">
+                    <Clock
+                      className="mt-0.5 h-4 w-4 shrink-0 text-gold-700"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="font-semibold text-navy-950">Availability</p>
+                      <p className="mt-0.5 text-xs leading-5 text-slate-500">
+                        We are available 24x7 for enquiries, booking support,
+                        and trip coordination.
+                      </p>
                     </div>
-                  ) : null}
+                  </div>
                 </div>
 
                 {!hasPublicContactDetails() ? (
@@ -288,7 +249,7 @@ export default function ContactPage() {
                 </h2>
                 <ol className="mt-5 space-y-4">
                   {[
-                    "Send us your dates, route and group details on WhatsApp.",
+                    "Send your travel details using the enquiry form.",
                     "We check vehicle and driver availability for your route.",
                     "You receive a written quotation with the vehicle category, inclusions and price.",
                     "Confirm in writing, and your journey is arranged.",
@@ -308,23 +269,7 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <div className="rounded-3xl border border-navy-100 bg-white p-6 shadow-card sm:p-7">
-                <div className="flex items-start gap-3">
-                  <ShieldCheck
-                    className="mt-0.5 h-5 w-5 shrink-0 text-gold-700"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h2 className="text-sm font-bold text-navy-950">
-                      professionally-driven only
-                    </h2>
-                    <p className="mt-1.5 text-sm leading-6 text-slate-600">
-                      Every Majestic Rentals vehicle is provided with a driver.
-                      We do not offer self-drive rentals.
-                    </p>
-                  </div>
-                </div>
-              </div>
+
             </aside>
           </div>
         </div>
@@ -343,8 +288,8 @@ export default function ContactPage() {
                 Is a driver always included?
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Yes. Majestic Rentals is professionally-driven only. We do not offer
-                self-drive rentals.
+                Yes. Majestic Rentals is professionally driven only. We do not
+                offer self-drive rentals.
               </p>
             </div>
             <div className="rounded-2xl border border-navy-100 bg-white p-5">
@@ -362,8 +307,8 @@ export default function ContactPage() {
                 Is a message a confirmed booking?
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                No. Starting a WhatsApp chat starts the process. Availability
-                and terms are confirmed in writing before anything is finalised.
+                No. Sending an enquiry starts the process. Availability and
+                terms are confirmed in writing before anything is finalised.
               </p>
             </div>
           </div>
@@ -371,36 +316,36 @@ export default function ContactPage() {
       </section>
 
       <JsonLd
-        data={[contactPageSchema, howToSchema({
-          name: "How to contact Majestic Rentals",
-          description:
-            "Message on WhatsApp to check availability and receive a written quotation.",
-          steps: [
-            {
-              title: "Message on WhatsApp",
-              text:
-                "Click 'Message on WhatsApp' to open a chat with your travel dates, pickup point, destination and group details pre-filled.",
-            },
-            {
-              title: "We check availability",
-              text:
-                "Our team reviews your route and vehicle options for your dates and confirms what can be arranged.",
-            },
-            {
-              title: "Receive a quotation",
-              text:
-                "You get a written quotation with the vehicle category, inclusions and price before anything is confirmed.",
-            },
-            {
-              title: "Confirm your journey",
-              text:
-                "Accept the quotation in writing and we confirm the arrangement with you.",
-            },
-          ],
-        }), breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact" },
-        ])]}
+        data={[
+          contactPageSchema,
+          howToSchema({
+            name: "How to contact Majestic Rentals",
+            description:
+              "Send an enquiry to check availability and receive a written quotation.",
+            steps: [
+              {
+                title: "Send your enquiry",
+                text: "Fill in the enquiry form with your travel date, pickup point, destination, and group details.",
+              },
+              {
+                title: "We check availability",
+                text: "Our team reviews your route and vehicle options for your dates and confirms what can be arranged.",
+              },
+              {
+                title: "Receive a quotation",
+                text: "You get a written quotation with the vehicle category, inclusions and price before anything is confirmed.",
+              },
+              {
+                title: "Confirm your journey",
+                text: "Accept the quotation in writing and we confirm the arrangement with you.",
+              },
+            ],
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+        ]}
       />
     </>
   );

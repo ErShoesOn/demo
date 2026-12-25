@@ -57,11 +57,12 @@ export function SiteHeader() {
             aria-label="Majestic Rentals — home"
           >
             <Image
-              src="/images/logo.svg"
+              src="/images/main-logo.png"
               alt="Majestic Rentals — premium professionally-driven car rentals in Nepal"
-              width={120}
-              height={38}
+              width={1280}
+              height={360}
               className="block h-12 w-auto object-contain"
+              priority
             />
           </Link>
 

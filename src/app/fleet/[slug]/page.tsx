@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Luggage, Users } from "lucide-react";
@@ -56,7 +57,7 @@ export default async function VehicleCategoryPage({ params }: PageProps) {
   return (
     <>
       <PageHero
-        eyebrow="Vehicle category"
+        eyebrow="Our Fleet"
         title={category.name}
         description={category.summary}
         crumbs={[
@@ -64,8 +65,8 @@ export default async function VehicleCategoryPage({ params }: PageProps) {
           { label: category.name },
         ]}
         actions={
-          <ButtonLink href="/contact#inquiry" variant="gold" size="lg">
-            Request this category
+          <ButtonLink href="/contact" variant="gold" size="lg">
+            Enquire about this vehicle
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </ButtonLink>
         }
@@ -75,6 +76,21 @@ export default async function VehicleCategoryPage({ params }: PageProps) {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
             <div>
+              {category.image ? (
+                <div className="mb-8 overflow-hidden rounded-3xl border border-navy-100 bg-navy-50">
+                  <div className="relative aspect-[16/10]">
+                    <Image
+                      src={category.image}
+                      alt={category.imageAlt || category.name}
+                      fill
+                      sizes="(min-width: 1024px) 60vw, 100vw"
+                      className="object-cover"
+                      priority
+                    />
+                  </div>
+
+                </div>
+              ) : null}
               <div className="space-y-5 text-base leading-8 text-slate-600">
                 {category.intro.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>

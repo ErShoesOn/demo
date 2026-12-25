@@ -3,23 +3,23 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   MapPin,
   ShieldCheck,
   Star,
 } from "lucide-react";
-import { PackageCard, ServiceCard } from "@/components/cards";
+import { PackageCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
 import { GoogleReviewsSection } from "@/components/google-reviews-section";
+import { FleetMarquee } from "@/components/fleet-marquee";
 import { JsonLd } from "@/components/json-ld";
 import { QuickInquiryCard } from "@/components/quick-inquiry-card";
 import { SectionHeading } from "@/components/section-heading";
 import { homepageFaqs } from "@/data/faqs";
 import { tourPackages } from "@/data/packages";
-import { services } from "@/data/services";
 import { siteConfig } from "@/data/site";
+import { vehicleCategories } from "@/data/vehicles";
 import { faqSchema, howToSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -30,52 +30,32 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const pillars = [
-  {
-    image: "/images/pillar-chauffeur.svg",
-    imageAlt: "Professional chauffeur driving a luxury car through Kathmandu streets, Nepal",
-    imageCaption: "Chauffeur-driven car service in Kathmandu, Nepal.",
-    title: "Chauffeur-Driven Only",
-    text: "Every vehicle is arranged with a driver. We do not offer self-drive rentals.",
-  },
-  {
-    image: "/images/pillar-quotation.svg",
-    imageAlt: "Written quotation document with pen on desk, professional car rental paperwork",
-    imageCaption: "Written quotation with clear terms.",
-    title: "A Written Quotation",
-    text: "You receive the route, vehicle category, inclusions and price before anything is confirmed.",
-  },
-  {
-    image: "/images/pillar-kathmandu.svg",
-    imageAlt: "Kathmandu valley landscape with mountains and temples, Nepal travel destination",
-    imageCaption: "Kathmandu and beyond — intercity travel across Nepal.",
-    title: "Kathmandu and Beyond",
-    text: "City travel, airport transfers and selected intercity journeys across Nepal on request.",
-  },
-];
-
 const steps = [
   {
     number: "01",
-    title: "Send the details",
-    text: "Share your dates, pickup point, destination, passengers and luggage. If plans are still forming, tell us what you know.",
+    title: "Select City & Travel Date",
+    text: "Choose your pickup city, travel date, and time that suits your plan.",
+    icon: "location",
   },
   {
     number: "02",
-    title: "We check availability",
-    text: "Our team reviews the route and vehicle options for your dates. We tell you honestly if something is not practical.",
+    title: "Choose Car",
+    text: "Select the vehicle category that fits your route, passengers, and luggage.",
+    icon: "car",
   },
   {
     number: "03",
-    title: "Receive a quotation",
-    text: "You get a written quotation with the vehicle category, inclusions and any conditions that apply.",
+    title: "Verify Yourself",
+    text: "Share your contact and trip details so we can confirm the request.",
+    icon: "verify",
   },
   {
     number: "04",
-    title: "Confirm in writing",
-    text: "Your journey is confirmed only after you accept the quotation and we confirm the arrangement with you.",
+    title: "Make Payment",
+    text: "Review the quotation and confirm your booking with the agreed payment.",
+    icon: "payment",
   },
-];
+] as const;
 
 export default function HomePage() {
   return (
@@ -103,7 +83,7 @@ export default function HomePage() {
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,600px)_minmax(0,450px)] lg:justify-between">
             <QuickInquiryCard />
 
-            <div className="mx-auto w-full max-w-[450px] pt-2">
+            <div className="group mx-auto w-full max-w-[450px] pt-2 transition-transform duration-300 ease-out hover:-translate-y-1">
               <p className="text-center text-[1.35rem] font-bold text-[#143A77]">
                 Why Travel with Majestic Rentals?
               </p>
@@ -125,10 +105,11 @@ export default function HomePage() {
                     title: "Verified Reviews Only",
                     text: "We do not publish invented ratings or testimonials.",
                   },
-                ].map(({ title, text }) => (
+                ].map(({ title, text }, index) => (
                   <li
                     key={title}
-                    className="flex items-start gap-3 rounded-[10px] border border-white/90 bg-white/75 px-4 py-3 shadow-[0_6px_18px_-12px_rgba(20,58,119,0.45)] backdrop-blur-[3px]"
+                    className="flex items-start gap-3 rounded-[10px] border border-white/90 bg-white/75 px-4 py-3 shadow-[0_6px_18px_-12px_rgba(20,58,119,0.45)] backdrop-blur-[3px] transition-all duration-500 ease-out group-hover:translate-x-2 group-hover:shadow-[0_10px_24px_-10px_rgba(20,58,119,0.35)]"
+                    style={{ transitionDelay: `${index * 120}ms` }}
                   >
                     <span
                       aria-hidden="true"
@@ -191,132 +172,121 @@ export default function HomePage() {
         </div>
       </section>
 
-      <GoogleReviewsSection />
-
-      <section className="bg-white pb-16 sm:pb-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-            <div>
-              <SectionHeading
-                eyebrow="A considered way to travel"
-                title="Private transport, planned around your journey."
-                description="Majestic Rentals arranges premium professionally-driven vehicles for travellers who want a calm, reliable way to move through Nepal. We keep the process simple: you share the plan, we check what is genuinely available and you receive a clear quotation."
-              />
-              <div className="mt-9 grid gap-5 sm:grid-cols-3">
-                {pillars.map((pillar) => {
-                  return (
-                    <div
-                      key={pillar.title}
-                      className="rounded-2xl border border-navy-100 bg-white p-5"
-                    >
-                      <figure className="relative aspect-[4/3] overflow-hidden rounded-xl border border-navy-100 mb-4">
-                        <Image
-                          src={pillar.image}
-                          alt={pillar.imageAlt}
-                          fill
-                          sizes="(min-width: 1024px) 28vw, 100vw"
-                          className="object-cover"
-                        />
-                        <figcaption className="absolute bottom-0 left-0 right-0 p-2 bg-black/60 text-[10px] leading-4 text-white text-center">
-                          {pillar.imageCaption}
-                        </figcaption>
-                      </figure>
-                      <h2 className="text-sm font-bold text-navy-950">
-                        {pillar.title}
-                      </h2>
-                      <p className="mt-2 text-sm leading-6 text-slate-600">
-                        {pillar.text}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <aside className="rounded-3xl border border-navy-100 bg-navy-50/70 p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-700">
-                At a glance
-              </p>
-              <dl className="mt-5 space-y-4 text-sm">
-                {[
-                  ["Base", siteConfig.hub],
-                  ["Service model", "professionally-driven rentals only"],
-                  ["Booking", "Inquiry-led; availability confirmed first"],
-                  ["Fleet", "Vehicle categories confirmed per request"],
-                  ["Coverage", "Kathmandu and nationwide Nepal on request"],
-                ].map(([label, value]) => (
-                  <div
-                    key={label}
-                    className="flex flex-col gap-0.5 border-b border-navy-200/70 pb-4 last:border-0 last:pb-0"
-                  >
-                    <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-500">
-                      {label}
-                    </dt>
-                    <dd className="font-semibold text-navy-950">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Link
-                href="/about"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 underline decoration-gold-400 decoration-2 underline-offset-4 hover:text-navy-950"
-              >
-                How we work
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              eyebrow="Services"
-              title="One team for the journeys that matter."
-              description="From a single airport pickup to a multi-day itinerary, every service is arranged around the same principle: a private vehicle, a professional driver and a clear quotation."
+              eyebrow="Our fleet"
+              title="Vehicles available for your journey."
+              description="Explore our cars and open a vehicle page for full details before enquiry."
             />
             <Link
-              href="/services"
+              href="/fleet"
               className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-navy-200 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
             >
-              All services
+              View full fleet
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <ServiceCard key={service.slug} service={service} />
-            ))}
-          </div>
+
+          <FleetMarquee vehicles={vehicleCategories} />
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <GoogleReviewsSection />
+
+<section className="overflow-hidden bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-            <SectionHeading
-              eyebrow="How it works"
-              title="From inquiry to confirmed journey."
-              description="No instant checkout and no surprise confirmation. We keep each step explicit so you know exactly what has been agreed."
-            />
-            <ol className="grid gap-5 sm:grid-cols-2">
-              {steps.map((step) => (
-                <li
-                  key={step.number}
-                  className="rounded-2xl border border-navy-100 bg-white p-5"
-                >
-                  <span className="text-xs font-bold tracking-[0.18em] text-gold-700">
-                    {step.number}
-                  </span>
-                  <h3 className="mt-3 text-base font-bold text-navy-950">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {step.text}
-                  </p>
-                </li>
-              ))}
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-700">
+              How it works
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy-950 sm:text-[2rem]">
+              Book your ride in 4 simple steps
+            </h2>
+            <p className="mt-4 text-[15px] leading-7 text-slate-600">
+              From travel details to payment confirmation, the process stays clear and simple.
+            </p>
+          </div>
+
+          <div className="relative mt-14">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1200 220"
+              className="pointer-events-none absolute left-0 top-10 hidden h-[220px] w-full lg:block"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M 60 150 C 160 150, 210 40, 320 60 S 470 170, 600 120 S 760 30, 860 70 S 1020 170, 1140 90"
+                fill="none"
+                stroke="#C9DAEE"
+                strokeWidth="4"
+                strokeDasharray="10 10"
+                strokeLinecap="round"
+              />
+              <circle cx="60" cy="150" r="7" fill="#3476E1" />
+              <circle cx="320" cy="60" r="7" fill="#3476E1" />
+              <circle cx="600" cy="120" r="7" fill="#3476E1" />
+              <circle cx="860" cy="70" r="7" fill="#3476E1" />
+              <circle cx="1140" cy="90" r="7" fill="#FC4F01" />
+              {/* car on path */}
+              <g transform="translate(455 132) rotate(-18)">
+                <rect x="0" y="10" width="46" height="18" rx="4" fill="#FC4F01" />
+                <path d="M8 10 L14 1 H32 L38 10 Z" fill="#FF7A3D" />
+                <rect x="15" y="3" width="7" height="6" rx="1.2" fill="#FFF3EE" />
+                <rect x="24" y="3" width="7" height="6" rx="1.2" fill="#FFF3EE" />
+                <circle cx="11" cy="30" r="5.5" fill="#1f2a44" />
+                <circle cx="11" cy="30" r="2.3" fill="#9fb3d9" />
+                <circle cx="35" cy="30" r="5.5" fill="#1f2a44" />
+                <circle cx="35" cy="30" r="2.3" fill="#9fb3d9" />
+              </g>
+            </svg>
+
+            <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+              {steps.map((step, index) => {
+                const offsets = ["lg:pt-28", "lg:pt-0", "lg:pt-20", "lg:pt-2"];
+                const icons = {
+                  location: (
+                    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" />
+                      <circle cx="12" cy="10" r="2.7" />
+                    </svg>
+                  ),
+                  car: (
+                    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M5 17h-.8A1.2 1.2 0 0 1 3 15.8V13l1.6-4.2A2 2 0 0 1 6.5 7.5h11a2 2 0 0 1 1.9 1.3L21 13v2.8a1.2 1.2 0 0 1-1.2 1.2H19" />
+                      <path d="M7 17a2 2 0 1 0 0 .01V17Zm10 0a2 2 0 1 0 0 .01V17Z" />
+                      <path d="M9 17h6M6.5 12h11" />
+                    </svg>
+                  ),
+                  verify: (
+                    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 3 19 6v5c0 5-3 7.5-7 10-4-2.5-7-5-7-10V6l7-3Z" />
+                      <path d="m9 12 2 2 4-5" />
+                    </svg>
+                  ),
+                  payment: (
+                    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="3" y="6" width="18" height="12" rx="2.5" />
+                      <path d="M3 10h18M7 15h3" />
+                    </svg>
+                  ),
+                } as const;
+                return (
+                  <li key={step.number} className={`relative ${offsets[index] ?? ""}`}>
+                    <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+                      <div className="relative">
+                        <span className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-white text-[#3476E1] shadow-[0_12px_28px_rgba(20,58,119,0.10)] ring-1 ring-[#dbe7f5]">
+                          {icons[step.icon]}
+                        </span>
+                      </div>
+                      <h3 className="mt-6 text-lg font-bold text-navy-950">
+                        {step.title}
+                      </h3>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </div>

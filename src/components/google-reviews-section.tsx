@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef } from "react";
+import { useRef } from "react";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -113,8 +113,9 @@ export function GoogleReviewsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
   const reducedMotionOffset = useRef(0);
+  const reviews = testimonials;
 
-  const stepMarquee = useCallback((direction: -1 | 1) => {
+  const stepMarquee = (direction: -1 | 1) => {
     const track = trackRef.current;
     const group = groupRef.current;
     if (!track || !group) return;
@@ -139,14 +140,14 @@ export function GoogleReviewsSection() {
       (((current + direction * stepTime) % MARQUEE_DURATION_MS) +
         MARQUEE_DURATION_MS) %
       MARQUEE_DURATION_MS;
-  }, []);
+  };
 
   const arrowClass =
     "absolute top-1/2 z-10 inline-flex h-[42px] w-[42px] -translate-y-1/2 items-center justify-center rounded-full border border-[#d6e3ee] bg-white/95 text-[#143A77] shadow-[0_8px_20px_rgba(31,67,96,0.16)] opacity-90 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3476E1] focus-visible:ring-offset-2";
 
   return (
     <section className="overflow-hidden bg-[#E5F2FF] py-16 sm:py-20">
-      <div className="mx-auto max-w-[1680px] px-5 sm:px-10 lg:px-16">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-8">
         <div className="mx-auto max-w-[720px] text-center">
           <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#102a43] sm:text-[2rem]">
             Read our Google reviews
@@ -155,47 +156,46 @@ export function GoogleReviewsSection() {
             Real feedback from travellers who toured Nepal with Majestic Rentals.
           </p>
         </div>
-      </div>
 
-      <div className="review-marquee-wrap relative mt-9">
-        <div className="review-marquee">
-          <div
-            ref={trackRef}
-            className="review-marquee__track"
-            style={{ animationDuration: `${MARQUEE_DURATION_MS}ms` }}
-          >
-            <div ref={groupRef} className="review-marquee__group">
-              {testimonials.map((review) => (
-                <ReviewCard key={review.name} review={review} />
-              ))}
-            </div>
-            <div className="review-marquee__group" aria-hidden="true">
-              {testimonials.map((review) => (
-                <ReviewCard key={`copy-${review.name}`} review={review} />
-              ))}
+        <div className="review-marquee-wrap relative mt-9 mx-auto max-w-[1240px]">
+          <div className="review-marquee">
+            <div
+              ref={trackRef}
+              className="review-marquee__track"
+              style={{ animationDuration: `${MARQUEE_DURATION_MS}ms` }}
+            >
+              <div ref={groupRef} className="review-marquee__group">
+                {reviews.map((review) => (
+                  <ReviewCard key={review.name} review={review} />
+                ))}
+              </div>
+              <div className="review-marquee__group" aria-hidden="true">
+                {reviews.map((review) => (
+                  <ReviewCard key={`copy-${review.name}`} review={review} />
+                ))}
+              </div>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={() => stepMarquee(-1)}
+            aria-label="Previous reviews"
+            className={`${arrowClass} left-2 sm:left-0`}
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => stepMarquee(1)}
+            aria-label="Next reviews"
+            className={`${arrowClass} right-2 sm:right-0`}
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => stepMarquee(-1)}
-          aria-label="Previous reviews"
-          className={`${arrowClass} left-2 sm:left-6`}
-        >
-          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => stepMarquee(1)}
-          aria-label="Next reviews"
-          className={`${arrowClass} right-2 sm:right-6`}
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden="true" />
-        </button>
-      </div>
-
-      <div className="mx-auto mt-8 max-w-[1680px] px-5 sm:px-10 lg:px-16">
+        <div className="mx-auto mt-8 max-w-[1240px]">
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#5a7084]">
           <p>
             More verified reviews on{" "}
@@ -227,6 +227,7 @@ export function GoogleReviewsSection() {
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
+      </div>
       </div>
     </section>
   );

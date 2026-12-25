@@ -13,9 +13,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Fleet: professionally-Driven Vehicle Categories",
+  title: "Our Fleet | Majestic Rentals",
   description:
-    "Browse professionally-driven vehicle categories for Nepal: executive sedan, premium SUV, compact hatchback, premium vehicle and electric vehicle. Availability confirmed on inquiry.",
+    "Explore Majestic Rentals fleet vehicles available with professional drivers in Nepal, including the Dongfeng Nammi Vigo E2 electric vehicle. Availability confirmed on inquiry.",
   path: "/fleet",
 });
 
@@ -24,12 +24,12 @@ export default function FleetPage() {
     <>
       <PageHero
         eyebrow="Our fleet"
-        title="The right vehicle for the road ahead."
-        description="Choose a vehicle category based on your passengers, luggage and route. We confirm the exact vehicle, its condition and availability with your written quotation."
+        title="Vehicles available for your journey."
+        description="Explore our fleet and choose the vehicle that fits your route, passengers, and luggage. Availability and final trip details are confirmed in writing."
         crumbs={[{ label: "Our Fleet" }]}
         actions={
           <>
-            <ButtonLink href="/contact#inquiry" variant="gold" size="lg">
+            <ButtonLink href="/contact" variant="gold" size="lg">
               Check availability
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
@@ -56,9 +56,9 @@ export default function FleetPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <SectionHeading
-              eyebrow="Choosing a category"
-              title="A category is a starting point, not a promise of a model."
-              description="The best vehicle depends on the whole journey, not just the number of seats. These are the details that help us recommend the right option."
+              eyebrow="Choosing a vehicle"
+              title="Choose the vehicle that fits your journey."
+              description="The best vehicle depends on the whole journey, not just the number of seats. These details help us recommend the right option."
             />
             <div className="grid gap-5 sm:grid-cols-2">
               {[

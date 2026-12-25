@@ -68,12 +68,9 @@ export const siteConfig: SiteConfig = {
 
 export const mainNav = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Our Fleet", href: "/fleet" },
   { label: "Services", href: "/services" },
-  { label: "Destinations", href: "/destinations" },
   { label: "Tour Packages", href: "/tour-packages" },
-  { label: "Travel Guides", href: "/travel-guides" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

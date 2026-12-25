@@ -1,12 +1,13 @@
-"use client";
+﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpDown,
   CalendarDays,
   Clock,
   MapPin,
   Navigation,
+  Plus,
 } from "lucide-react";
 import { whatsappHref } from "@/data/site";
 
@@ -21,9 +22,21 @@ const rideTabs: { id: RideType; label: string }[] = [
 ];
 
 const airportTerminals = [
-  "TIA Domestic",
+  "TIA Domestic Terminal",
   "TIA International Terminal",
   "Pokhara Airport",
+] as const;
+
+const hourlyPackages = [
+  "1 Hour",
+  "2 Hours",
+  "3 Hours",
+  "4 Hours",
+  "5 Hours",
+  "6 Hours",
+  "8 Hours",
+  "10 Hours",
+  "12 Hours",
 ] as const;
 
 const hours = Array.from({ length: 12 }, (_, index) =>
@@ -33,10 +46,14 @@ const minutes = ["00", "15", "30", "45"];
 
 const inputClass =
   "peer h-[3.6rem] w-full rounded-r-[10px] border border-[#E4ECF1] bg-white px-3 pt-5 pb-1 text-[15px] font-medium text-[#143A77] outline-none transition-shadow focus:border-[#3476E1] focus:ring-[3px] focus:ring-[#3476E1]/10";
+const selectClass =
+  "h-[3.6rem] w-full appearance-none rounded-r-[10px] border border-[#E4ECF1] bg-white px-3 pt-5 pb-1 text-[15px] font-medium text-[#143A77] outline-none transition-shadow focus:border-[#3476E1] focus:ring-[3px] focus:ring-[#3476E1]/10";
 const iconBoxClass =
   "flex w-11 shrink-0 items-center justify-center rounded-l-[10px] border border-r-0 border-[#E4ECF1] bg-white text-[#3476E1]";
 const floatingLabelClass =
   "pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[14px] text-[#5B6472] transition-all duration-150 peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-[10px] peer-focus:font-semibold peer-focus:text-[#3476E1] peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:font-semibold peer-[:not(:placeholder-shown)]:text-[#3476E1]";
+const selectLabelClass =
+  "pointer-events-none absolute left-3 top-2 text-[10px] font-semibold text-[#3476E1]";
 
 const dateLabelClass =
   "pointer-events-none absolute left-3 top-2 text-[10px] font-semibold text-[#3476E1]";
@@ -44,13 +61,34 @@ const dateLabelClass =
 const timeSelectClass =
   "h-9 min-w-0 flex-1 rounded-[8px] border border-[#e5e7eb] bg-white px-2 text-center text-[15px] font-semibold tabular-nums text-[#1f2937] shadow-[0_1px_2px_rgba(15,23,42,0.05)] outline-none focus:border-[#3476E1] focus:ring-[3px] focus:ring-[#3476E1]/20";
 
+function defaultTimePlusOneHour(): { hour: string; minute: string; period: Period } {
+  const time = new Date(Date.now() + 60 * 60 * 1000);
+  let hour = time.getHours() % 12;
+  if (hour === 0) hour = 12;
+  const mins = time.getMinutes();
+  const snapped = Math.round(mins / 15) * 15;
+  const minute = snapped === 60 ? "00" : String(snapped).padStart(2, "0");
+  const adjusted = new Date(time);
+  if (snapped === 60) adjusted.setHours(adjusted.getHours() + 1);
+  const finalHour24 = adjusted.getHours();
+  let finalHour = finalHour24 % 12;
+  if (finalHour === 0) finalHour = 12;
+  return {
+    hour: String(finalHour).padStart(2, "0"),
+    minute,
+    period: finalHour24 >= 12 ? "PM" : "AM",
+  };
+}
+
 function buildInquiryMessage(input: {
   rideType: RideType;
   tripChoice: TripChoice;
   pickup: string;
   drop: string;
+  stop: string;
   date: string;
   time: string;
+  hourlyPackage: string;
 }): string {
   const serviceLabel =
     input.rideType === "airport"
@@ -67,35 +105,68 @@ function buildInquiryMessage(input: {
     "Hello Majestic Rentals, I would like to request a written quotation.",
     `Service: ${serviceLabel}`,
     `Pickup Location: ${input.pickup.trim() || "To be confirmed"}`,
-    `Drop Location: ${input.drop.trim() || "To be confirmed"}`,
-    `Date of departure: ${input.date || "Flexible"}`,
-    `Time of departure: ${input.time || "Flexible"}`,
-    "Please let me know vehicle availability and the included terms.",
   ];
+
+  if (input.rideType === "hourly") {
+    lines.push(`Package: ${input.hourlyPackage || "To be confirmed"}`);
+  } else {
+    if (input.tripChoice === "round-trip" && input.stop.trim()) {
+      lines.push(`Stop: ${input.stop.trim()}`);
+    }
+    lines.push(`Drop / End Location: ${input.drop.trim() || "To be confirmed"}`);
+  }
+
+  lines.push(`Date of departure: ${input.date || "Flexible"}`);
+  lines.push(`Time of departure: ${input.time || "Flexible"}`);
+  lines.push("Please let me know vehicle availability and the included terms.");
 
   return lines.join("\n");
 }
+
+const defaultDate = () => new Date().toISOString().slice(0, 10);
 
 export function QuickInquiryCard() {
   const [rideType, setRideType] = useState<RideType>("outstation");
   const [tripChoice, setTripChoice] = useState<TripChoice>("one-way");
   const [pickup, setPickup] = useState("");
   const [drop, setDrop] = useState("");
+  const [stop, setStop] = useState("");
+  const [hourlyPackage, setHourlyPackage] = useState("");
   const [date, setDate] = useState("");
   const [hour, setHour] = useState("");
   const [minute, setMinute] = useState("");
   const [period, setPeriod] = useState<Period>("PM");
 
+  useEffect(() => {
+    const id = setTimeout(() => {
+      setDate(defaultDate());
+      const time = defaultTimePlusOneHour();
+      setHour(time.hour);
+      setMinute(time.minute);
+      setPeriod(time.period);
+    }, 0);
+    return () => clearTimeout(id);
+  }, []);
+
   const time = hour && minute ? `${hour}:${minute} ${period}` : "";
   const whatsapp = whatsappHref(
-    buildInquiryMessage({ rideType, tripChoice, pickup, drop, date, time }),
+    buildInquiryMessage({
+      rideType,
+      tripChoice,
+      pickup,
+      drop,
+      stop,
+      date,
+      time,
+      hourlyPackage,
+    }),
   );
 
   const isAirport = rideType === "airport";
+  const isHourly = rideType === "hourly";
+  const isRoundTrip = rideType === "outstation" && tripChoice === "round-trip";
   const airportIsPickup = isAirport && tripChoice === "pickup";
   const airportIsDrop = isAirport && tripChoice === "drop";
-  const selectedTerminal = airportIsPickup ? pickup : drop;
-  const setTerminal = airportIsPickup ? setPickup : setDrop;
 
   const tripOptions =
     rideType === "airport"
@@ -110,16 +181,9 @@ export function QuickInquiryCard() {
 
   const dropLabel = airportIsDrop
     ? "Drop to Airport"
-    : rideType === "hourly"
-      ? "Planned Stops"
+    : isRoundTrip
+      ? "End Location"
       : "Drop Location";
-  const dropPlaceholder = airportIsDrop
-    ? "Select or type an airport"
-    : rideType === "hourly"
-      ? "e.g. Patan, Bhaktapur"
-      : rideType === "airport"
-        ? "e.g. Pokhara"
-        : "e.g. Pokhara";
 
   return (
     <div className="relative mx-auto w-full max-w-[600px] overflow-hidden rounded-[20px] bg-white shadow-[0_14px_38px_-16px_rgba(20,58,119,0.22),0_2px_10px_rgba(20,58,119,0.06)]">
@@ -191,80 +255,147 @@ export function QuickInquiryCard() {
               <MapPin className="h-[18px] w-[18px]" />
             </span>
             <div className="relative flex-1">
-              <input
-                id="quick-pickup"
-                type="text"
-                value={pickup}
-                onChange={(event) => setPickup(event.target.value)}
-                placeholder=" "
-                autoComplete="off"
-                list={airportIsPickup ? "airport-terminals" : undefined}
-                className={inputClass}
-              />
-              <label htmlFor="quick-pickup" className={floatingLabelClass}>
-                {airportIsPickup ? "Pickup from Airport" : "Pickup Location"}
-              </label>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setPickup(drop);
-                setDrop(pickup);
-              }}
-              aria-label="Swap pickup and drop locations"
-              className="ml-2 inline-flex w-10 shrink-0 items-center justify-center rounded-full bg-[#f4f7fa] text-[#3476E1] shadow-[0_2px_6px_rgba(20,58,119,0.12)] transition-transform hover:rotate-180 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3476E1]"
-            >
-              <ArrowUpDown className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="flex items-stretch">
-            <span className={iconBoxClass} aria-hidden="true">
-              <Navigation className="h-[18px] w-[18px]" />
-            </span>
-            <div className="relative flex-1">
-              <input
-                id="quick-drop"
-                type="text"
-                value={drop}
-                onChange={(event) => setDrop(event.target.value)}
-                placeholder=" "
-                title={dropPlaceholder}
-                autoComplete="off"
-                list={airportIsDrop ? "airport-terminals" : undefined}
-                className={inputClass}
-              />
-              <label htmlFor="quick-drop" className={floatingLabelClass}>
-                {dropLabel}
-              </label>
-            </div>
-          </div>
-
-          {isAirport ? (
-            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <span className="mr-0.5 text-[11px] font-semibold text-[#60758a]">
-                {airportIsPickup ? "Airport pickup:" : "Airport drop:"}
-              </span>
-              {airportTerminals.map((terminal) => {
-                const active = selectedTerminal === terminal;
-                return (
-                  <button
-                    key={terminal}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setTerminal(terminal)}
-                    className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3476E1] ${
-                      active
-                        ? "border-[#3476E1] bg-[#3476E1] text-white"
-                        : "border-[#dbe5ef] bg-[#f8fafc] text-[#143A77] hover:border-[#3476E1] hover:bg-[#eef5ff]"
-                    }`}
+              {airportIsPickup ? (
+                <>
+                  <select
+                    id="quick-pickup"
+                    value={pickup}
+                    onChange={(event) => setPickup(event.target.value)}
+                    className={selectClass}
                   >
-                    {terminal}
-                  </button>
-                );
-              })}
+                    <option value="">Select airport</option>
+                    {airportTerminals.map((terminal) => (
+                      <option key={terminal} value={terminal}>
+                        {terminal}
+                      </option>
+                    ))}
+                  </select>
+                  <label htmlFor="quick-pickup" className={selectLabelClass}>
+                    Pickup from Airport
+                  </label>
+                </>
+              ) : (
+                <>
+                  <input
+                    id="quick-pickup"
+                    type="text"
+                    value={pickup}
+                    onChange={(event) => setPickup(event.target.value)}
+                    placeholder=" "
+                    autoComplete="off"
+                    className={inputClass}
+                  />
+                  <label htmlFor="quick-pickup" className={floatingLabelClass}>
+                    Pickup Location
+                  </label>
+                </>
+              )}
+            </div>
+            {!isHourly ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setPickup(drop);
+                  setDrop(pickup);
+                }}
+                aria-label="Swap pickup and drop locations"
+                className="ml-2 inline-flex w-10 shrink-0 items-center justify-center rounded-full bg-[#f4f7fa] text-[#3476E1] shadow-[0_2px_6px_rgba(20,58,119,0.12)] transition-transform hover:rotate-180 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3476E1]"
+              >
+                <ArrowUpDown className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : null}
+          </div>
+
+          {isRoundTrip ? (
+            <div className="flex items-stretch">
+              <span className={iconBoxClass} aria-hidden="true">
+                <Plus className="h-[18px] w-[18px]" />
+              </span>
+              <div className="relative flex-1">
+                <input
+                  id="quick-stop"
+                  type="text"
+                  value={stop}
+                  onChange={(event) => setStop(event.target.value)}
+                  placeholder=" "
+                  autoComplete="off"
+                  className={inputClass}
+                />
+                <label htmlFor="quick-stop" className={floatingLabelClass}>
+                  Add Stop (optional)
+                </label>
+              </div>
             </div>
           ) : null}
+
+          {isHourly ? (
+            <div className="flex items-stretch">
+              <span className={iconBoxClass} aria-hidden="true">
+                <Clock className="h-[18px] w-[18px]" />
+              </span>
+              <div className="relative flex-1">
+                <select
+                  id="quick-package"
+                  value={hourlyPackage}
+                  onChange={(event) => setHourlyPackage(event.target.value)}
+                  className={selectClass}
+                >
+                  <option value="">Select hours</option>
+                  {hourlyPackages.map((pkg) => (
+                    <option key={pkg} value={pkg}>
+                      {pkg}
+                    </option>
+                  ))}
+                </select>
+                <label htmlFor="quick-package" className={selectLabelClass}>
+                  Rental Hours
+                </label>
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-stretch">
+              <span className={iconBoxClass} aria-hidden="true">
+                <Navigation className="h-[18px] w-[18px]" />
+              </span>
+              <div className="relative flex-1">
+                {airportIsDrop ? (
+                  <>
+                    <select
+                      id="quick-drop"
+                      value={drop}
+                      onChange={(event) => setDrop(event.target.value)}
+                      className={selectClass}
+                    >
+                      <option value="">Select airport</option>
+                      {airportTerminals.map((terminal) => (
+                        <option key={terminal} value={terminal}>
+                          {terminal}
+                        </option>
+                      ))}
+                    </select>
+                    <label htmlFor="quick-drop" className={selectLabelClass}>
+                      Drop to Airport
+                    </label>
+                  </>
+                ) : (
+                  <>
+                    <input
+                      id="quick-drop"
+                      type="text"
+                      value={drop}
+                      onChange={(event) => setDrop(event.target.value)}
+                      placeholder=" "
+                      autoComplete="off"
+                      className={inputClass}
+                    />
+                    <label htmlFor="quick-drop" className={floatingLabelClass}>
+                      {dropLabel}
+                    </label>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -364,12 +495,6 @@ export function QuickInquiryCard() {
           ) : null}
         </div>
       </div>
-
-      <datalist id="airport-terminals">
-        {airportTerminals.map((terminal) => (
-          <option key={terminal} value={terminal} />
-        ))}
-      </datalist>
     </div>
   );
 }
