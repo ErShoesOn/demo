@@ -12,6 +12,9 @@ type PageHeroProps = {
     src: string;
     alt: string;
     caption?: string;
+    aspect?: string;
+    fit?: string;
+    cutout?: boolean;
   };
   children?: ReactNode;
 };
@@ -60,19 +63,39 @@ export function PageHero({
           </div>
           {image ? (
             <figure className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 38vw, 100vw"
-                  className="object-cover"
-                />
+              {image.cutout ? (
+                <div className={`relative ${image.aspect ?? "aspect-[4/3]"}`}>
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(52,118,225,0.28),transparent_65%)]"
+                  />
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 38vw, 100vw"
+                    className={image.fit ?? "object-contain object-center"}
+                  />
+                </div>
+              ) : (
                 <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent"
-                />
-              </div>
+                  className={`relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40 ${
+                    image.aspect ?? "aspect-[4/3]"
+                  }`}
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 38vw, 100vw"
+                    className={image.fit ?? "object-cover object-center"}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent"
+                  />
+                </div>
+              )}
               {image.caption ? (
                 <figcaption className="mt-3 text-[11px] leading-5 text-navy-300">
                   {image.caption}

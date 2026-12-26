@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: service.seoDescription,
     path: `/services/${service.slug}`,
     image: service.image,
-    imageAlt: service.imageAlt,
+    imageAlt: service.imageAlt ?? service.name,
   });
 }
 
@@ -63,11 +63,18 @@ export default async function ServicePage({ params }: PageProps) {
           { label: "Services", href: "/services" },
           { label: service.navLabel },
         ]}
-        image={{
-          src: service.image,
-          alt: service.imageAlt,
-          caption: service.imageCaption,
-        }}
+        image={
+          service.image
+            ? {
+                src: service.image,
+                alt: service.imageAlt ?? service.name,
+                caption: service.imageCaption,
+                aspect: service.imageAspect,
+                fit: service.imageFit,
+                cutout: service.imageCutout,
+              }
+            : undefined
+        }
         actions={
           <ButtonLink href="/contact#inquiry" variant="gold" size="lg">
             Request this service
@@ -156,10 +163,12 @@ export default async function ServicePage({ params }: PageProps) {
                 </p>
               </div>
 
-              <Notice title="professionally-driven only" tone="light">
-                Every Majestic Rentals vehicle is provided with a driver. We do
-                not offer self-drive rentals.
-              </Notice>
+              {service.slug !== "helicopter-charter" ? (
+                <Notice title="professionally-driven only" tone="light">
+                  Every Majestic Rentals vehicle is provided with a driver. We do
+                  not offer self-drive rentals.
+                </Notice>
+              ) : null}
 
               <div className="rounded-3xl border border-navy-100 bg-white p-6 shadow-card">
                 <h2 className="text-sm font-bold text-navy-950">

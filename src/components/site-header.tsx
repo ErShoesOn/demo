@@ -8,16 +8,10 @@ import {
   ArrowRight,
   Menu,
   MessageCircle,
-  Phone,
   X,
 } from "lucide-react";
 import { ButtonLink } from "@/components/button-link";
-import {
-  mainNav,
-  phoneHref,
-  siteConfig,
-  whatsappHref,
-} from "@/data/site";
+import { mainNav, whatsappHref } from "@/data/site";
 
 function isActivePath(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -27,8 +21,17 @@ function isActivePath(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const phone = phoneHref();
+  const [scrolled, setScrolled] = useState(false);
+  const overHero = pathname === "/";
+  const transparentOverHero = overHero && !scrolled;
   const whatsapp = whatsappHref();
+
+  useEffect(() => {
+    const updateScrolled = () => setScrolled(window.scrollY > 24);
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -48,8 +51,14 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50">
-      <div className="border-b border-navy-100/80 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <header className={overHero ? "sticky top-0 z-50 -mb-[4.5rem]" : "sticky top-0 z-50"}>
+      <div
+        className={
+          transparentOverHero
+            ? "relative"
+            : "relative border-b border-navy-100/80 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85"
+        }
+      >
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link
             href="/"
@@ -57,10 +66,15 @@ export function SiteHeader() {
             aria-label="Majestic Rentals — home"
           >
             <Image
-              src="/images/main-logo.png"
+              src={
+                transparentOverHero
+                  ? "/images/main-logo-light.png"
+                  : "/images/main-logo.png"
+              }
               alt="Majestic Rentals — premium professionally-driven car rentals in Nepal"
               width={1280}
               height={360}
+              sizes="180px"
               className="block h-12 w-auto object-contain"
               priority
             />
@@ -78,9 +92,13 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={`relative rounded-full px-3 py-2 text-[13px] font-semibold transition-colors ${
-                    active
-                      ? "text-navy-950"
-                      : "text-slate-600 hover:bg-navy-50 hover:text-navy-950"
+                    transparentOverHero
+                      ? active
+                        ? "text-white"
+                        : "text-white/85 hover:bg-white/10 hover:text-white"
+                      : active
+                        ? "text-navy-950"
+                        : "text-slate-600 hover:bg-navy-50 hover:text-navy-950"
                   }`}
                 >
                   {item.label}
@@ -96,15 +114,6 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            {phone ? (
-              <a
-                href={phone}
-                className="hidden h-10 w-10 items-center justify-center rounded-full text-navy-800 transition-colors hover:bg-navy-50 lg:inline-flex xl:hidden 2xl:inline-flex"
-                aria-label={`Call ${siteConfig.name}`}
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-              </a>
-            ) : null}
             <ButtonLink
               href="/contact"
               variant="primary"
@@ -116,7 +125,11 @@ export function SiteHeader() {
             </ButtonLink>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-200 text-navy-950 transition-colors hover:bg-navy-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 xl:hidden"
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 xl:hidden ${
+                transparentOverHero
+                  ? "border-white/45 text-white hover:bg-white/10"
+                  : "border-navy-200 text-navy-950 hover:bg-navy-50"
+              }`}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}

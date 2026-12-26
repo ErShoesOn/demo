@@ -3,6 +3,7 @@ import {
   Car,
   CarFront,
   Heart,
+  Helicopter,
   Mountain,
   Plane,
   Route,
@@ -15,7 +16,7 @@ import type { VehicleIcon } from "@/data/vehicles";
 
 const serviceIcons: Record<ServiceIcon, LucideIcon> = {
   professionally: CarFront,
-  ev: Zap,
+  helicopter: Helicopter,
   airport: Plane,
   corporate: Briefcase,
   wedding: Heart,

@@ -49,14 +49,14 @@ const inputClass =
 const selectClass =
   "h-[3.6rem] w-full appearance-none rounded-r-[10px] border border-[#E4ECF1] bg-white px-3 pt-5 pb-1 text-[15px] font-medium text-[#143A77] outline-none transition-shadow focus:border-[#3476E1] focus:ring-[3px] focus:ring-[#3476E1]/10";
 const iconBoxClass =
-  "flex w-11 shrink-0 items-center justify-center rounded-l-[10px] border border-r-0 border-[#E4ECF1] bg-white text-[#3476E1]";
+  "flex w-11 shrink-0 items-center justify-center rounded-l-[10px] border border-r-0 border-[#E4ECF1] bg-white text-[#2561c4]";
 const floatingLabelClass =
-  "pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[14px] text-[#5B6472] transition-all duration-150 peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-[10px] peer-focus:font-semibold peer-focus:text-[#3476E1] peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:font-semibold peer-[:not(:placeholder-shown)]:text-[#3476E1]";
+  "pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[14px] text-[#5B6472] transition-all duration-150 peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-[10px] peer-focus:font-semibold peer-focus:text-[#2561c4] peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:font-semibold peer-[:not(:placeholder-shown)]:text-[#2561c4]";
 const selectLabelClass =
-  "pointer-events-none absolute left-3 top-2 text-[10px] font-semibold text-[#3476E1]";
+  "pointer-events-none absolute left-3 top-2 text-[10px] font-semibold text-[#2561c4]";
 
 const dateLabelClass =
-  "pointer-events-none absolute left-3 top-2 text-[10px] font-semibold text-[#3476E1]";
+  "pointer-events-none absolute left-3 top-2 text-[10px] font-semibold text-[#2561c4]";
 
 const timeSelectClass =
   "h-9 min-w-0 flex-1 rounded-[8px] border border-[#e5e7eb] bg-white px-2 text-center text-[15px] font-semibold tabular-nums text-[#1f2937] shadow-[0_1px_2px_rgba(15,23,42,0.05)] outline-none focus:border-[#3476E1] focus:ring-[3px] focus:ring-[#3476E1]/20";
@@ -238,7 +238,7 @@ export function QuickInquiryCard() {
                   onClick={() => setTripChoice(option.id)}
                   className={`min-h-[38px] rounded-[11px] border px-2 text-[13px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3476E1] ${
                     active
-                      ? "border-[#3476E1] bg-[#3476E1] text-white shadow-[0_7px_16px_rgba(52,118,225,0.24)]"
+                      ? "border-[#2561c4] bg-[#2561c4] text-white shadow-[0_7px_16px_rgba(37,97,196,0.24)]"
                       : "border-[#dbe5ef] bg-white text-[#111827] shadow-[0_5px_13px_rgba(22,34,51,0.04)] hover:border-[#b9cce2] hover:bg-[#f3f7fb]"
                   }`}
                 >
@@ -299,7 +299,7 @@ export function QuickInquiryCard() {
                   setDrop(pickup);
                 }}
                 aria-label="Swap pickup and drop locations"
-                className="ml-2 inline-flex w-10 shrink-0 items-center justify-center rounded-full bg-[#f4f7fa] text-[#3476E1] shadow-[0_2px_6px_rgba(20,58,119,0.12)] transition-transform hover:rotate-180 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3476E1]"
+                className="ml-2 inline-flex w-10 shrink-0 items-center justify-center rounded-full bg-[#f4f7fa] text-[#2561c4] shadow-[0_2px_6px_rgba(20,58,119,0.12)] transition-transform hover:rotate-180 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3476E1]"
               >
                 <ArrowUpDown className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -439,7 +439,7 @@ export function QuickInquiryCard() {
                 </select>
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-[1.05rem] font-bold leading-none text-[#6b7280]"
+                  className="shrink-0 text-[1.05rem] font-bold leading-none text-[#4b5563]"
                 >
                   :
                 </span>
@@ -469,8 +469,8 @@ export function QuickInquiryCard() {
                       onClick={() => setPeriod(option)}
                       className={`h-8 min-w-[40px] rounded-[6px] px-2 text-[12px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3476E1] ${
                         period === option
-                          ? "bg-[#3476E1] text-white shadow-[0_1px_3px_rgba(15,23,42,0.2)]"
-                          : "bg-transparent text-[#6b7280] hover:text-[#1f2937]"
+                          ? "bg-[#2561c4] text-white shadow-[0_1px_3px_rgba(15,23,42,0.2)]"
+                          : "bg-transparent text-[#4b5563] hover:text-[#1f2937]"
                       }`}
                     >
                       {option}
@@ -488,7 +488,7 @@ export function QuickInquiryCard() {
               href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-br from-[#FF7A3D] to-[#FC4F01] px-8 py-2.5 text-lg font-semibold tracking-[0.03em] text-white shadow-[0_10px_22px_-8px_rgba(252,79,1,0.55)] transition-transform hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#143A77] focus-visible:ring-offset-2"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-br from-[#cc3c00] to-[#b23300] px-8 py-2.5 text-lg font-semibold tracking-[0.03em] text-white shadow-[0_10px_22px_-8px_rgba(252,79,1,0.55)] transition-transform hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#143A77] focus-visible:ring-offset-2"
             >
               Get a Quote
             </a>

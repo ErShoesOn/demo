@@ -64,10 +64,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Send your enquiry. We are available 24x7."
         description="Share your travel details and we will follow up on WhatsApp with availability and a written quotation. Every journey is professionally driven and confirmed in writing before it is finalised."
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "Contact" },
-        ]}
+        crumbs={[{ label: "Contact" }]}
         image={{
           src: "/images/kathmandu-durbar-square.jpg",
           alt: "Kathmandu Durbar Square, a common starting point for travel in Nepal",

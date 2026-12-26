@@ -81,6 +81,14 @@ export const imageCredits: ImageCredit[] = [
       "https://commons.wikimedia.org/wiki/File:Boudha_Stupa_2018_04.jpg",
   },
   {
+    file: "/images/fleet/helicopter-charter-cutout.webp",
+    title: "Airbus Helicopters H160 (cropped), background removed",
+    author: "Berg2",
+    license: "CC BY-SA 3.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H160_(cropped).jpg",
+  },
+  {
     file: "/images/og-default.jpg",
     title: "Social sharing image derived from Prithvi Highway at Ghansikuwa",
     author: "Anup Sadi (photograph); Majestic Rentals (composition)",

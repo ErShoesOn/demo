@@ -221,7 +221,7 @@ export function GoogleReviewsSection() {
             href={googleReviewsProfile.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full bg-[#3476E1] px-5 text-sm font-semibold text-white shadow-[0_8px_18px_-6px_rgba(52,118,225,0.45)] transition-colors hover:bg-[#143A77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#143A77] focus-visible:ring-offset-2"
+            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full bg-[#2561c4] px-5 text-sm font-semibold text-white shadow-[0_8px_18px_-6px_rgba(37,97,196,0.45)] transition-colors hover:bg-[#143A77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#143A77] focus-visible:ring-offset-2"
           >
             View all {googleReviewsProfile.count} Google reviews
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

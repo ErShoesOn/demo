@@ -111,7 +111,7 @@ const en: Translations = {
   "site.name": "Majestic Rentals",
   "site.tagline": "Premium professionally-driven car rentals across Nepal",
   "site.description":
-    "Majestic Rentals arranges premium professionally-driven car rentals, EV rentals, airport transfers and private travel across Nepal. Based in Kathmandu, serving travellers nationwide. Send an inquiry for availability and a quotation.",
+    "Majestic Rentals arranges premium professionally-driven car rentals, helicopter charter requests, airport transfers and private travel across Nepal. Based in Kathmandu, serving travellers nationwide. Send an inquiry for availability and a quotation.",
   "nav.home": "Home",
   "nav.about": "About",
   "nav.fleet": "Our Fleet",

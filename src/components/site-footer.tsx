@@ -14,11 +14,12 @@ export function SiteFooter() {
               aria-label="Majestic Rentals — home"
             >
               <Image
-                src="/images/main-logo.png"
+                src="/images/main-logo-light.png"
                 alt="Majestic Rentals — premium professionally-driven car rentals in Nepal"
                 width={1280}
                 height={360}
-                className="block h-12 w-auto rounded-md bg-white object-contain px-2 py-1"
+                sizes="180px"
+                className="block h-12 w-auto object-contain"
               />
             </Link>
             <p className="mt-5 text-sm leading-7 text-navy-100/75">

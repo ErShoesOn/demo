@@ -23,7 +23,7 @@ export default function PhotographyCreditsPage() {
       <PageHero
         eyebrow="Credits"
         title="Photography credits."
-        description="The travel photographs on this website are illustrative images of Nepal, not photographs of our fleet. Each image is credited to its author and licence below."
+        description="The illustrative photographs on this website show Nepal, travel contexts and example aircraft, not photographs of our fleet. Each image is credited to its author and licence below."
         crumbs={[{ label: "Photography Credits" }]}
       />
 

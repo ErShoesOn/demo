@@ -45,7 +45,7 @@ export const siteConfig: SiteConfig = {
   url: "https://www.majesticrentals.com.np",
   tagline: "Premium professionally-driven car rentals across Nepal",
   description:
-    "Majestic Rentals arranges premium professionally-driven car rentals, EV rentals, airport transfers and private travel across Nepal. Based in Kathmandu, serving travellers nationwide. Send an inquiry for availability and a quotation.",
+    "Majestic Rentals arranges premium professionally-driven car rentals, helicopter charter requests, airport transfers and private travel across Nepal. Based in Kathmandu, serving travellers nationwide. Send an inquiry for availability and a quotation.",
   locale: "en_NP",
   hub: "Kathmandu, Nepal",
   contact: {
@@ -86,7 +86,7 @@ export const footerNav = {
   ],
   services: [
     { label: "professionally-Driven Rentals", href: "/services/professionally-driven-car-rental" },
-    { label: "Electric Vehicle Rentals", href: "/services/electric-vehicle-rental" },
+    { label: "Helicopter Charter", href: "/services/helicopter-charter" },
     { label: "Airport Transfers", href: "/services/airport-transfers" },
     { label: "Corporate Transport", href: "/services/corporate-transport" },
     { label: "Weddings & Events", href: "/services/wedding-event-transport" },

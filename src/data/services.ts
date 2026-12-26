@@ -2,7 +2,7 @@ import type { Faq } from "@/data/types";
 
 export type ServiceIcon =
   | "professionally"
-  | "ev"
+  | "helicopter"
   | "airport"
   | "corporate"
   | "wedding"
@@ -15,9 +15,12 @@ export type Service = {
   icon: ServiceIcon;
   summary: string;
   intro: string;
-  image: string;
-  imageAlt: string;
-  imageCaption: string;
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  imageAspect?: string;
+  imageFit?: string;
+  imageCutout?: boolean;
   highlights: string[];
   included: string[];
   suitedTo: string[];
@@ -37,10 +40,13 @@ export const services: Service[] = [
       "A private vehicle and driver for city days, business travel, family trips and special occasions.",
     intro:
       "Majestic Rentals is a professionally-driven rental service. You choose the vehicle category and itinerary; we confirm availability and provide a quotation. Your driver handles the road while you focus on the reason for the journey.",
-    image: "/images/hero-road.jpg",
-    imageAlt: "A highway winding through green hills in Nepal",
+    image: "/images/fleet/deepal-s07-cutout.webp",
+    imageAlt: "Deepal S07 electric SUV from Majestic Rentals fleet",
     imageCaption:
-      "Illustrative image: Prithvi Highway, Nepal. Photography credited on our photography credits page.",
+      "Deepal S07 from the Majestic Rentals fleet. Vehicle availability is confirmed on request.",
+    imageAspect: "aspect-[4/3]",
+    imageFit: "object-contain object-center",
+    imageCutout: true,
     highlights: [
       "Private vehicle with a driver",
       "Plan by the day or by the trip",
@@ -92,67 +98,70 @@ export const services: Service[] = [
       "Request a professionally-driven car rental in Nepal for city travel, business trips, family journeys and special occasions. Private vehicle, professional driver and a written quotation.",
   },
   {
-    slug: "electric-vehicle-rental",
-    name: "Electric Vehicle Rental",
-    navLabel: "Electric Vehicle Rentals",
-    icon: "ev",
+    slug: "helicopter-charter",
+    name: "Helicopter Charter",
+    navLabel: "Helicopter Charter",
+    icon: "helicopter",
     summary:
-      "professionally-driven electric vehicles for quieter journeys, planned around real-world range and charging.",
+      "Private helicopter charter requests for scenic flights, aerial transfers and custom itineraries in Nepal, arranged on inquiry.",
     intro:
-      "An electric vehicle can be a comfortable choice for city travel and selected intercity routes. We plan around the vehicle's practical range, the charging stops available on your route and the time your itinerary allows. EV availability is confirmed for each request.",
-    image: "/images/prithvi-highway-malekhu.jpg",
-    imageAlt: "A road through green hills in Nepal",
-    imageCaption:
-      "Illustrative image: Prithvi Highway at Malekhu. EV availability and charging plans are confirmed on request.",
+      "For journeys where time or terrain makes flying the better option, we can help arrange a private helicopter charter. Share your dates, departure and landing requirements, passenger count and luggage, and we will check what is available and send a written quotation. Every charter is subject to operator availability, weather and applicable flight requirements.",
     highlights: [
-      "professionally-driven electric vehicle",
-      "Route and charging plan discussed upfront",
-      "Well suited to city days and selected intercity trips",
-      "Subject to vehicle and charging availability",
+      "Inquiry-led helicopter charter arrangements",
+      "Passenger and luggage requirements reviewed upfront",
+      "Availability and operating conditions checked before confirmation",
+      "Written quotation provided before any booking",
     ],
     included: [
-      "Electric vehicle and professionally for the agreed itinerary",
-      "Charging planned as part of the confirmed route",
-      "Pre-trip discussion of range, stops and timing",
-      "Written quotation covering the agreed plan",
+      "Coordination of your charter request",
+      "Review of passenger count, baggage and timing requirements",
+      "Confirmation of dates, flight plan and landing points before travel",
+      "Written quotation setting out the agreed arrangements",
     ],
     suitedTo: [
-      "Travellers interested in lower-emission transport",
-      "City itineraries with predictable distances",
-      "Guests who prefer a quieter vehicle",
-      "Selected intercity trips with charging stops",
+      "Travellers with tight schedules",
+      "Private aerial transfer requests",
+      "Scenic and special-occasion flight inquiries",
+      "Trips where road travel takes longer",
     ],
     goodToKnow: [
-      "Charging infrastructure and wait times vary by route. We confirm a practical plan before accepting a booking.",
-      "Long-distance EV travel may need extra time compared with a petrol or diesel vehicle.",
-      "We do not guarantee a specific EV model until availability is confirmed.",
-      "Passenger and luggage load can affect range, so tell us the full picture.",
+      "Helicopter charters depend on operator availability, weather and aviation requirements.",
+      "Flight plans, landing points and timings are confirmed in writing before travel.",
+      "We do not publish charter prices or guarantee aircraft inventory on this website.",
+      "Baggage limits, weight restrictions and cancellation terms are shared with your quotation.",
     ],
     faqs: [
       {
-        question: "Are your electric vehicles self-drive?",
+        question: "How do I request a helicopter charter?",
         answer:
-          "No. Our EV rentals include a professionally. We do not offer self-drive electric vehicle rentals.",
+          "Send your dates, departure and landing requirements, passenger count and luggage details through our contact form or WhatsApp. We will check availability and follow up with a written quotation.",
       },
       {
-        question: "Can I take an EV from Kathmandu to Pokhara?",
+        question: "Is a helicopter charter confirmed straight away?",
         answer:
-          "It may be possible depending on the vehicle, charging availability and your schedule. Share your dates and we will confirm whether a practical charging plan can be arranged.",
+          "No. A request is not a confirmed booking. Flights depend on availability, weather and aviation requirements, and nothing is finalised until you receive written confirmation.",
       },
       {
-        question: "What happens if charging takes longer than expected?",
+        question: "Can I combine a helicopter flight with a car rental?",
         answer:
-          "Charging is planned into the itinerary. If delays occur, your driver and our team will update you. Any effect on later arrangements depends on the specific trip and will be discussed transparently.",
+          "Yes. Mention both in your inquiry and we will discuss how to coordinate the ground and air parts of your itinerary.",
       },
       {
-        question: "Do you guarantee a specific electric car model?",
+        question: "Do you list helicopter charter prices online?",
         answer:
-          "No. We confirm the available vehicle category and model for your dates. The website describes categories rather than a live inventory.",
+          "No. The quotation depends on the flight plan, passenger and baggage load, and operator conditions. We provide a written quote after reviewing your request.",
       },
     ],
-    seoTitle: "Electric Car Rental in Nepal with Driver",
+    image: "/images/fleet/airbus-h160-helicopter-cutout.webp",
+    imageAlt: "Airbus H160 helicopter, illustrative image for helicopter charter inquiries",
+    imageCaption:
+      "Illustrative image: Airbus H160 by Berg2, CC BY-SA 3.0, via Wikimedia Commons. Charter availability and aircraft are confirmed on request.",
+    imageAspect: "aspect-[4/3]",
+    imageFit: "object-contain object-center",
+    imageCutout: true,
+    seoTitle: "Helicopter Charter in Nepal",
     seoDescription:
-      "Request a professionally-driven electric vehicle in Nepal. EV rentals for Kathmandu city travel and selected intercity routes, planned around real-world range and charging.",
+      "Request a private helicopter charter in Nepal with Majestic Rentals. Share your travel details for availability and a written quotation, subject to operator and weather conditions.",
   },
   {
     slug: "airport-transfers",
@@ -163,10 +172,13 @@ export const services: Service[] = [
       "Private airport pickup and drop-off at Tribhuvan International Airport, coordinated around your flight.",
     intro:
       "Share your flight number, arrival time, passenger count and luggage, and we will confirm a vehicle and meeting arrangement. Airport traffic and flight delays can affect timing, so your driver's details and pickup instructions are shared once the transfer is confirmed.",
-    image: "/images/kathmandu-airport.jpg",
-    imageAlt: "Aircraft at Tribhuvan International Airport in Kathmandu",
+    image: "/images/fleet/vigo-upload-cutout.webp",
+    imageAlt: "Dongfeng Nammi Vigo E2 electric vehicle from Majestic Rentals fleet",
     imageCaption:
-      "Illustrative image: Tribhuvan International Airport, Kathmandu. Photography credited on our photography credits page.",
+      "Dongfeng Nammi Vigo E2 from the Majestic Rentals fleet. Vehicle availability is confirmed on request.",
+    imageAspect: "aspect-[4/3]",
+    imageFit: "object-contain object-center",
+    imageCutout: true,
     highlights: [
       "Private arrival and departure transfers",
       "Flight details captured before travel",
@@ -226,10 +238,13 @@ export const services: Service[] = [
       "professionally-driven transport for meetings, client visits, conferences and multi-day business itineraries.",
     intro:
       "Reliable movement is part of a productive business trip. We arrange private vehicles with drivers for single transfers, full-day assignments and multi-day corporate itineraries. Tell us the schedule and we will propose a practical plan.",
-    image: "/images/kathmandu-durbar-square.jpg",
-    imageAlt: "Historic architecture in Kathmandu Durbar Square",
+    image: "/images/fleet/toyota-prado-cutout.webp",
+    imageAlt: "Toyota Land Cruiser Prado SUV from Majestic Rentals fleet",
     imageCaption:
-      "Illustrative image: Kathmandu, our primary service hub. Photography credited on our photography credits page.",
+      "Toyota Land Cruiser Prado from the Majestic Rentals fleet. Vehicle availability is confirmed on request.",
+    imageAspect: "aspect-[4/3]",
+    imageFit: "object-contain object-center",
+    imageCutout: true,
     highlights: [
       "Full-day or multi-day assignments",
       "Coordinated pickups and schedules",
@@ -352,10 +367,13 @@ export const services: Service[] = [
       "Private point-to-point travel between Kathmandu, Pokhara, Chitwan, Lumbini and other destinations in Nepal.",
     intro:
       "A private car gives you control over departure time, stops and luggage. We arrange professionally-driven intercity travel on routes we can genuinely serve, with a clear quotation based on your route and vehicle category. Road, weather and traffic conditions can change travel time.",
-    image: "/images/prithvi-highway-malekhu.jpg",
-    imageAlt: "A hillside highway in Nepal",
+    image: "/images/fleet/scorpio-upload-cutout.webp",
+    imageAlt: "Mahindra Scorpio SUV from Majestic Rentals fleet",
     imageCaption:
-      "Illustrative image: Prithvi Highway at Malekhu. Photography credited on our photography credits page.",
+      "Mahindra Scorpio from the Majestic Rentals fleet. Vehicle availability is confirmed on request.",
+    imageAspect: "aspect-[4/3]",
+    imageFit: "object-contain object-center",
+    imageCutout: true,
     highlights: [
       "Point-to-point or multi-stop journeys",
       "Departure time planned around you",

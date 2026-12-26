@@ -60,114 +60,106 @@ const steps = [
 export default function HomePage() {
   return (
     <>
-      <section className="hero-sky relative isolate overflow-hidden">
-        <h1 className="sr-only">
-          Private, professionally-driven car rentals across Nepal
-        </h1>
-        <div
-          aria-hidden="true"
-          className="absolute inset-y-0 right-0 hidden w-[62%] lg:block"
-        >
+      <section className="relative isolate bg-[#0f2344]">
+        <div aria-hidden="true" className="absolute inset-0">
           <Image
-            src="/images/hero-road.jpg"
+            src="/images/hero-section.png"
             alt=""
             fill
-            sizes="62vw"
-            className="object-cover object-center opacity-75"
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#F0F8FF] via-[#F0F8FF]/90 to-[#F0F8FF]/10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F0F8FF]/75 via-transparent to-[#F0F8FF]/40" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0b1f3f]/55 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1f3f]/88 via-[#0f2f5f]/62 to-[#143a77]/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f3f]/55 via-transparent to-[#0b1f3f]/10" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-5 pb-8 pt-6 sm:px-8 lg:pb-10 lg:pt-8">
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,600px)_minmax(0,450px)] lg:justify-between">
+        <div className="relative mx-auto flex min-h-[85vh] max-w-7xl items-center px-5 py-32 sm:px-8 sm:py-48">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#cfe0ff]">
+              Majestic Rentals
+            </p>
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-7xl">
+              Discover Nepal,
+              <span className="block text-[#FFB088]">Travel With Comfort.</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-white/86 sm:text-lg">
+              Private chauffeur-driven car rentals, airport transfers,
+              helicopter charters, and custom trips across Nepal.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/fleet"
+                className="inline-flex items-center gap-2 rounded-full bg-[#cc3c00] px-7 py-3.5 text-sm font-bold text-white shadow-[0_14px_30px_rgba(204,60,0,0.28)] transition-colors hover:bg-[#b23300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#143A77]"
+              >
+                Explore Fleet
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <p className="mt-6 text-sm font-medium text-white/75">
+              Car Rentals • Airport Transfers • Helicopter Services • Tour Packages
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#F5F9FF] pb-10 pt-20 sm:pb-14 sm:pt-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mb-8 max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-700">
+              Start your journey
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy-950 sm:text-[2rem]">
+              Tell Us About Your Trip
+            </h2>
+            <p className="mt-3 text-[15px] leading-7 text-slate-600">
+              Cars, helicopters or custom trips — choose what you are looking for, share your details, and send an enquiry. We’ll confirm availability and follow up with a written quotation.
+            </p>
+          </div>
+
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,620px)_minmax(0,1fr)] lg:justify-between">
             <QuickInquiryCard />
 
-            <div className="group mx-auto w-full max-w-[450px] pt-2 transition-transform duration-300 ease-out hover:-translate-y-1">
-              <p className="text-center text-[1.35rem] font-bold text-[#143A77]">
+            <div className="pt-2">
+              <p className="text-[1.35rem] font-bold text-[#143A77]">
                 Why Travel with Majestic Rentals?
               </p>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-5 space-y-3">
                 {[
-                  {
-                    title: "Written Quotations",
-                    text: "Know the route, vehicle and included terms upfront.",
-                  },
-                  {
-                    title: "Kathmandu and Beyond",
-                    text: "Private intercity travel across Nepal on request.",
-                  },
-                  {
-                    title: "Professional Drivers",
-                    text: "Every vehicle is arranged with a professional driver.",
-                  },
-                  {
-                    title: "Verified Reviews Only",
-                    text: "We do not publish invented ratings or testimonials.",
-                  },
-                ].map(({ title, text }, index) => (
-                  <li
-                    key={title}
-                    className="flex items-start gap-3 rounded-[10px] border border-white/90 bg-white/75 px-4 py-3 shadow-[0_6px_18px_-12px_rgba(20,58,119,0.45)] backdrop-blur-[3px] transition-all duration-500 ease-out group-hover:translate-x-2 group-hover:shadow-[0_10px_24px_-10px_rgba(20,58,119,0.35)]"
-                    style={{ transitionDelay: `${index * 120}ms` }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#10B768] text-[13px] font-bold leading-none text-white shadow-[0_5px_12px_rgba(16,183,104,0.24)]"
-                    >
-                      ✓
-                    </span>
+                  { title: "Written Quotations", text: "Know the route, vehicle and included terms upfront." },
+                  { title: "Kathmandu and Beyond", text: "Private intercity travel across Nepal on request." },
+                  { title: "Professional Drivers", text: "Every vehicle is arranged with a professional driver." },
+                  { title: "Verified Reviews Only", text: "We do not publish invented ratings or testimonials." },
+                ].map(({ title, text }) => (
+                  <li key={title} className="flex items-start gap-3 rounded-[10px] border border-[#dbe8f4] bg-white px-4 py-3 shadow-[0_6px_18px_-12px_rgba(20,58,119,0.35)]">
+                    <span aria-hidden="true" className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0e7a49] text-[13px] font-bold leading-none text-white shadow-[0_5px_12px_rgba(14,122,73,0.24)]">✓</span>
                     <div>
                       <p className="text-sm font-bold text-[#143A77]">{title}</p>
-                      <p className="mt-0.5 text-xs leading-5 text-[#5B6472]">
-                        {text}
-                      </p>
+                      <p className="mt-0.5 text-xs leading-5 text-[#5B6472]">{text}</p>
                     </div>
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
 
-          <div className="mt-5 grid divide-y divide-[#e3edf5] overflow-hidden rounded-lg border border-[#dbe8f2] bg-gradient-to-r from-white via-[#f9fcff] to-[#f3f9ff] shadow-[0_10px_28px_rgba(26,72,108,0.08)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {[
-              {
-                icon: ShieldCheck,
-                title: "Book worry-free!",
-                text: "Written quotation before confirmation",
-                href: "/contact#inquiry",
-              },
-              {
-                icon: MapPin,
-                title: "Kathmandu & beyond",
-                text: "Nationwide Nepal on request",
-                href: "/destinations",
-              },
-              {
-                icon: Star,
-                title: "Honest reviews",
-                text: "Verified reviews only",
-                href: "/reviews",
-              },
-            ].map(({ icon: Icon, title, text, href }) => (
-              <Link
-                key={title}
-                href={href}
-                className="flex min-h-[74px] items-center justify-center gap-3 px-4 py-3 text-left transition-colors hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3476E1]"
-              >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e5f8ed] text-[#10B768]">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="flex flex-col leading-tight">
-                  <strong className="text-[0.95rem] font-bold text-[#102a43]">
-                    {title}
-                  </strong>
-                  <span className="mt-1 text-xs font-medium text-[#60758a]">
-                    {text}
-                  </span>
-                </span>
-              </Link>
-            ))}
+              <div className="mt-6 grid divide-y divide-[#e3edf5] overflow-hidden rounded-lg border border-[#dbe8f2] bg-white shadow-[0_10px_28px_rgba(26,72,108,0.08)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {[
+                  { icon: ShieldCheck, title: "Book worry-free!", text: "Written quotation before confirmation", href: "/contact#inquiry" },
+                  { icon: MapPin, title: "Kathmandu & beyond", text: "Nationwide Nepal on request", href: "/destinations" },
+                  { icon: Star, title: "Honest reviews", text: "Verified reviews only", href: "/reviews" },
+                ].map(({ icon: Icon, title, text, href }) => (
+                  <Link key={title} href={href} className="flex min-h-[74px] items-center justify-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[#f8fbff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3476E1]">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e5f8ed] text-[#10B768]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="flex flex-col leading-tight">
+                      <strong className="text-[0.95rem] font-bold text-[#102a43]">{title}</strong>
+                      <span className="mt-1 text-xs font-medium text-[#60758a]">{text}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 # Majestic Rentals Website
 
 A premium, inquiry-led website for Majestic Rentals — professionally-driven car
-rentals, EV rentals, airport transfers and private travel across Nepal.
+rentals, helicopter charter requests, airport transfers and private travel across Nepal.
 
 The site is built as a static-first content site with a small server-side
 inquiry action. It deliberately does **not** offer instant booking, self-drive

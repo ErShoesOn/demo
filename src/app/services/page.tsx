@@ -14,9 +14,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "professionally-Driven Car Rental Services in Nepal",
+  title: "Private Transport & Helicopter Charter Services in Nepal",
   description:
-    "Explore Majestic Rentals services: professionally-driven car rental, EV rental, airport transfers, corporate transport, wedding transport and intercity travel in Nepal.",
+    "Explore Majestic Rentals services: professionally-driven car rental, helicopter charter, airport transfers, corporate transport, wedding transport and intercity travel in Nepal.",
   path: "/services",
 });
 
@@ -26,7 +26,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Private transport for the way you need to travel."
-        description="Airport arrivals, city days, business schedules, weddings and journeys across Nepal. Every service is professionally-driven, inquiry-led and confirmed with a written quotation."
+        description="Airport arrivals, city days, business schedules, weddings, intercity journeys and helicopter charter requests across Nepal. Every road service is professionally-driven, inquiry-led and confirmed with a written quotation."
         crumbs={[{ label: "Services" }]}
         image={{
           src: "/images/prithvi-highway-malekhu.jpg",
@@ -90,9 +90,8 @@ export default function ServicesPage() {
                 request.
               </Notice>
               <Notice title="No self-drive option" tone="light">
-                Majestic Rentals provides professionally-driven rentals only. We do
-                not offer vehicles for self-drive use, including electric
-                vehicles.
+                Majestic Rentals provides professionally-driven rentals only. We
+                do not offer vehicles for self-drive use.
               </Notice>
               <div className="rounded-2xl border border-navy-100 bg-white p-5">
                 <p className="text-sm font-bold text-navy-950">
