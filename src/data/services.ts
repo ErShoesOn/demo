@@ -21,6 +21,8 @@ export type Service = {
   imageAspect?: string;
   imageFit?: string;
   imageCutout?: boolean;
+  priceLabel?: string;
+  priceNote?: string;
   highlights: string[];
   included: string[];
   suitedTo: string[];
@@ -162,6 +164,154 @@ export const services: Service[] = [
     seoTitle: "Helicopter Charter in Nepal",
     seoDescription:
       "Request a private helicopter charter in Nepal with Majestic Rentals. Share your travel details for availability and a written quotation, subject to operator and weather conditions.",
+  },
+  {
+    slug: "gosaikunda-helicopter-tour",
+    name: "Gosaikunda Helicopter Tour",
+    navLabel: "Gosaikunda Heli Tour",
+    icon: "helicopter",
+    summary:
+      "An inquiry-led helicopter charter to sacred Gosaikunda Lake in Langtang National Park, starting and ending in Kathmandu.",
+    intro:
+      "Gosaikunda Lake sits at about 4,380 m (14,370 ft) in Langtang National Park, north of Kathmandu. A helicopter tour is a time-saving way to reach this sacred alpine lake without a multi-day trek: typical flight plans run Kathmandu to Gosaikunda Lake, allow roughly 20–30 minutes on the ground for photographs and the lake stop (subject to weather and safety), and return to Kathmandu, with aerial views of Langtang Valley, the surrounding peaks and the chain of high-altitude lakes. Some itineraries also include a short stop in Langtang Valley. Majestic Rentals arranges this as a private charter request: share your preferred date, passenger count and baggage, and we will check operator availability and flight conditions before sending a written quotation. Nothing is confirmed until you receive that written confirmation.",
+    highlights: [
+      "Kathmandu to Gosaikunda Lake and return by helicopter",
+      "Brief stop at Gosaikunda Lake, weather and safety permitting",
+      "Aerial views of Langtang Valley, holy lakes and Himalayan peaks",
+      "Private charter inquiry coordinated around your group",
+      "Can be combined with a chauffeur-driven Kathmandu transfer",
+    ],
+    included: [
+      "Coordination of your Gosaikunda charter request",
+      "Review of passenger count, baggage and preferred timing",
+      "Confirmation of flight plan, landing points and operator conditions",
+      "A written quotation stating exactly what is included once confirmed",
+    ],
+    suitedTo: [
+      "Pilgrims visiting Gosaikunda, especially around Janai Purnima",
+      "Travellers with limited time in Nepal",
+      "Guests who cannot undertake the multi-day high-altitude trek",
+      "Small private groups and photographers",
+    ],
+    goodToKnow: [
+      "Typical tour duration is around 4–5 hours including the landing time, but timings depend on weather and air traffic.",
+      "Weather at high altitude changes quickly; the landing at Gosaikunda may be shortened or cancelled for safety.",
+      "Airport taxes, national park permits, guides, meals and hotel transfers are confirmed in your quotation and may be separate.",
+      "Passenger count, total weight and baggage limits are set by the operator and checked before confirmation.",
+      "Spring (March–May) and autumn (September–November) generally offer the clearest views; winter snow and wind or monsoon cloud can affect flights.",
+      "The indicative private charter price is US$ 1,800 per helicopter. Final availability, inclusions and any taxes, permits or add-ons are confirmed in the written quotation; aircraft inventory is not guaranteed online.",
+    ],
+    faqs: [
+      {
+        question: "How long does the Gosaikunda helicopter tour take?",
+        answer:
+          "Operator itineraries typically allow around 4–5 hours from Kathmandu and back, including a brief stop at Gosaikunda Lake. Actual timing depends on weather, air traffic and landing conditions on the day.",
+      },
+      {
+        question: "How long do we stop at Gosaikunda Lake?",
+        answer:
+          "Commonly around 20–30 minutes, subject to weather, safety and flight operations. If conditions at this altitude are unfavourable, the stop may be shortened or the flight adjusted.",
+      },
+      {
+        question: "How high is Gosaikunda Lake?",
+        answer:
+          "Gosaikunda Lake is approximately 4,380 m (14,370 ft) above sea level. High-altitude conditions and personal health should be considered before travel; your operator's safety briefing applies during the flight.",
+      },
+      {
+        question: "Is the Gosaikunda helicopter tour confirmed when I send an inquiry?",
+        answer:
+          "No. An inquiry is not a confirmed booking. We check operator availability, passenger and baggage limits, and flight conditions, then send a written quotation and confirmation before travel.",
+      },
+      {
+        question: "Can you arrange a car to the airport or hotel with the flight?",
+        answer:
+          "Yes. Mention your ground transfer requirements in the inquiry and we will coordinate the chauffeur-driven car and helicopter charter together where available.",
+      },
+    ],
+    image: "/images/gosaikunda-lake.jpg",
+    imageAlt: "Gosaikunda Lake in the Langtang region of Nepal",
+    imageCaption:
+      "Gosaikunda Lake. Charter availability, flight plan and quotation are confirmed on request.",
+    priceLabel: "From US$ 1,800 per helicopter",
+    priceNote:
+      "Indicative private charter price per helicopter. Final quotation depends on date, passenger and baggage load, operator availability and what is included (such as taxes, permits, meals or transfers). Availability and flight conditions are confirmed before booking.",
+    seoTitle: "Gosaikunda Helicopter Tour from Kathmandu | Charter Inquiry",
+    seoDescription:
+      "Inquire about a Gosaikunda helicopter tour from Kathmandu with Majestic Rentals. Private charter from US$ 1,800 per helicopter, subject to availability, weather and written quotation.",
+  },
+  {
+    slug: "muktinath-helicopter-tour",
+    name: "Muktinath Helicopter Tour",
+    navLabel: "Muktinath Heli Tour",
+    icon: "helicopter",
+    summary:
+      "An inquiry-led helicopter charter to Muktinath Temple in Mustang, departing from Kathmandu or Pokhara.",
+    intro:
+      "Muktinath Temple stands at about 3,710 m (12,171 ft) in the Mustang district, near the Thorong La Pass on the Annapurna Circuit. A helicopter tour reaches this sacred site in a few hours instead of a multi-day trek or long road journey, with aerial views of the Annapurna and Dhaulagiri ranges, the Kali Gandaki valley, Jomsom and Mustang's high desert landscapes. Typical itineraries allow around 30 minutes near the temple for Darshan, Pooja or Havan and the 108 water spouts, weather and flight operations permitting. Majestic Rentals arranges this as a private charter request from Kathmandu or Pokhara: share your preferred departure city, date, passenger count and baggage, and we will check operator availability and flight conditions before sending a written quotation.",
+    highlights: [
+      "Charter inquiries from Kathmandu or Pokhara",
+      "Visit Muktinath Temple without the multi-day trek or long drive",
+      "Aerial views of Annapurna, Dhaulagiri, Mustang and the Kali Gandaki valley",
+      "Time at the temple for Darshan and rituals, conditions permitting",
+      "Can be combined with a chauffeur-driven transfer in Kathmandu or Pokhara",
+    ],
+    included: [
+      "Coordination of your Muktinath charter request",
+      "Review of departure city, passenger count and baggage",
+      "Confirmation of flight plan, landing points and operator conditions",
+      "A written quotation stating exactly what is included once confirmed",
+    ],
+    suitedTo: [
+      "Pilgrims visiting Muktinath Temple",
+      "Travellers with limited time or physical constraints",
+      "Small private groups and families",
+      "Guests combining Muktinath with Pokhara or Mustang travel",
+    ],
+    goodToKnow: [
+      "A typical tour is a half-day outing; exact flight time depends on whether you depart from Kathmandu or Pokhara, plus weather and air traffic.",
+      "Time at Muktinath Temple is commonly around 30 minutes, subject to weather, safety and flight operations.",
+      "Airport taxes, permits, temple rituals, meals and ground transfers are confirmed in your quotation and may be separate.",
+      "Passenger count, total weight and baggage limits are set by the operator and checked before confirmation.",
+      "Autumn (September–November) and spring (March–May) generally offer the clearest views; monsoon rain and winter wind can cause delays.",
+      "The indicative private charter price is US$ 5,000 per helicopter. Final availability, inclusions and any taxes, permits or add-ons are confirmed in the written quotation; aircraft inventory is not guaranteed online.",
+    ],
+    faqs: [
+      {
+        question: "Can the Muktinath helicopter tour depart from Pokhara as well as Kathmandu?",
+        answer:
+          "Yes. Both Kathmandu and Pokhara departures can be requested. Share your preferred starting city and we will check available flight plans and quote accordingly.",
+      },
+      {
+        question: "How long do we spend at Muktinath Temple?",
+        answer:
+          "Itineraries commonly allow around 30 minutes for Darshan, Pooja or Havan and a brief visit to the temple area, subject to weather and flight operations.",
+      },
+      {
+        question: "How high is Muktinath Temple?",
+        answer:
+          "Muktinath Temple is at approximately 3,710 m (12,171 ft). Mountain weather and high-altitude conditions apply, so the operator's safety instructions are followed throughout.",
+      },
+      {
+        question: "Is the Muktinath helicopter tour confirmed when I inquire?",
+        answer:
+          "No. An inquiry is not a confirmed booking. We check operator availability, passenger and baggage limits, and flight conditions, then send a written quotation before travel.",
+      },
+      {
+        question: "Can you arrange a car to the airport or hotel with the flight?",
+        answer:
+          "Yes. Mention your ground transfer needs in the inquiry and we will coordinate the chauffeur-driven car with the helicopter charter where available.",
+      },
+    ],
+    image: "/images/muktinath-heli.jpg",
+    imageAlt: "Muktinath Temple in Mustang, Nepal",
+    imageCaption:
+      "Muktinath Temple. Charter availability, flight plan and quotation are confirmed on request.",
+    priceLabel: "From US$ 5,000 per helicopter",
+    priceNote:
+      "Indicative private charter price per helicopter. Final quotation depends on departure city, date, passenger and baggage load, operator availability and what is included (such as taxes, permits, meals or transfers). Availability and flight conditions are confirmed before booking.",
+    seoTitle: "Muktinath Helicopter Tour from Kathmandu & Pokhara | Charter Inquiry",
+    seoDescription:
+      "Inquire about a Muktinath helicopter tour from Kathmandu or Pokhara with Majestic Rentals. Private charter from US$ 5,000 per helicopter, subject to availability, weather and written quotation.",
   },
   {
     slug: "airport-transfers",

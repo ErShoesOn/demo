@@ -91,6 +91,22 @@ export default async function ServicePage({ params }: PageProps) {
                 <p>{service.intro}</p>
               </div>
 
+              {service.priceLabel ? (
+                <div className="mt-8 rounded-2xl border border-gold-200 bg-gold-100/70 p-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-700">
+                    Indicative private charter price
+                  </p>
+                  <p className="mt-2 text-2xl font-extrabold tracking-tight text-navy-950">
+                    {service.priceLabel}
+                  </p>
+                  {service.priceNote ? (
+                    <p className="mt-2 text-sm leading-6 text-slate-600">
+                      {service.priceNote}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+
               <div className="mt-8 rounded-2xl border border-navy-100 bg-navy-50/70 p-6">
                 <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-navy-700">
                   Highlights
@@ -163,7 +179,7 @@ export default async function ServicePage({ params }: PageProps) {
                 </p>
               </div>
 
-              {service.slug !== "helicopter-charter" ? (
+              {service.icon !== "helicopter" ? (
                 <Notice title="professionally-driven only" tone="light">
                   Every Majestic Rentals vehicle is provided with a driver. We do
                   not offer self-drive rentals.

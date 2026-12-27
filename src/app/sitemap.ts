@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/about"), changeFrequency: "monthly", priority: 0.7 },
     { url: url("/fleet"), changeFrequency: "weekly", priority: 0.9 },
     { url: url("/services"), changeFrequency: "weekly", priority: 0.9 },
+    { url: url("/helicopter"), changeFrequency: "weekly", priority: 0.9 },
     { url: url("/destinations"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/routes"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/tour-packages"), changeFrequency: "weekly", priority: 0.8 },

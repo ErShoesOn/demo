@@ -66,18 +66,45 @@ export const siteConfig: SiteConfig = {
   allowIndexing: true,
 };
 
-export const mainNav = [
+export type NavItem = {
+  label: string;
+  href: string;
+  children?: { label: string; href: string; description?: string }[];
+};
+
+export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Our Fleet", href: "/fleet" },
-  { label: "Services", href: "/services" },
+  {
+    label: "Helicopter",
+    href: "/helicopter",
+    children: [
+      {
+        label: "Helicopter Charter",
+        href: "/services/helicopter-charter",
+        description: "Custom scenic flights and aerial transfers",
+      },
+      {
+        label: "Gosaikunda Heli Tour",
+        href: "/services/gosaikunda-helicopter-tour",
+        description: "Sacred alpine lake in Langtang National Park",
+      },
+      {
+        label: "Muktinath Heli Tour",
+        href: "/services/muktinath-helicopter-tour",
+        description: "Muktinath Temple in Mustang",
+      },
+    ],
+  },
   { label: "Tour Packages", href: "/tour-packages" },
   { label: "Contact", href: "/contact" },
-] as const;
+];
 
 export const footerNav = {
   explore: [
     { label: "About Majestic Rentals", href: "/about" },
     { label: "Our Fleet", href: "/fleet" },
+    { label: "Helicopter Services", href: "/helicopter" },
     { label: "Destinations", href: "/destinations" },
     { label: "Route Guides", href: "/routes" },
     { label: "Tour Packages", href: "/tour-packages" },
@@ -87,6 +114,8 @@ export const footerNav = {
   services: [
     { label: "professionally-Driven Rentals", href: "/services/professionally-driven-car-rental" },
     { label: "Helicopter Charter", href: "/services/helicopter-charter" },
+    { label: "Gosaikunda Heli Tour", href: "/services/gosaikunda-helicopter-tour" },
+    { label: "Muktinath Heli Tour", href: "/services/muktinath-helicopter-tour" },
     { label: "Airport Transfers", href: "/services/airport-transfers" },
     { label: "Corporate Transport", href: "/services/corporate-transport" },
     { label: "Weddings & Events", href: "/services/wedding-event-transport" },

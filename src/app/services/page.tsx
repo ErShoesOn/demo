@@ -49,9 +49,15 @@ export default function ServicesPage() {
             description="The vehicle changes with the journey, but the process stays the same: clear requirements, checked availability and a written quotation before confirmation."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <ServiceCard key={service.slug} service={service} />
-            ))}
+            {services
+              .filter(
+                (service) =>
+                  service.slug !== "gosaikunda-helicopter-tour" &&
+                  service.slug !== "muktinath-helicopter-tour",
+              )
+              .map((service) => (
+                <ServiceCard key={service.slug} service={service} />
+              ))}
           </div>
         </div>
       </section>
