@@ -15,6 +15,7 @@ type PageHeroProps = {
     aspect?: string;
     fit?: string;
     cutout?: boolean;
+    overlay?: boolean;
   };
   children?: ReactNode;
 };
@@ -90,10 +91,12 @@ export function PageHero({
                     sizes="(min-width: 1024px) 38vw, 100vw"
                     className={image.fit ?? "object-cover object-center"}
                   />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent"
-                  />
+                  {image.overlay === false ? null : (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent"
+                    />
+                  )}
                 </div>
               )}
               {image.caption ? (

@@ -90,10 +90,10 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                href="/fleet"
+                href="/services"
                 className="inline-flex items-center gap-2 rounded-full bg-[#cc3c00] px-7 py-3.5 text-sm font-bold text-white shadow-[0_14px_30px_rgba(204,60,0,0.28)] transition-colors hover:bg-[#b23300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#143A77]"
               >
-                Explore Fleet
+                Explore Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

@@ -28,12 +28,6 @@ export default function ServicesPage() {
         title="Private transport for the way you need to travel."
         description="Airport arrivals, city days, business schedules, weddings, intercity journeys and helicopter charter requests across Nepal. Every road service is professionally-driven, inquiry-led and confirmed with a written quotation."
         crumbs={[{ label: "Services" }]}
-        image={{
-          src: "/images/prithvi-highway-malekhu.jpg",
-          alt: "A hillside highway through green hills in Nepal",
-          caption:
-            "Illustrative image: Prithvi Highway at Malekhu. Photo: Anup Sadi, CC BY-SA 4.0, via Wikimedia Commons.",
-        }}
         actions={
           <>
             <ButtonLink href="/contact#inquiry" variant="gold" size="lg">

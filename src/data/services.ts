@@ -152,10 +152,10 @@ export const services: Service[] = [
           "No. The quotation depends on the flight plan, passenger and baggage load, and operator conditions. We provide a written quote after reviewing your request.",
       },
     ],
-    image: "/images/fleet/airbus-h160-helicopter-cutout.webp",
-    imageAlt: "Airbus H160 helicopter, illustrative image for helicopter charter inquiries",
+    image: "/images/fleet/helicopter-service-cutout.webp",
+    imageAlt: "Helicopter for Majestic Rentals charter inquiries",
     imageCaption:
-      "Illustrative image: Airbus H160 by Berg2, CC BY-SA 3.0, via Wikimedia Commons. Charter availability and aircraft are confirmed on request.",
+      "Helicopter charter availability, flight plan and quotation are confirmed on request.",
     imageAspect: "aspect-[4/3]",
     imageFit: "object-contain object-center",
     imageCutout: true,

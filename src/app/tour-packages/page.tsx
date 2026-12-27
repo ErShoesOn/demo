@@ -28,12 +28,6 @@ export default function TourPackagesPage() {
         title="Private itineraries, planned around the road."
         description="These outlines show how a private professionally-driven journey across Nepal can fit together. They are planning frameworks, not fixed products: dates, pace, vehicle and inclusions are confirmed with your quotation."
         crumbs={[{ label: "Tour Packages" }]}
-        image={{
-          src: "/images/muktinath-temple.jpg",
-          alt: "The main temple at Muktinath in Nepal",
-          caption:
-            "Muktinath Temple. Photo: Nepal Trek Adventures, CC BY 4.0, via Wikimedia Commons. Illustrative travel photography, not a fleet photo.",
-        }}
         actions={
           <>
             <ButtonLink href="/contact#inquiry" variant="gold" size="lg">
