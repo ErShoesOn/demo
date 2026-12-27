@@ -19,7 +19,7 @@ const poppins = Poppins({
 });
 
 const defaultTitle =
-  "Majestic Rentals | professionally-Driven Car Rentals in Nepal";
+  "Majestic Rentals | Professionally-Driven Car Rentals in Nepal";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -65,34 +65,12 @@ export const metadata: Metadata = {
     : { index: false, follow: false },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any", type: "image/svg+xml" },
-      { url: "/favicon-32x32.svg", sizes: "32x32", type: "image/svg+xml" },
-      { url: "/favicon-16x16.svg", sizes: "16x16", type: "image/svg+xml" },
-      { url: "/apple-touch-icon.svg", sizes: "180x180", type: "image/svg+xml" },
-      { url: "/android-chrome-192x192.svg", sizes: "192x192", type: "image/svg+xml" },
-      { url: "/android-chrome-512x512.svg", sizes: "512x512", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any", type: "image/x-icon" },
+      { url: "/favicon.svg", sizes: "any", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.svg", sizes: "180x180", type: "image/svg+xml" }],
-    other: [
-      {
-        rel: "icon",
-        url: "/favicon.ico",
-        sizes: "any",
-        type: "image/svg+xml",
-      },
-      {
-        rel: "icon",
-        url: "/favicon-32x32.svg",
-        sizes: "32x32",
-        type: "image/svg+xml",
-      },
-      {
-        rel: "icon",
-        url: "/favicon-16x16.svg",
-        sizes: "16x16",
-        type: "image/svg+xml",
-      },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   other: {
     "content-language": defaultLocale,

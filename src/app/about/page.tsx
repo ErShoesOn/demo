@@ -20,9 +20,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Majestic Rentals",
+  title: "About Our Kathmandu Car Rental Company",
   description:
-    "Majestic Rentals is a Kathmandu-based professionally-driven car rental service for city travel, airport transfers and journeys across Nepal. Learn how we work.",
+    "Majestic Rentals is a Kathmandu-based car rental company in Nepal offering professionally-driven cars for city travel, airport transfers and journeys across Nepal. Learn how we work.",
   path: "/about",
 });
 

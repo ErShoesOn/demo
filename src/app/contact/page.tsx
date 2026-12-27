@@ -24,9 +24,9 @@ function buildWhatsAppUrl(message: string): string {
 }
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
+  title: "Contact Our Kathmandu Car Rental Team",
   description:
-    "Send an enquiry to Majestic Rentals for chauffeur-driven car rental in Nepal. Share your trip details and we will follow up on WhatsApp with availability and a written quotation.",
+    "Contact Majestic Rentals, a car rental company in Kathmandu, Nepal, for professionally-driven cars, airport transfers and intercity travel. Share your trip details for a written quotation.",
   path: "/contact",
 });
 

@@ -56,6 +56,9 @@ export function pageMetadata({
     description,
     alternates: {
       canonical: url,
+      types: {
+        "text/plain": absoluteUrl("/llms.txt"),
+      },
     },
     robots:
       noindex || !indexingAllowed()

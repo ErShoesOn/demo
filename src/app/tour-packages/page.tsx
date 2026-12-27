@@ -14,9 +14,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Nepal Tour Packages with a Private professionally",
+  title: "Nepal Tour Packages with a Private Driver",
   description:
-    "Explore indicative private tour itineraries for the Kathmandu Valley, Pokhara and Chitwan. professionally-driven transport with a written quotation before confirmation.",
+    "Explore indicative private tour itineraries for the Kathmandu Valley, Pokhara and Chitwan. Professionally-driven transport with a written quotation before confirmation.",
   path: "/tour-packages",
 });
 
@@ -68,7 +68,7 @@ export default function TourPackagesPage() {
               <div className="mt-7">
                 <CheckList
                   items={[
-                    "A private vehicle and professionally for the agreed itinerary",
+                    "A private vehicle and professional driver for the agreed itinerary",
                     "A route and daily rhythm discussed before you confirm",
                     "Written inclusions, exclusions and quotation",
                     "Flexibility to adjust the pace where the plan allows",

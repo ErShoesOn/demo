@@ -18,14 +18,14 @@ import { QuickInquiryCard } from "@/components/quick-inquiry-card";
 import { SectionHeading } from "@/components/section-heading";
 import { homepageFaqs } from "@/data/faqs";
 import { tourPackages } from "@/data/packages";
-import { siteConfig } from "@/data/site";
 import { vehicleCategories } from "@/data/vehicles";
 import { faqSchema, howToSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Majestic Rentals | professionally-Driven Car Rentals in Nepal",
-  description: siteConfig.description,
+  title: "Car Rental Company in Kathmandu & Nepal | Majestic Rentals",
+  description:
+    "Looking for a car rental company in Kathmandu and Nepal? Majestic Rentals provides professionally-driven cars, airport transfers and intercity travel nationwide. Rated 5.0 on Google (43 reviews). Get a written quotation.",
   path: "/",
   absoluteTitle: true,
 });
@@ -124,6 +124,11 @@ export default function HomePage() {
             <div className="pt-2">
               <p className="text-[1.35rem] font-bold text-[#143A77]">
                 Why Travel with Majestic Rentals?
+              </p>
+              <p className="mt-2 text-sm leading-6 text-[#5B6472]">
+                Majestic Rentals is a Kathmandu-based car rental company in Nepal
+                providing professionally-driven cars for airport transfers, city
+                travel and intercity journeys across the country.
               </p>
               <ul className="mt-5 space-y-3">
                 {[

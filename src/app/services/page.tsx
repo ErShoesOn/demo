@@ -14,9 +14,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Private Transport & Helicopter Charter Services in Nepal",
+  title: "Car Rental & Private Transport Services in Kathmandu, Nepal",
   description:
-    "Explore Majestic Rentals services: professionally-driven car rental, helicopter charter, airport transfers, corporate transport, wedding transport and intercity travel in Nepal.",
+    "Professionally-driven car rental, airport transfers, corporate transport, wedding transport, intercity travel and helicopter charter inquiries in Kathmandu and across Nepal.",
   path: "/services",
 });
 
@@ -50,11 +50,7 @@ export default function ServicesPage() {
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services
-              .filter(
-                (service) =>
-                  service.slug !== "gosaikunda-helicopter-tour" &&
-                  service.slug !== "muktinath-helicopter-tour",
-              )
+              .filter((service) => service.icon !== "helicopter")
               .map((service) => (
                 <ServiceCard key={service.slug} service={service} />
               ))}
@@ -74,7 +70,7 @@ export default function ServicesPage() {
               <div className="mt-7">
                 <CheckList
                   items={[
-                    "A private vehicle and professional professionally",
+                    "A private vehicle and professional driver",
                     "A route and pickup plan agreed before departure",
                     "A written quotation with inclusions and exclusions",
                     "One point of contact for questions before travel",

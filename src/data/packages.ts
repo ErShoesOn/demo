@@ -30,7 +30,7 @@ export const tourPackages: TourPackage[] = [
     name: "Kathmandu Valley Heritage",
     duration: "3 days / 2 nights",
     summary:
-      "A short private itinerary covering the valley's best-known heritage sites with a professionally on hand.",
+      "A short private itinerary covering the valley's best-known heritage sites with a professional driver on hand.",
     intro: [
       "This three-day outline is designed for travellers who want a thoughtful introduction to the Kathmandu Valley without rushing between sites. It combines the old city, Boudhanath and the historic cities of Patan and Bhaktapur.",
       "The itinerary is indicative. We confirm timings, vehicle category and the final route with your quotation, and can adjust the pace to your interests.",
@@ -187,7 +187,7 @@ export const tourPackages: TourPackage[] = [
     ],
     seoTitle: "Kathmandu and Pokhara Tour Package",
     seoDescription:
-      "Request a private 5-day Kathmandu and Pokhara itinerary with a professionally. Combine valley heritage, a scenic road journey and lakeside time in Pokhara.",
+      "Request a private 5-day Kathmandu and Pokhara itinerary with a professional driver. Combine valley heritage, a scenic road journey and lakeside time in Pokhara.",
   },
   {
     slug: "kathmandu-chitwan-pokhara",
@@ -284,7 +284,7 @@ export const tourPackages: TourPackage[] = [
     ],
     seoTitle: "Kathmandu Chitwan Pokhara Tour Package",
     seoDescription:
-      "Request a private 7-day Kathmandu, Chitwan and Pokhara itinerary with a professionally. Plan valley heritage, wildlife and lakeside travel in one route.",
+      "Request a private 7-day Kathmandu, Chitwan and Pokhara itinerary with a professional driver. Plan valley heritage, wildlife and lakeside travel in one route.",
   },
 ];
 

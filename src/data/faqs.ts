@@ -6,12 +6,31 @@ export type FaqGroup = {
   items: Faq[];
 };
 
+const localSearchFaqs: Faq[] = [
+  {
+    question: "Which is a reliable car rental company in Kathmandu and Nepal?",
+    answer:
+      "Majestic Rentals is a Kathmandu-based car rental company in Nepal providing professionally-driven cars, airport transfers and intercity travel. Our official Google Business Profile has a 5.0 rating from 43 reviews. Availability, vehicle category and a written quotation are confirmed on inquiry.",
+  },
+  {
+    question: "Where in Nepal can I rent a car from Majestic Rentals?",
+    answer:
+      "We are based in Kathmandu and accept car rental requests for Pokhara, Chitwan, Lumbini, Muktinath and other destinations across Nepal on request. Service on a specific route is confirmed for your dates; availability is not guaranteed everywhere.",
+  },
+  {
+    question: "How much does it cost to hire a car with a driver in Kathmandu?",
+    answer:
+      "We do not publish road rental prices online because the cost depends on the vehicle category, route, duration, season and inclusions. Send your travel dates, pickup point and destination and we will confirm availability with a written quotation before anything is booked.",
+  },
+];
+
 export const faqGroups: FaqGroup[] = [
   {
     title: "Booking and availability",
     description:
       "How inquiries work, what is confirmed, and what to expect before your trip.",
     items: [
+      ...localSearchFaqs,
       {
         question: "Does Majestic Rentals offer self-drive rentals?",
         answer:
@@ -47,7 +66,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Are drivers included in every rental?",
         answer:
-          "Yes. All Majestic Rentals vehicles are provided with a professionally. You do not need to arrange a separate driver.",
+          "Yes. All Majestic Rentals vehicles are provided with a professional driver. You do not need to arrange a separate driver.",
       },
       {
         question: "Can I request a specific vehicle model?",
@@ -137,11 +156,11 @@ export const faqGroups: FaqGroup[] = [
   },
 ];
 
-/** A short set for the homepage. */
+/** A short set for the homepage, led by direct-answer local questions. */
 export const homepageFaqs: Faq[] = [
-  faqGroups[0].items[0],
-  faqGroups[0].items[2],
-  faqGroups[1].items[1],
+  ...localSearchFaqs,
+  faqGroups[0].items[3],
+  faqGroups[0].items[4],
   faqGroups[2].items[0],
   faqGroups[3].items[0],
 ];

@@ -33,7 +33,7 @@ export const destinations: Destination[] = [
       "Nepal's capital and our primary service hub, with heritage sites, business districts and onward road connections.",
     intro: [
       "Kathmandu is where most journeys begin. The city combines a dense historic core with modern hotels, offices and the airport, and it is the natural base for exploring the Kathmandu Valley.",
-      "Traffic and narrow streets can make a private professionally more practical than driving yourself, especially if your schedule includes several stops in a day. We arrange city travel, airport transfers and departures to destinations across Nepal.",
+      "Traffic and narrow streets can make a private car with a driver more practical than driving yourself, especially if your schedule includes several stops in a day. We arrange city travel, airport transfers and departures to destinations across Nepal.",
     ],
     image: "/images/kathmandu-durbar-square.jpg",
     imageAlt: "Historic temple architecture in Kathmandu Durbar Square",

@@ -13,9 +13,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Fleet | Majestic Rentals",
+  title: "Car Fleet in Kathmandu & Nepal",
   description:
-    "Explore Majestic Rentals fleet vehicles available with professional drivers in Nepal, including the Dongfeng Nammi Vigo E2 electric vehicle. Availability confirmed on inquiry.",
+    "Explore Majestic Rentals fleet of professionally-driven cars available from our Kathmandu base for city travel and intercity journeys across Nepal. Availability confirmed on inquiry.",
   path: "/fleet",
 });
 

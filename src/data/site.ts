@@ -45,7 +45,7 @@ export const siteConfig: SiteConfig = {
   url: "https://www.majesticrentals.com.np",
   tagline: "Premium professionally-driven car rentals across Nepal",
   description:
-    "Majestic Rentals arranges premium professionally-driven car rentals, helicopter charter requests, airport transfers and private travel across Nepal. Based in Kathmandu, serving travellers nationwide. Send an inquiry for availability and a quotation.",
+    "Majestic Rentals is a Kathmandu-based car rental company in Nepal offering professionally-driven cars, airport transfers, intercity travel and helicopter charter inquiries. Rated 5.0 on Google from 43 reviews. Send an inquiry for availability and a written quotation.",
   locale: "en_NP",
   hub: "Kathmandu, Nepal",
   contact: {
@@ -75,27 +75,7 @@ export type NavItem = {
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Our Fleet", href: "/fleet" },
-  {
-    label: "Helicopter",
-    href: "/helicopter",
-    children: [
-      {
-        label: "Helicopter Charter",
-        href: "/services/helicopter-charter",
-        description: "Custom scenic flights and aerial transfers",
-      },
-      {
-        label: "Gosaikunda Heli Tour",
-        href: "/services/gosaikunda-helicopter-tour",
-        description: "Sacred alpine lake in Langtang National Park",
-      },
-      {
-        label: "Muktinath Heli Tour",
-        href: "/services/muktinath-helicopter-tour",
-        description: "Muktinath Temple in Mustang",
-      },
-    ],
-  },
+  { label: "Helicopter", href: "/helicopter" },
   { label: "Tour Packages", href: "/tour-packages" },
   { label: "Contact", href: "/contact" },
 ];
@@ -112,7 +92,7 @@ export const footerNav = {
     { label: "FAQs", href: "/faqs" },
   ],
   services: [
-    { label: "professionally-Driven Rentals", href: "/services/professionally-driven-car-rental" },
+    { label: "Professionally-Driven Rentals", href: "/services/professionally-driven-car-rental" },
     { label: "Helicopter Charter", href: "/services/helicopter-charter" },
     { label: "Gosaikunda Heli Tour", href: "/services/gosaikunda-helicopter-tour" },
     { label: "Muktinath Heli Tour", href: "/services/muktinath-helicopter-tour" },

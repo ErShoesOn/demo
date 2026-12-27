@@ -362,7 +362,7 @@ export const articles: Article[] = [
       {
         question: "Are electric vehicles available with a driver?",
         answer:
-          "At Majestic Rentals, EV rentals are professionally-driven only. Availability depends on the vehicle, dates and route. We do not offer self-drive EV rentals.",
+          "Electric vehicles are part of the Majestic Rentals fleet and are provided with a professional driver, subject to availability on your dates and route. We do not offer a separate EV rental service or self-drive rentals.",
       },
       {
         question: "Can an EV handle a mountain route?",

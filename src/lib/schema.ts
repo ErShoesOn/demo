@@ -1,3 +1,4 @@
+import { services } from "@/data/services";
 import { siteConfig } from "@/data/site";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -27,23 +28,29 @@ export function organizationSchema() {
     legalName: siteConfig.legalName,
     url: siteConfig.url,
     description: siteConfig.description,
-    areaServed: {
-      "@type": "Country",
-      name: "Nepal",
-    },
+    areaServed: [
+      { "@type": "City", name: "Kathmandu" },
+      { "@type": "Country", name: "Nepal" },
+    ],
     knowsLanguage: ["en", "ne"],
     ...(hasContact ? { contactPoint } : {}),
-    ...(siteConfig.contact.address
-      ? {
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: siteConfig.contact.address,
-            addressLocality: "Kathmandu",
-            addressCountry: "NP",
-          },
-        }
-      : {}),
-    ...(siteConfig.contact.mapsUrl ? { sameAs: [siteConfig.contact.mapsUrl] } : {}),
+    address: {
+      "@type": "PostalAddress",
+      ...(siteConfig.contact.address
+        ? { streetAddress: siteConfig.contact.address }
+        : {}),
+      addressLocality: "Kathmandu",
+      addressRegion: "Bagmati Province",
+      addressCountry: "NP",
+    },
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/images/main-logo.png`,
+    },
+    sameAs: [
+      ...siteConfig.social.map((item) => item.href),
+      ...(siteConfig.contact.mapsUrl ? [siteConfig.contact.mapsUrl] : []),
+    ],
     ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
   };
@@ -62,43 +69,62 @@ export function localBusinessSchema() {
   if (siteConfig.contact.phone) contactPoint.telephone = siteConfig.contact.phone;
   if (siteConfig.contact.email) contactPoint.email = siteConfig.contact.email;
 
-  const geo = siteConfig.contact.mapsUrl
-    ? {
-        "@type": "GeoCoordinates",
-      }
-    : {};
+  const roadServices = services.filter((service) => service.icon !== "helicopter");
 
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "AutoRental",
     "@id": `${siteConfig.url}/#localbusiness`,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
     description: siteConfig.description,
-    image: `${siteConfig.url}/images/logo.svg`,
+    image: `${siteConfig.url}/images/mr-mark.png`,
     telephone: siteConfig.contact.phone || undefined,
     email: siteConfig.contact.email || undefined,
-    address: siteConfig.contact.address
-      ? {
-          "@type": "PostalAddress",
-          streetAddress: siteConfig.contact.address,
-          addressLocality: "Kathmandu",
-          addressRegion: "Bagmati Province",
-          postalCode: "",
-          addressCountry: "NP",
-        }
-      : undefined,
-    areaServed: {
-      "@type": "Country",
-      name: "Nepal",
+    address: {
+      "@type": "PostalAddress",
+      ...(siteConfig.contact.address
+        ? { streetAddress: siteConfig.contact.address }
+        : {}),
+      addressLocality: "Kathmandu",
+      addressRegion: "Bagmati Province",
+      addressCountry: "NP",
+    },
+    areaServed: [
+      { "@type": "City", name: "Kathmandu" },
+      { "@type": "City", name: "Pokhara" },
+      { "@type": "City", name: "Chitwan" },
+      { "@type": "City", name: "Lumbini" },
+      { "@type": "Country", name: "Nepal" },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Car rental and private transport services in Kathmandu and Nepal",
+      itemListElement: roadServices.map((service, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Service",
+          name: service.name,
+          description: service.summary,
+          url: absoluteUrl(`/services/${service.slug}`),
+          provider: { "@id": `${siteConfig.url}/#organization` },
+          areaServed: {
+            "@type": "Country",
+            name: "Nepal",
+          },
+        },
+      })),
     },
     knowsLanguage: ["en", "ne"],
     ...(siteConfig.contact.mapsUrl ? { hasMap: siteConfig.contact.mapsUrl } : {}),
-    ...(siteConfig.contact.mapsUrl ? { geo } : {}),
     ...(siteConfig.contact.hours ? { openingHours: siteConfig.contact.hours } : {}),
     priceRange: "$$",
-    servesCuisine: undefined,
+    sameAs: [
+      ...siteConfig.social.map((item) => item.href),
+      ...(siteConfig.contact.mapsUrl ? [siteConfig.contact.mapsUrl] : []),
+    ],
     ...(siteConfig.contact.phone || siteConfig.contact.email
       ? { contactPoint: [contactPoint] }
       : {}),
@@ -136,11 +162,17 @@ export function serviceSchema({
   description,
   path,
   serviceType,
+  priceAmount,
+  priceCurrency = "USD",
+  priceNote,
 }: {
   name: string;
   description: string;
   path: string;
   serviceType?: string;
+  priceAmount?: string;
+  priceCurrency?: string;
+  priceNote?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -150,10 +182,21 @@ export function serviceSchema({
     url: absoluteUrl(path),
     serviceType: serviceType ?? name,
     provider: { "@id": `${siteConfig.url}/#organization` },
-    areaServed: {
-      "@type": "Country",
-      name: "Nepal",
-    },
+    areaServed: [
+      { "@type": "City", name: "Kathmandu" },
+      { "@type": "Country", name: "Nepal" },
+    ],
+    ...(priceAmount
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: priceAmount,
+            priceCurrency,
+            url: absoluteUrl(path),
+            ...(priceNote ? { description: priceNote } : {}),
+          },
+        }
+      : {}),
   };
 }
 

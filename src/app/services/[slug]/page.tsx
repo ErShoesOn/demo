@@ -248,6 +248,9 @@ export default async function ServicePage({ params }: PageProps) {
             name: service.name,
             description: service.seoDescription,
             path: `/services/${service.slug}`,
+            priceAmount: service.priceAmount,
+            priceCurrency: service.priceAmount ? "USD" : undefined,
+            priceNote: service.priceNote,
           }),
           faqSchema(service.faqs),
           breadcrumbSchema([

@@ -1,3 +1,4 @@
+import { heliTours } from "@/data/heli-tours";
 import type { Faq } from "@/data/types";
 
 export type ServiceIcon =
@@ -22,6 +23,7 @@ export type Service = {
   imageFit?: string;
   imageCutout?: boolean;
   priceLabel?: string;
+  priceAmount?: string;
   priceNote?: string;
   highlights: string[];
   included: string[];
@@ -32,11 +34,11 @@ export type Service = {
   seoDescription: string;
 };
 
-export const services: Service[] = [
+const coreServices: Service[] = [
   {
     slug: "professionally-driven-car-rental",
-    name: "professionally-Driven Car Rental",
-    navLabel: "professionally-Driven Rentals",
+    name: "Professionally-Driven Car Rental",
+    navLabel: "Professionally-Driven Rentals",
     icon: "professionally",
     summary:
       "A private vehicle and driver for city days, business travel, family trips and special occasions.",
@@ -56,7 +58,7 @@ export const services: Service[] = [
       "A written quotation before confirmation",
     ],
     included: [
-      "Vehicle and professionally for the agreed itinerary",
+      "Vehicle and professional driver for the agreed itinerary",
       "Fuel and driver allowance as stated in your quotation",
       "Pickup and drop-off within the agreed route",
       "Pre-trip coordination by phone or WhatsApp",
@@ -95,9 +97,9 @@ export const services: Service[] = [
           "Small changes can often be accommodated, but additional distance, time or stops may affect the final charge. Speak to your driver and our team before making significant changes.",
       },
     ],
-    seoTitle: "professionally-Driven Car Rental in Nepal",
+    seoTitle: "Professionally-Driven Car Rental in Kathmandu & Nepal",
     seoDescription:
-      "Request a professionally-driven car rental in Nepal for city travel, business trips, family journeys and special occasions. Private vehicle, professional driver and a written quotation.",
+      "Request a professionally-driven car rental in Kathmandu and Nepal for city travel, business trips, family journeys and special occasions. Private vehicle, driver and a written quotation.",
   },
   {
     slug: "helicopter-charter",
@@ -203,6 +205,11 @@ export const services: Service[] = [
     ],
     faqs: [
       {
+        question: "How much does the Gosaikunda helicopter tour cost?",
+        answer:
+          "The indicative private charter price is US$ 1,800 per helicopter for the Gosaikunda helicopter tour from Kathmandu. This is a starting price, not a guaranteed final fare: taxes, national park permits, passenger and baggage load, operator availability and any meals or transfers are confirmed in a written quotation before booking.",
+      },
+      {
         question: "How long does the Gosaikunda helicopter tour take?",
         answer:
           "Operator itineraries typically allow around 4–5 hours from Kathmandu and back, including a brief stop at Gosaikunda Lake. Actual timing depends on weather, air traffic and landing conditions on the day.",
@@ -233,6 +240,7 @@ export const services: Service[] = [
     imageCaption:
       "Gosaikunda Lake. Charter availability, flight plan and quotation are confirmed on request.",
     priceLabel: "From US$ 1,800 per helicopter",
+    priceAmount: "1800",
     priceNote:
       "Indicative private charter price per helicopter. Final quotation depends on date, passenger and baggage load, operator availability and what is included (such as taxes, permits, meals or transfers). Availability and flight conditions are confirmed before booking.",
     seoTitle: "Gosaikunda Helicopter Tour from Kathmandu | Charter Inquiry",
@@ -277,6 +285,11 @@ export const services: Service[] = [
     ],
     faqs: [
       {
+        question: "How much does the Muktinath helicopter tour cost?",
+        answer:
+          "The indicative private charter price is US$ 5,000 per helicopter for the Muktinath helicopter tour from Kathmandu or Pokhara. This is a starting price, not a guaranteed final fare: departure city, date, taxes, permits, passenger and baggage load, operator availability and any meals or transfers are confirmed in a written quotation before booking.",
+      },
+      {
         question: "Can the Muktinath helicopter tour depart from Pokhara as well as Kathmandu?",
         answer:
           "Yes. Both Kathmandu and Pokhara departures can be requested. Share your preferred starting city and we will check available flight plans and quote accordingly.",
@@ -307,6 +320,7 @@ export const services: Service[] = [
     imageCaption:
       "Muktinath Temple. Charter availability, flight plan and quotation are confirmed on request.",
     priceLabel: "From US$ 5,000 per helicopter",
+    priceAmount: "5000",
     priceNote:
       "Indicative private charter price per helicopter. Final quotation depends on departure city, date, passenger and baggage load, operator availability and what is included (such as taxes, permits, meals or transfers). Availability and flight conditions are confirmed before booking.",
     seoTitle: "Muktinath Helicopter Tour from Kathmandu & Pokhara | Charter Inquiry",
@@ -336,7 +350,7 @@ export const services: Service[] = [
       "One-way and round-trip requests",
     ],
     included: [
-      "Vehicle and professionally for the confirmed transfer",
+      "Vehicle and professional driver for the confirmed transfer",
       "Pickup or drop-off at the agreed airport meeting point",
       "Flight and arrival-time coordination",
       "Written quotation including any waiting-time terms",
@@ -377,7 +391,7 @@ export const services: Service[] = [
     ],
     seoTitle: "Kathmandu Airport Transfer & Pickup",
     seoDescription:
-      "Request a private Kathmandu airport transfer with a professionally. Arrival pickup and departure drop-off at Tribhuvan International Airport, coordinated around your flight.",
+      "Request a private Kathmandu airport transfer with a professional driver. Arrival pickup and departure drop-off at Tribhuvan International Airport, coordinated around your flight.",
   },
   {
     slug: "corporate-transport",
@@ -402,7 +416,7 @@ export const services: Service[] = [
       "One point of contact for the itinerary",
     ],
     included: [
-      "Vehicle and professionally for the agreed business schedule",
+      "Vehicle and professional driver for the agreed business schedule",
       "Pickup coordination for the named locations",
       "Pre-trip review of the itinerary and waiting time",
       "A written quotation before confirmation",
@@ -465,7 +479,7 @@ export const services: Service[] = [
       "Decoration discussed as a separate requirement",
     ],
     included: [
-      "Vehicle and professionally for the agreed event schedule",
+      "Vehicle and professional driver for the agreed event schedule",
       "Coordination of pickup times and locations",
       "Pre-event review of the route and timing",
       "Written quotation covering the confirmed plan",
@@ -506,7 +520,7 @@ export const services: Service[] = [
     ],
     seoTitle: "Wedding Car Rental in Kathmandu",
     seoDescription:
-      "Request wedding and event transport in Kathmandu with a professionally. Private vehicles for wedding parties, receptions, guest movement and special occasions.",
+      "Request wedding and event transport in Kathmandu with a professional driver. Private vehicles for wedding parties, receptions, guest movement and special occasions.",
   },
   {
     slug: "intercity-travel",
@@ -531,7 +545,7 @@ export const services: Service[] = [
       "Route advice before you confirm",
     ],
     included: [
-      "Vehicle and professionally for the agreed route",
+      "Vehicle and professional driver for the agreed route",
       "Pickup and drop-off at the confirmed locations",
       "Pre-trip route and timing discussion",
       "Written quotation including any overnight arrangements",
@@ -575,6 +589,8 @@ export const services: Service[] = [
       "Private professionally-driven intercity travel in Nepal. Request a car between Kathmandu, Pokhara, Chitwan, Lumbini and other destinations with a clear written quotation.",
   },
 ];
+
+export const services: Service[] = [...coreServices, ...heliTours];
 
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
