@@ -31,6 +31,7 @@ export function FleetMarquee({ vehicles }: { vehicles: VehicleCategory[] }) {
                   alt={vehicle.imageAlt || vehicle.name}
                   fill
                   sizes="320px"
+                  quality={50}
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               ) : (
