@@ -32,6 +32,7 @@ export default function DestinationsPage() {
           alt: "Phewa Lake in Pokhara with hills in the background",
           caption:
             "Phewa Lake, Pokhara. Photo: Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons. Illustrative travel photography.",
+          overlay: false,
         }}
         actions={
           <>

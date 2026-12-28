@@ -63,10 +63,10 @@ export default function HomePage() {
       <section className="relative isolate bg-[#0f2344]">
         <div aria-hidden="true" className="absolute inset-0">
           <Image
-            src="/images/hero-section.png"
+            src="/images/hero-section-v2.webp"
             alt=""
             fill
-            priority
+            preload
             sizes="100vw"
             className="object-cover object-center"
           />
@@ -126,7 +126,12 @@ export default function HomePage() {
                 Why Travel with Majestic Rentals?
               </p>
               <p className="mt-2 text-sm leading-6 text-[#5B6472]">
-                Majestic Rentals is a Kathmandu-based car rental company in Nepal
+                <Link
+                  href="/car-rental-kathmandu"
+                  className="font-semibold text-[#143A77] underline decoration-[#FC4F01] decoration-2 underline-offset-2 hover:text-[#cc3c00]"
+                >
+                  Majestic Rentals is a Kathmandu-based car rental company in Nepal
+                </Link>{" "}
                 providing professionally-driven cars for airport transfers, city
                 travel and intercity journeys across the country.
               </p>
@@ -169,7 +174,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="content-deferred bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -190,7 +195,7 @@ export default function HomePage() {
         </div>
       </section>
 
-<section className="overflow-hidden border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
+<section className="content-deferred overflow-hidden border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-700">
@@ -290,7 +295,7 @@ export default function HomePage() {
 
       <GoogleReviewsSection />
 
-      <section className="border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
+      <section className="content-deferred border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -317,7 +322,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="content-deferred bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div>
@@ -344,7 +349,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/faqs"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-navy-950"
+                className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-navy-950"
               >
                 <CheckCircle2 className="h-4 w-4 text-gold-700" aria-hidden="true" />
                 Read all FAQs

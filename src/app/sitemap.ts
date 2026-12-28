@@ -17,6 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: url("/"), changeFrequency: "weekly", priority: 1 },
+    {
+      url: url("/car-rental-kathmandu"),
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
     { url: url("/about"), changeFrequency: "monthly", priority: 0.7 },
     { url: url("/fleet"), changeFrequency: "weekly", priority: 0.9 },
     { url: url("/services"), changeFrequency: "weekly", priority: 0.9 },

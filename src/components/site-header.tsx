@@ -71,7 +71,7 @@ export function SiteHeader() {
               height={360}
               sizes="180px"
               className="block h-12 w-auto object-contain"
-              priority
+              fetchPriority="high"
             />
           </Link>
 

@@ -31,6 +31,7 @@ export default function RoutesPage() {
           alt: "A highway winding through green hills in Nepal",
           caption:
             "Illustrative image: Prithvi Highway, Nepal. Photo: Anup Sadi, CC BY-SA 4.0, via Wikimedia Commons.",
+          overlay: false,
         }}
         actions={
           <>

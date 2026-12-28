@@ -85,7 +85,7 @@ export default async function VehicleCategoryPage({ params }: PageProps) {
                       fill
                       sizes="(min-width: 1024px) 60vw, 100vw"
                       className="object-cover"
-                      priority
+                      preload
                     />
                   </div>
 

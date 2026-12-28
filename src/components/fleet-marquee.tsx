@@ -19,6 +19,8 @@ export function FleetMarquee({ vehicles }: { vehicles: VehicleCategory[] }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     let raf = 0;
     const step = () => {
       if (!pausedRef.current) {
@@ -33,8 +35,30 @@ export function FleetMarquee({ vehicles }: { vehicles: VehicleCategory[] }) {
       }
       raf = window.requestAnimationFrame(step);
     };
-    raf = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(raf);
+    const start = () => {
+      if (!raf) raf = window.requestAnimationFrame(step);
+    };
+    const stop = () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    // Only animate while the marquee is near the viewport so the initial
+    // render and hero interaction stay free of background main-thread work.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) start();
+        else stop();
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      stop();
+      if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+    };
   }, []);
 
   const nudge = (dir: -1 | 1) => {

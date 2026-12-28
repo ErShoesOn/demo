@@ -355,9 +355,9 @@ export const destinations: Destination[] = [
           "Muktinath sits at high altitude. Some travellers feel the effects, so take the ascent gradually and seek medical advice if you have concerns. Travel insurance is strongly recommended.",
       },
     ],
-    seoTitle: "Kathmandu to Muktinath Private Car",
+    seoTitle: "Muktinath by Private Car: Destination Guide",
     seoDescription:
-      "Plan a private professionally-driven journey from Kathmandu to Muktinath. Discuss route, season, overnight stops and vehicle suitability with Majestic Rentals.",
+      "Plan a private professionally-driven journey to Muktinath with Majestic Rentals. Discuss route, season, overnight stops and vehicle suitability on inquiry.",
   },
 ];
 

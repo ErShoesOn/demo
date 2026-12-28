@@ -97,7 +97,7 @@ export const vehicleCategories: VehicleCategory[] = [
     ],
     seoTitle: "Mitsubishi Pajero Rental with Driver in Nepal",
     seoDescription: "Book Mitsubishi Pajero with a professional driver from Majestic Rentals in Nepal. Availability confirmed on inquiry.",
-    image: "/images/fleet/mitsubishi-pajero-new.png",
+    image: "/images/fleet/mitsubishi-pajero-new-v2.webp",
     imageAlt: "Mitsubishi Pajero SUV from Majestic Rentals fleet",
   },
   {
@@ -147,7 +147,7 @@ export const vehicleCategories: VehicleCategory[] = [
     ],
     seoTitle: "Mahindra XEV 9S Rental with Driver in Nepal",
     seoDescription: "Book Mahindra XEV 9S electric SUV with a professional driver from Majestic Rentals in Nepal. Availability confirmed on inquiry.",
-    image: "/images/fleet/mahindra-xev9s.png",
+    image: "/images/fleet/mahindra-xev9s-v2.webp",
     imageAlt: "Mahindra XEV 9S electric SUV from Majestic Rentals fleet",
   },
   {
@@ -322,7 +322,7 @@ export const vehicleCategories: VehicleCategory[] = [
     ],
     seoTitle: "Wuling Eksion Rental with Driver in Nepal",
     seoDescription: "Book Wuling Eksion electric vehicle with a professional driver from Majestic Rentals in Nepal. Availability confirmed on inquiry.",
-    image: "/images/fleet/wuling-eksion.png",
+    image: "/images/fleet/wuling-eksion-v2.webp",
     imageAlt: "Wuling Eksion electric vehicle from Majestic Rentals fleet",
   },
   {
