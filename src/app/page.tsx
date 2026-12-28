@@ -66,7 +66,9 @@ export default function HomePage() {
             src="/images/hero-section-v2.webp"
             alt=""
             fill
-            preload
+            loading="eager"
+            fetchPriority="high"
+            quality={60}
             sizes="100vw"
             className="object-cover object-center"
           />
@@ -174,7 +176,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="content-deferred bg-white py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -195,7 +197,7 @@ export default function HomePage() {
         </div>
       </section>
 
-<section className="content-deferred overflow-hidden border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
+<section className="overflow-hidden border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-700">
@@ -295,7 +297,7 @@ export default function HomePage() {
 
       <GoogleReviewsSection />
 
-      <section className="content-deferred border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
+      <section className="border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -322,7 +324,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="content-deferred bg-white py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div>

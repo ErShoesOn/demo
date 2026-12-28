@@ -83,46 +83,54 @@
   }
 }
 
-/* Skeleton loading shimmer (used by loading.tsx boundaries). */
+/* Skeleton loading shimmer (used by loading.tsx boundaries).
+   Uses a composited transform so animated skeletons never block the main thread. */
 @keyframes skeleton-shimmer {
   from {
-    background-position: 200% 0;
+    transform: translateX(-100%);
   }
   to {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
 }
 
 .skeleton-block {
-  background-image: linear-gradient(
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(20, 58, 119, 0.08);
+}
+
+.skeleton-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
     90deg,
-    rgba(20, 58, 119, 0.06) 25%,
-    rgba(20, 58, 119, 0.13) 50%,
-    rgba(20, 58, 119, 0.06) 75%
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
   );
-  background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 .skeleton-dark .skeleton-block {
-  background-image: linear-gradient(
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.skeleton-dark .skeleton-block::after {
+  background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.08) 25%,
-    rgba(255, 255, 255, 0.17) 50%,
-    rgba(255, 255, 255, 0.08) 75%
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
   );
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton-block {
+  .skeleton-block::after {
     animation: none;
   }
-}
-
-/* Defer layout/paint of heavy below-the-fold sections until near the viewport. */
-.content-deferred {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
 }
 
 /* Light-blue booking hero surface (matches Gozo's #F0F8FF). */

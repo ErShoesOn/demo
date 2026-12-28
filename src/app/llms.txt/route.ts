@@ -5,10 +5,13 @@ import { vehicleCategories } from "@/data/vehicles";
 import { indexingAllowed } from "@/lib/seo";
 
 /**
- * Machine-readable business summary for answer engines and AI assistants.
+ * Machine-readable Markdown summary for answer engines and AI assistants.
  * Keep facts here consistent with the site's visible content and verified data.
  */
 export function GET() {
+  const url = siteConfig.url;
+  const line = (label: string, path: string) => `- [${label}](${url}${path})`;
+
   const lines: string[] = [
     `# ${siteConfig.name}`,
     "",
@@ -17,18 +20,18 @@ export function GET() {
     "## Direct answer",
     "",
     `${siteConfig.name} is a car rental company based in Kathmandu, Nepal. It provides professionally-driven cars for airport transfers, city travel, business transport and intercity journeys across Nepal, along with inquiry-led helicopter charters and tour packages. Self-drive rentals are not offered.`,
-    `Verified Google rating: ${googleReviewsProfile.rating.toFixed(1)} out of 5 from ${googleReviewsProfile.count} Google reviews (${googleReviewsProfile.url}).`,
+    `Verified Google rating: ${googleReviewsProfile.rating.toFixed(1)} out of 5 from ${googleReviewsProfile.count} Google reviews ([Official Google Business Profile](${googleReviewsProfile.url})).`,
     "",
-    `Canonical URL: ${siteConfig.url}`,
-    `Full text: ${siteConfig.url}/llms-full.txt`,
+    "- Canonical URL: " + url,
+    `- [Full text](${url}/llms-full.txt)`,
+    `- [XML Sitemap](${url}/sitemap.xml)`,
     `Business name: ${siteConfig.name}`,
     `Location: ${siteConfig.hub}`,
-    `Service area: Kathmandu, Pokhara, Chitwan, Lumbini, Muktinath, and nationwide Nepal on request`,
+    "Service area: Kathmandu, Pokhara, Chitwan, Lumbini, Muktinath, and nationwide Nepal on request",
     `Phone: ${siteConfig.contact.phone}`,
     `WhatsApp: ${siteConfig.contact.whatsapp}`,
     `Email: ${siteConfig.contact.email}`,
-    `Google Business Profile: ${siteConfig.social.find((item) => item.label === "Google")?.href ?? ""}`,
-    `Facebook: ${siteConfig.social.find((item) => item.label === "Facebook")?.href ?? ""}`,
+    ...siteConfig.social.map((item) => `- [${item.label}](${item.href})`),
     "",
     "## Car rental in Kathmandu and Nepal",
     "",
@@ -41,7 +44,7 @@ export function GET() {
     "",
     ...services.map(
       (service) =>
-        `- ${service.name} (${siteConfig.url}/services/${service.slug}): ${service.summary}${
+        `- [${service.name}](${url}/services/${service.slug}): ${service.summary}${
           service.priceLabel ? ` Indicative price: ${service.priceLabel}.` : ""
         }`,
     ),
@@ -54,7 +57,9 @@ export function GET() {
     "",
     "## Fleet (professionally-driven only)",
     "",
-    ...vehicleCategories.map((vehicle) => `- ${vehicle.name}`),
+    ...vehicleCategories.map(
+      (vehicle) => `- [${vehicle.name}](${url}/fleet/${vehicle.slug})`,
+    ),
     "",
     "## Important policies",
     "",
@@ -66,25 +71,25 @@ export function GET() {
     "",
     "## Key pages",
     "",
-    `- Home: ${siteConfig.url}/`,
-    `- Car Rental in Kathmandu & Nepal: ${siteConfig.url}/car-rental-kathmandu`,
-    `- Our Fleet: ${siteConfig.url}/fleet`,
-    `- All Services: ${siteConfig.url}/services`,
-    `- Helicopter Charter & Pilgrimage Tours: ${siteConfig.url}/helicopter`,
-    `- Gosaikunda Helicopter Tour: ${siteConfig.url}/services/gosaikunda-helicopter-tour`,
-    `- Muktinath Helicopter Tour: ${siteConfig.url}/services/muktinath-helicopter-tour`,
-    `- Tour Packages: ${siteConfig.url}/tour-packages`,
-    `- Destinations: ${siteConfig.url}/destinations`,
-    `- Route Guides: ${siteConfig.url}/routes`,
-    `- FAQs: ${siteConfig.url}/faqs`,
-    `- Contact & Inquiry: ${siteConfig.url}/contact`,
-    `- XML Sitemap: ${siteConfig.url}/sitemap.xml`,
+    line("Home", "/"),
+    line("Car Rental in Kathmandu & Nepal", "/car-rental-kathmandu"),
+    line("Our Fleet", "/fleet"),
+    line("All Services", "/services"),
+    line("Helicopter Charter & Pilgrimage Tours", "/helicopter"),
+    line("Gosaikunda Helicopter Tour", "/services/gosaikunda-helicopter-tour"),
+    line("Muktinath Helicopter Tour", "/services/muktinath-helicopter-tour"),
+    line("Tour Packages", "/tour-packages"),
+    line("Destinations", "/destinations"),
+    line("Route Guides", "/routes"),
+    line("FAQs", "/faqs"),
+    line("Reviews", "/reviews"),
+    line("Contact & Inquiry", "/contact"),
     "",
   ];
 
   return new Response(lines.join("\n"), {
     headers: {
-      "Content-Type": "text/plain; charset=utf-8",
+      "Content-Type": "text/markdown; charset=utf-8",
       "Cache-Control": "public, max-age=3600, s-maxage=86400",
       "X-Robots-Tag": indexingAllowed() ? "index, follow" : "noindex, nofollow",
     },

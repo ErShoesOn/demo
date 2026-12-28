@@ -488,6 +488,7 @@ export function QuickInquiryCard() {
               href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Get a Quote on WhatsApp"
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-br from-[#cc3c00] to-[#b23300] px-8 py-2.5 text-lg font-semibold tracking-[0.03em] text-white shadow-[0_10px_22px_-8px_rgba(252,79,1,0.55)] transition-transform hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#143A77] focus-visible:ring-offset-2"
             >
               Get a Quote

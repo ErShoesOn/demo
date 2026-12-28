@@ -1,13 +1,6 @@
-"use client";
-
 import Link from "next/link";
-import { useRef } from "react";
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Star,
-} from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
+import { ReviewMarqueeControls } from "@/components/review-marquee-controls";
 import {
   googleReviewsProfile,
   testimonials,
@@ -15,7 +8,7 @@ import {
 } from "@/data/testimonials";
 
 const MARQUEE_DURATION_MS = 240_000;
-const CARD_GAP_PX = 22;
+const REVIEWS_CONTAINER_ID = "reviews-marquee";
 
 function GoogleMark({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -109,44 +102,12 @@ function ReviewCard({ review }: { review: Testimonial }) {
   );
 }
 
+/** Server-rendered reviews: only the two arrow buttons hydrate on the client. */
 export function GoogleReviewsSection() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const groupRef = useRef<HTMLDivElement>(null);
-  const reducedMotionOffset = useRef(0);
   const reviews = testimonials;
 
-  const stepMarquee = (direction: -1 | 1) => {
-    const track = trackRef.current;
-    const group = groupRef.current;
-    if (!track || !group) return;
-
-    const animation = track.getAnimations()[0];
-    const groupWidth = group.getBoundingClientRect().width;
-    const cardWidth =
-      group.querySelector("article")?.getBoundingClientRect().width ?? 388;
-    const stepPx = cardWidth + CARD_GAP_PX;
-
-    if (!animation) {
-      reducedMotionOffset.current += direction * stepPx;
-      track.style.transform = `translateX(${reducedMotionOffset.current}px)`;
-      return;
-    }
-    if (!groupWidth) return;
-
-    const stepTime = (stepPx / groupWidth) * MARQUEE_DURATION_MS;
-    const current =
-      typeof animation.currentTime === "number" ? animation.currentTime : 0;
-    animation.currentTime =
-      (((current + direction * stepTime) % MARQUEE_DURATION_MS) +
-        MARQUEE_DURATION_MS) %
-      MARQUEE_DURATION_MS;
-  };
-
-  const arrowClass =
-    "absolute top-1/2 z-10 inline-flex h-[42px] w-[42px] -translate-y-1/2 items-center justify-center rounded-full border border-[#d6e3ee] bg-white/95 text-[#143A77] shadow-[0_8px_20px_rgba(31,67,96,0.16)] opacity-90 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3476E1] focus-visible:ring-offset-2";
-
   return (
-    <section className="content-deferred overflow-hidden bg-white py-16 sm:py-20">
+    <section className="overflow-hidden bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-8">
         <div className="mx-auto max-w-[720px] text-center">
           <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#102a43] sm:text-[2rem]">
@@ -157,14 +118,17 @@ export function GoogleReviewsSection() {
           </p>
         </div>
 
-        <div className="review-marquee-wrap relative mt-9 mx-auto max-w-[1240px]">
+        <div
+          id={REVIEWS_CONTAINER_ID}
+          className="review-marquee-wrap relative mt-9 mx-auto max-w-[1240px]"
+        >
           <div className="review-marquee">
             <div
-              ref={trackRef}
+              data-review-track=""
               className="review-marquee__track"
               style={{ animationDuration: `${MARQUEE_DURATION_MS}ms` }}
             >
-              <div ref={groupRef} className="review-marquee__group">
+              <div data-review-group="" className="review-marquee__group">
                 {reviews.map((review) => (
                   <ReviewCard key={review.name} review={review} />
                 ))}
@@ -177,57 +141,42 @@ export function GoogleReviewsSection() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => stepMarquee(-1)}
-            aria-label="Previous reviews"
-            className={`${arrowClass} left-2 sm:left-0`}
-          >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => stepMarquee(1)}
-            aria-label="Next reviews"
-            className={`${arrowClass} right-2 sm:right-0`}
-          >
-            <ChevronRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          <ReviewMarqueeControls containerId={REVIEWS_CONTAINER_ID} />
         </div>
 
         <div className="mx-auto mt-8 max-w-[1240px]">
-        <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#5a7084]">
-          <p>
-            More verified reviews on{" "}
-            <Link
-              href="/reviews"
-              className="font-semibold text-[#0867b2] hover:text-[#064e87] hover:underline"
-            >
-              our review policy
-            </Link>{" "}
-            and{" "}
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#5a7084]">
+            <p>
+              More verified reviews on{" "}
+              <Link
+                href="/reviews"
+                className="font-semibold text-[#0867b2] hover:text-[#064e87] hover:underline"
+              >
+                our review policy
+              </Link>{" "}
+              and{" "}
+              <a
+                href={googleReviewsProfile.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[#0867b2] hover:text-[#064e87] hover:underline"
+              >
+                Google
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              .
+            </p>
             <a
               href={googleReviewsProfile.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-[#0867b2] hover:text-[#064e87] hover:underline"
+              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full bg-[#2561c4] px-5 text-sm font-semibold text-white shadow-[0_8px_18px_-6px_rgba(37,97,196,0.45)] transition-colors hover:bg-[#143A77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#143A77] focus-visible:ring-offset-2"
             >
-              Google
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              View all {googleReviewsProfile.count} Google reviews
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            .
-          </p>
-          <a
-            href={googleReviewsProfile.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full bg-[#2561c4] px-5 text-sm font-semibold text-white shadow-[0_8px_18px_-6px_rgba(37,97,196,0.45)] transition-colors hover:bg-[#143A77] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#143A77] focus-visible:ring-offset-2"
-          >
-            View all {googleReviewsProfile.count} Google reviews
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </div>
         </div>
-      </div>
       </div>
     </section>
   );

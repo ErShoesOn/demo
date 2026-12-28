@@ -1,128 +1,21 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { FleetMarqueeControls } from "@/components/fleet-marquee-controls";
 import type { VehicleCategory } from "@/data/vehicles";
 
+const FLEET_CONTAINER_ID = "fleet-marquee";
+
+/** Server-rendered fleet row: only the tiny scroll controller hydrates. */
 export function FleetMarquee({ vehicles }: { vehicles: VehicleCategory[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
-  const pausedRef = useRef(false);
-  const resumeTimer = useRef<number | null>(null);
-
-  useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let raf = 0;
-    const step = () => {
-      if (!pausedRef.current) {
-        const max = el.scrollWidth / 2;
-        if (max > 0) {
-          if (el.scrollLeft >= max) {
-            el.scrollLeft = 0;
-          } else {
-            el.scrollLeft += 0.7;
-          }
-        }
-      }
-      raf = window.requestAnimationFrame(step);
-    };
-    const start = () => {
-      if (!raf) raf = window.requestAnimationFrame(step);
-    };
-    const stop = () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = 0;
-    };
-
-    // Only animate while the marquee is near the viewport so the initial
-    // render and hero interaction stay free of background main-thread work.
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) start();
-        else stop();
-      },
-      { rootMargin: "200px" },
-    );
-    observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-      stop();
-      if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
-    };
-  }, []);
-
-  const nudge = (dir: -1 | 1) => {
-    const el = ref.current;
-    if (!el) return;
-    setPaused(true);
-    pausedRef.current = true;
-    const max = el.scrollWidth / 2;
-    if (dir === 1 && el.scrollLeft >= max - 340) {
-      el.scrollLeft = 0;
-    } else if (dir === -1 && el.scrollLeft <= 0) {
-      el.scrollLeft = max;
-    }
-    el.scrollBy({ left: dir * 340, behavior: "smooth" });
-    if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
-    resumeTimer.current = window.setTimeout(() => {
-      setPaused(false);
-      pausedRef.current = false;
-    }, 1800);
-  };
-
   const loop = [...vehicles, ...vehicles];
 
   return (
-    <div
-      className="relative mt-10"
-      onMouseEnter={() => {
-        setPaused(true);
-        pausedRef.current = true;
-      }}
-      onMouseLeave={() => {
-        setPaused(false);
-        pausedRef.current = false;
-      }}
-      onFocusCapture={() => {
-        setPaused(true);
-        pausedRef.current = true;
-      }}
-      onBlurCapture={() => {
-        setPaused(false);
-        pausedRef.current = false;
-      }}
-    >
-      <div className="mb-4 flex justify-end gap-2">
-        <button
-          type="button"
-          aria-label="Scroll fleet left"
-          onClick={() => nudge(-1)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-200 bg-white text-navy-900 shadow-sm transition-colors hover:border-navy-400 hover:bg-navy-50"
-        >
-          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          aria-label="Scroll fleet right"
-          onClick={() => nudge(1)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-200 bg-white text-navy-900 shadow-sm transition-colors hover:border-navy-400 hover:bg-navy-50"
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden="true" />
-        </button>
-      </div>
+    <div id={FLEET_CONTAINER_ID} className="relative mt-10">
+      <FleetMarqueeControls containerId={FLEET_CONTAINER_ID} />
 
       <div
-        ref={ref}
+        data-fleet-track=""
         className="flex gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {loop.map((vehicle, index) => (
