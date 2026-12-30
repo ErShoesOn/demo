@@ -46,11 +46,7 @@ function initials(name: string) {
 
 function ReviewCard({ review }: { review: Testimonial }) {
   return (
-    <article className="relative flex w-[320px] min-h-[320px] shrink-0 flex-col overflow-hidden rounded-[8px] border border-[#e1eaf2] bg-white px-5 py-5 shadow-[0_10px_26px_rgba(31,67,96,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#bad4e8] hover:shadow-[0_14px_32px_rgba(31,67,96,0.14)] sm:w-[388px] sm:px-8">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1976d2] to-[#18a875]"
-      />
+    <article className="review-card relative flex w-[320px] min-h-[320px] shrink-0 flex-col overflow-hidden rounded-[8px] border border-[#e1eaf2] bg-white px-5 py-5 shadow-[0_10px_26px_rgba(31,67,96,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#bad4e8] hover:shadow-[0_14px_32px_rgba(31,67,96,0.14)] sm:w-[388px] sm:px-8">
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"
@@ -62,11 +58,7 @@ function ReviewCard({ review }: { review: Testimonial }) {
           <h3 className="truncate text-[15px] font-semibold text-[#102a43]">
             {review.name}
           </h3>
-          <p className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-xs text-[#60758a]">
-            <span
-              aria-hidden="true"
-              className="google-g-badge inline-block h-3.5 w-3.5 shrink-0"
-            />
+          <p className="review-card__date mt-0.5 flex items-center gap-1 whitespace-nowrap text-xs text-[#60758a]">
             {review.date} · {review.source ?? "Google"}
           </p>
         </div>

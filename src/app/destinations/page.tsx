@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Destinations Across Nepal",
   description:
-    "Destination guides for Kathmandu, Pokhara, Chitwan, Lumbini and Muktinath, with practical transport notes and private professionally-driven travel options.",
+    "Destination guides for Kathmandu, Pokhara, Mustang, Chitwan, Lumbini, Everest Region, Manang, Kalinchowk, Langtang Valley, Muktinath and Nagarkot, with practical transport notes and private professionally-driven travel options.",
   path: "/destinations",
 });
 
@@ -25,15 +25,8 @@ export default function DestinationsPage() {
       <PageHero
         eyebrow="Destinations"
         title="Where would you like to go?"
-        description="From the Kathmandu Valley to the lakeside streets of Pokhara, the lowlands of Chitwan and the high landscapes of Mustang. Explore the practical side of each destination before you plan the journey."
+        description="From the Kathmandu Valley and Nagarkot to lakeside Pokhara, lowland Chitwan and Lumbini, and the mountain routes toward Mustang, Manang, Kalinchowk, Langtang and the Everest region. Explore the practical side of each destination before you plan the journey."
         crumbs={[{ label: "Destinations" }]}
-        image={{
-          src: "/images/pokhara-phewa-lake.jpg",
-          alt: "Phewa Lake in Pokhara with hills in the background",
-          caption:
-            "Phewa Lake, Pokhara. Photo: Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons. Illustrative travel photography.",
-          overlay: false,
-        }}
         actions={
           <>
             <ButtonLink href="/contact#inquiry" variant="gold" size="lg">

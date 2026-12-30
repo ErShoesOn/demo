@@ -27,7 +27,7 @@ export function GET() {
     `- [XML Sitemap](${url}/sitemap.xml)`,
     `Business name: ${siteConfig.name}`,
     `Location: ${siteConfig.hub}`,
-    "Service area: Kathmandu, Pokhara, Chitwan, Lumbini, Muktinath, and nationwide Nepal on request",
+    "Service area: Kathmandu, Nagarkot, Pokhara, Chitwan, Lumbini, Mustang/Muktinath, Manang, Kalinchowk, Langtang trailhead transfers, Everest region Kathmandu transfers, and nationwide Nepal on request",
     `Phone: ${siteConfig.contact.phone}`,
     `WhatsApp: ${siteConfig.contact.whatsapp}`,
     `Email: ${siteConfig.contact.email}`,

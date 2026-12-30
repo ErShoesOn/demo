@@ -103,6 +103,88 @@ export const tourPackages: TourPackage[] = [
       "Request a private 3-day Kathmandu Valley heritage itinerary covering Durbar Square, Boudhanath, Patan and Bhaktapur with a professionally-driven vehicle.",
   },
   {
+    slug: "kathmandu-nagarkot-escape",
+    name: "Kathmandu & Nagarkot Escape",
+    duration: "4 days / 3 nights",
+    summary:
+      "A short private getaway combining Kathmandu heritage with a hill-station sunrise and mountain-view break in Nagarkot.",
+    intro: [
+      "This four-day outline suits travellers who want Kathmandu's culture with a quiet hill escape nearby. It pairs valley sightseeing with a Nagarkot stay for sunrise views when weather allows.",
+      "The itinerary is indicative. We confirm the route, stops, vehicle category and timing in your written quotation, and can adjust the pace to your arrival and departure.",
+    ],
+    image: "/images/boudhanath-stupa.jpg",
+    imageAlt: "Boudhanath Stupa in Kathmandu Valley",
+    imageCaption:
+      "Boudha Stupa, Kathmandu. Photo: Nabin K. Sapkota, CC BY-SA 4.0, via Wikimedia Commons.",
+    destinations: ["Kathmandu", "Nagarkot"],
+    bestFor: [
+      "Short Nepal trips with a relaxed pace",
+      "Couples and families",
+      "Travellers who want sunrise views near Kathmandu",
+      "Guests combining culture with a quiet hill stay",
+    ],
+    itinerary: [
+      {
+        day: "Day 1",
+        title: "Arrival in Kathmandu",
+        text: "Airport pickup and hotel transfer. If time allows, enjoy a gentle introduction to nearby heritage areas at a comfortable pace.",
+      },
+      {
+        day: "Day 2",
+        title: "Kathmandu Valley sightseeing",
+        text: "A private day visiting selected heritage sites such as Boudhanath, Pashupatinath area viewpoints from outside, Patan or Bhaktapur, planned around traffic and your interests.",
+      },
+      {
+        day: "Day 3",
+        title: "Drive to Nagarkot",
+        text: "Travel to Nagarkot for a hill-station break. The evening is free to relax and enjoy the views when conditions are clear.",
+      },
+      {
+        day: "Day 4",
+        title: "Sunrise and departure",
+        text: "Optional early sunrise viewpoint visit, then return to Kathmandu for hotel drop-off or airport transfer with a realistic time buffer.",
+      },
+    ],
+    included: [
+      "Private professionally-driven vehicle for the agreed itinerary",
+      "Airport pickup and drop-off as scheduled",
+      "Kathmandu–Nagarkot transfers as planned",
+      "Pre-trip coordination and a written quotation",
+    ],
+    notIncluded: [
+      "Hotel accommodation and meals",
+      "Monument entrance fees and guide services",
+      "Personal expenses and travel insurance",
+      "Anything not specifically listed in the quotation",
+    ],
+    notes: [
+      "Mountain views depend on weather and visibility.",
+      "This is an indicative outline, not a fixed package.",
+      "Road and traffic conditions can affect departure times.",
+      "We can extend the trip with Bhaktapur or Dhulikhel on request.",
+    ],
+    faqs: [
+      {
+        question: "Is Nagarkot good for mountain views?",
+        answer:
+          "Nagarkot is known for sunrise and hill views, but visibility depends on weather and season. We plan timing realistically rather than guaranteeing views.",
+      },
+      {
+        question: "Can we add Bhaktapur to this trip?",
+        answer:
+          "Yes. Bhaktapur fits well on the way to or from Nagarkot. Tell us your timing and we will suggest a practical route.",
+      },
+      {
+        question: "Is this trip suitable for families?",
+        answer:
+          "Yes, it is a comfortable short trip with limited driving. We can suggest a suitable vehicle based on passenger and luggage needs.",
+      },
+    ],
+    seoTitle: "Kathmandu and Nagarkot Tour Package",
+    seoDescription:
+      "Request a private 4-day Kathmandu and Nagarkot itinerary with a professional driver. Combine valley heritage with a hill-station sunrise escape near Kathmandu.",
+  },
+  {
     slug: "kathmandu-pokhara-escape",
     name: "Kathmandu & Pokhara Escape",
     duration: "5 days / 4 nights",
@@ -188,6 +270,88 @@ export const tourPackages: TourPackage[] = [
     seoTitle: "Kathmandu and Pokhara Tour Package",
     seoDescription:
       "Request a private 5-day Kathmandu and Pokhara itinerary with a professional driver. Combine valley heritage, a scenic road journey and lakeside time in Pokhara.",
+  },
+  {
+    slug: "kathmandu-chitwan-tour",
+    name: "Kathmandu & Chitwan Tour",
+    duration: "4 days / 3 nights",
+    summary:
+      "A private culture-and-wildlife outline connecting Kathmandu with Chitwan's lowland national park area.",
+    intro: [
+      "This four-day outline is ideal for travellers who want to experience both Kathmandu's heritage and the natural side of Chitwan. It keeps the route simple while leaving room for lodge-arranged park activities.",
+      "Transport is private and professionally-driven. Park activities, guides, permits and accommodation are arranged separately unless your written quotation states otherwise.",
+    ],
+    image: "/images/chitwan-rapti-river.jpg",
+    imageAlt: "The Rapti River in Chitwan National Park",
+    imageCaption:
+      "Chitwan National Park, Rapti River. Photo: Silu0211, CC BY-SA 4.0, via Wikimedia Commons.",
+    destinations: ["Kathmandu", "Chitwan"],
+    bestFor: [
+      "Families and first-time visitors",
+      "Travellers wanting culture and nature in a short trip",
+      "Guests interested in a Chitwan wildlife stay",
+      "Private road travellers who prefer flexible timing",
+    ],
+    itinerary: [
+      {
+        day: "Day 1",
+        title: "Arrival in Kathmandu",
+        text: "Airport pickup and transfer to your hotel. The rest of the day can be kept light depending on arrival time.",
+      },
+      {
+        day: "Day 2",
+        title: "Drive to Chitwan",
+        text: "Depart Kathmandu for Chitwan by private vehicle with planned breaks. After check-in near Sauraha, the evening is free for lodge-arranged activities.",
+      },
+      {
+        day: "Day 3",
+        title: "Chitwan and return journey",
+        text: "Time for lodge-arranged park activities as available, then begin the return drive to Kathmandu or stay onward as planned in your itinerary.",
+      },
+      {
+        day: "Day 4",
+        title: "Kathmandu and departure",
+        text: "A flexible Kathmandu buffer day for sightseeing or shopping before airport drop-off, depending on your flight schedule.",
+      },
+    ],
+    included: [
+      "Private professionally-driven vehicle for the agreed route",
+      "Airport pickup and drop-off as scheduled",
+      "Kathmandu–Chitwan road transfers as planned",
+      "Written itinerary and quotation before confirmation",
+    ],
+    notIncluded: [
+      "Hotels, meals and park activity packages",
+      "National park permits, guides and entrance fees",
+      "Personal expenses and travel insurance",
+      "Anything not specifically listed in the quotation",
+    ],
+    notes: [
+      "This is an indicative outline; the final rhythm depends on your dates and lodge schedule.",
+      "Jungle activities and permits are arranged separately through licensed operators/lodges.",
+      "Road travel times can vary with traffic and road conditions.",
+      "Extra nights in Chitwan can be added for a slower pace.",
+    ],
+    faqs: [
+      {
+        question: "Are jungle safari activities included?",
+        answer:
+          "No. Safari activities, park permits and guides are arranged separately through your lodge or a licensed operator. We provide the private transport as agreed.",
+      },
+      {
+        question: "How long is the drive to Chitwan?",
+        answer:
+          "Drive time depends on traffic, departure point and road conditions. We confirm a realistic plan in the quotation and recommend an early start.",
+      },
+      {
+        question: "Can we add Pokhara after Chitwan?",
+        answer:
+          "Yes. Kathmandu, Chitwan and Pokhara is a common route and we can extend this outline into a longer itinerary.",
+      },
+    ],
+    seoTitle: "Kathmandu and Chitwan Tour Package",
+    seoDescription:
+      "Request a private Kathmandu and Chitwan tour itinerary with a professional driver. Plan culture, road travel and a Chitwan wildlife stay with a written quotation.",
   },
   {
     slug: "kathmandu-chitwan-pokhara",
@@ -285,6 +449,307 @@ export const tourPackages: TourPackage[] = [
     seoTitle: "Kathmandu Chitwan Pokhara Tour Package",
     seoDescription:
       "Request a private 7-day Kathmandu, Chitwan and Pokhara itinerary with a professional driver. Plan valley heritage, wildlife and lakeside travel in one route.",
+  },
+  {
+    slug: "kathmandu-pokhara-muktinath",
+    name: "Kathmandu, Pokhara & Muktinath",
+    duration: "7 days / 6 nights",
+    summary:
+      "A private road-and-pilgrimage outline combining Kathmandu, Pokhara and the Muktinath route with realistic travel pacing.",
+    intro: [
+      "This seven-day outline is designed for travellers who want to include Muktinath in a private road journey. It combines Kathmandu heritage, Pokhara's lakeside break and the mountain route toward Mustang.",
+      "Muktinath travel depends on road conditions, weather, permits and local regulations. We confirm the practical route, vehicle and timing in a written quotation before any booking.",
+    ],
+    image: "/images/muktinath-temple.jpg",
+    imageAlt: "Muktinath Temple in Mustang, Nepal",
+    imageCaption:
+      "Muktinath Temple, Mustang. Photo: Nepal Trek Adventures, CC BY 4.0, via Wikimedia Commons.",
+    destinations: ["Kathmandu", "Pokhara", "Muktinath"],
+    bestFor: [
+      "Pilgrimage travellers and families",
+      "Guests planning a private Muktinath road trip",
+      "Travellers who want Pokhara and Mustang in one route",
+      "Visitors who prefer a professionally-driven journey",
+    ],
+    itinerary: [
+      {
+        day: "Day 1",
+        title: "Arrival in Kathmandu",
+        text: "Airport pickup and hotel transfer. Use the day to rest and prepare for the road journey ahead.",
+      },
+      {
+        day: "Day 2",
+        title: "Drive to Pokhara",
+        text: "Travel from Kathmandu to Pokhara by private vehicle with planned comfort stops. Evening free by the lakeside.",
+      },
+      {
+        day: "Day 3",
+        title: "Pokhara to Jomsom area",
+        text: "Early departure toward the Mustang region. The route, overnight stop and vehicle choice depend on road conditions and local regulations.",
+      },
+      {
+        day: "Day 4",
+        title: "Muktinath visit",
+        text: "Visit Muktinath Temple area as conditions allow, then return to the planned overnight stop. Timing is kept flexible for weather and road conditions.",
+      },
+      {
+        day: "Day 5",
+        title: "Return to Pokhara",
+        text: "Drive back to Pokhara. Rest and recover after the mountain-road section of the trip.",
+      },
+      {
+        day: "Day 6",
+        title: "Pokhara sightseeing",
+        text: "A lighter day in Pokhara for sunrise viewpoints or lakeside time, depending on weather and your energy.",
+      },
+      {
+        day: "Day 7",
+        title: "Return to Kathmandu or onward",
+        text: "Drive back to Kathmandu or continue with an onward plan. Final transfer timing is confirmed in advance.",
+      },
+    ],
+    included: [
+      "Private professionally-driven vehicle for the agreed route",
+      "Airport pickup and drop-off as scheduled",
+      "Intercity transfers as listed in the confirmed itinerary",
+      "Written itinerary and quotation before confirmation",
+    ],
+    notIncluded: [
+      "Hotels, meals and personal expenses",
+      "Permits, entrance fees and local taxes where applicable",
+      "Flights, jeep transfers required by local rules, or guide services unless quoted",
+      "Travel insurance and anything not listed in the quotation",
+    ],
+    notes: [
+      "Muktinath road access can change due to weather, landslides or local regulations.",
+      "Vehicle type may need to change for mountain sections; we confirm this in advance.",
+      "This is an indicative outline, not a guaranteed departure or fixed package.",
+      "Carry required ID and permit documents as advised for your travel dates.",
+    ],
+    faqs: [
+      {
+        question: "Can Muktinath be done by road from Pokhara?",
+        answer:
+          "It is possible in suitable conditions, but the route can require local vehicle changes and depends on weather and regulations. We confirm the practical plan before quoting.",
+      },
+      {
+        question: "Is this package suitable for elderly travellers?",
+        answer:
+          "It can be planned carefully, but road travel to the Muktinath area can be long and bumpy. Share health and comfort needs so we can advise a realistic pace.",
+      },
+      {
+        question: "Are permits included?",
+        answer:
+          "Permits and local fees are not included unless specifically written in your quotation. We will tell you what may be required for your route.",
+      },
+    ],
+    seoTitle: "Kathmandu Pokhara Muktinath Tour Package",
+    seoDescription:
+      "Request a private Kathmandu, Pokhara and Muktinath road itinerary with a professional driver. Get a realistic route plan and written quotation before confirmation.",
+  },
+  {
+    slug: "kathmandu-pokhara-lumbini",
+    name: "Kathmandu, Pokhara & Lumbini",
+    duration: "7 days / 6 nights",
+    summary:
+      "A private route combining Kathmandu heritage, Pokhara scenery and the sacred birthplace of Buddha in Lumbini.",
+    intro: [
+      "This seven-day outline connects Nepal's cultural capital, lakeside Pokhara and Lumbini's peaceful pilgrimage zone. It's a good option for travellers who want a meaningful route without rushing.",
+      "The plan is indicative and transport-focused. We confirm vehicle category, road timing and the final sequence in a written quotation.",
+    ],
+    image: "/images/lumbini-maya-devi.jpg",
+    imageAlt: "Maya Devi Temple area in Lumbini, Nepal",
+    imageCaption:
+      "Maya Devi Temple, Lumbini. Photo: Rangan Datta Wiki, CC BY-SA 4.0, via Wikimedia Commons.",
+    destinations: ["Kathmandu", "Pokhara", "Lumbini"],
+    bestFor: [
+      "Pilgrimage and culture-focused travellers",
+      "Families looking for a balanced Nepal route",
+      "Visitors wanting Pokhara and Lumbini together",
+      "Guests who prefer private, professionally-driven travel",
+    ],
+    itinerary: [
+      {
+        day: "Day 1",
+        title: "Arrival in Kathmandu",
+        text: "Airport pickup and hotel transfer, with time to rest after arrival.",
+      },
+      {
+        day: "Day 2",
+        title: "Kathmandu heritage day",
+        text: "A private sightseeing day covering selected Kathmandu Valley heritage sites at a comfortable pace.",
+      },
+      {
+        day: "Day 3",
+        title: "Drive to Pokhara",
+        text: "Travel to Pokhara by road with planned breaks. Evening free around Phewa Lake.",
+      },
+      {
+        day: "Day 4",
+        title: "Pokhara sightseeing",
+        text: "A private local day for sunrise viewpoints, lakeside areas and nearby attractions, adjusted for weather.",
+      },
+      {
+        day: "Day 5",
+        title: "Drive to Lumbini",
+        text: "Depart Pokhara for Lumbini. After check-in, visit the peaceful monastic zone as time and energy allow.",
+      },
+      {
+        day: "Day 6",
+        title: "Lumbini and return toward Kathmandu",
+        text: "Visit Maya Devi Temple area and key Lumbini sites, then begin the return journey or break the drive as planned.",
+      },
+      {
+        day: "Day 7",
+        title: "Arrival in Kathmandu / departure",
+        text: "Complete the return to Kathmandu and transfer to your hotel or airport as scheduled.",
+      },
+    ],
+    included: [
+      "Private professionally-driven vehicle for the agreed route",
+      "Airport pickup and drop-off as scheduled",
+      "Intercity transfers between Kathmandu, Pokhara and Lumbini",
+      "Written itinerary and quotation before confirmation",
+    ],
+    notIncluded: [
+      "Hotels, meals and activity fees",
+      "Entrance fees, guide services and local permits",
+      "Domestic flights and travel insurance",
+      "Personal expenses and anything not listed in the quotation",
+    ],
+    notes: [
+      "This is an indicative outline and can be reversed or paced differently.",
+      "Road travel days can be long; we can add nights for a slower trip.",
+      "Site opening times and ticket rules should be checked before travel.",
+      "Tell us your departure city/airport so we can plan the final leg realistically.",
+    ],
+    faqs: [
+      {
+        question: "Can we visit Lumbini before Pokhara?",
+        answer:
+          "Yes. The route can be planned in a different order depending on your arrival point, road preferences and available time.",
+      },
+      {
+        question: "Is this trip suitable for a pilgrimage group?",
+        answer:
+          "Yes. We can suggest a suitable vehicle or multiple vehicles based on group size, luggage and comfort needs.",
+      },
+      {
+        question: "How much time is needed in Lumbini?",
+        answer:
+          "Many travellers spend one night and a half-day to full day in Lumbini. We can adjust the pace based on your interests.",
+      },
+    ],
+    seoTitle: "Kathmandu Pokhara Lumbini Tour Package",
+    seoDescription:
+      "Request a private Kathmandu, Pokhara and Lumbini itinerary with a professional driver. Plan heritage, lakeside scenery and a Lumbini pilgrimage visit by road.",
+  },
+  {
+    slug: "kathmandu-chitwan-pokhara-lumbini",
+    name: "Kathmandu, Chitwan, Pokhara & Lumbini",
+    duration: "9 days / 8 nights",
+    summary:
+      "A fuller private Nepal circuit covering heritage, wildlife, lakeside Pokhara and Lumbini's sacred sites.",
+    intro: [
+      "This nine-day outline is a classic Nepal circuit for travellers who want variety in one trip: Kathmandu Valley culture, Chitwan's lowlands, Pokhara's scenery and Lumbini's pilgrimage atmosphere.",
+      "It is an indicative transport plan, not a fixed group departure. We confirm route order, vehicle, timing and inclusions in writing before confirmation.",
+    ],
+    image: "/images/pokhara-phewa-lake.jpg",
+    imageAlt: "Phewa Lake in Pokhara with hills behind",
+    imageCaption:
+      "Phewa Lake, Pokhara. Photo: Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons.",
+    destinations: ["Kathmandu", "Chitwan", "Pokhara", "Lumbini"],
+    bestFor: [
+      "First-time visitors wanting a complete Nepal route",
+      "Families and small private groups",
+      "Travellers interested in culture, nature and pilgrimage",
+      "Guests with 9–10 days in Nepal",
+    ],
+    itinerary: [
+      {
+        day: "Day 1",
+        title: "Arrival in Kathmandu",
+        text: "Airport pickup and hotel transfer. Rest or take a light evening walk depending on arrival time.",
+      },
+      {
+        day: "Day 2",
+        title: "Kathmandu Valley sightseeing",
+        text: "Private heritage sightseeing in Kathmandu Valley with a realistic pace and planned transfers.",
+      },
+      {
+        day: "Day 3",
+        title: "Drive to Chitwan",
+        text: "Travel to Chitwan by private vehicle. Check in near Sauraha and keep the evening flexible.",
+      },
+      {
+        day: "Day 4",
+        title: "Chitwan to Pokhara",
+        text: "Time for lodge-arranged activities as planned, then continue by road to Pokhara.",
+      },
+      {
+        day: "Day 5",
+        title: "Pokhara sightseeing",
+        text: "Enjoy Pokhara's viewpoints and lakeside areas with private local transport, weather permitting.",
+      },
+      {
+        day: "Day 6",
+        title: "Drive to Lumbini",
+        text: "Travel from Pokhara to Lumbini. Visit the monastic zone in the evening if time allows.",
+      },
+      {
+        day: "Day 7",
+        title: "Lumbini visit",
+        text: "Spend time at Maya Devi Temple and surrounding sites, then rest or begin the return journey as planned.",
+      },
+      {
+        day: "Day 8",
+        title: "Return to Kathmandu",
+        text: "Drive back to Kathmandu with planned breaks. This is a longer road day, so we keep timing realistic.",
+      },
+      {
+        day: "Day 9",
+        title: "Departure",
+        text: "Transfer to the airport or your next destination in Kathmandu as scheduled.",
+      },
+    ],
+    included: [
+      "Private professionally-driven vehicle for the agreed route",
+      "Airport pickup and drop-off as scheduled",
+      "Intercity transfers across the confirmed itinerary",
+      "Written itinerary and quotation before confirmation",
+    ],
+    notIncluded: [
+      "Hotels, meals and park activities",
+      "Permits, entrance fees and guide services",
+      "Domestic flights and travel insurance",
+      "Personal expenses and anything not listed in the quotation",
+    ],
+    notes: [
+      "This route involves several long drives; extra nights can make it more comfortable.",
+      "The order of destinations can be changed to match flights and preferences.",
+      "Park activities and local guides are arranged separately.",
+      "This is an indicative outline, not a fixed package or guaranteed departure.",
+    ],
+    faqs: [
+      {
+        question: "Can this 9-day route be made shorter?",
+        answer:
+          "Yes. We can remove one destination or use a domestic flight on selected legs, depending on your schedule and budget planning needs.",
+      },
+      {
+        question: "Is this a group tour?",
+        answer:
+          "No. It is a private, inquiry-led itinerary outline. Vehicle, driver and route are arranged for your group only as confirmed in writing.",
+      },
+      {
+        question: "Can we add Nagarkot or Bandipur?",
+        answer:
+          "Yes. Extra stops can be added if you have more days. Share your dates and priorities and we’ll suggest a realistic route.",
+      },
+    ],
+    seoTitle: "Kathmandu Chitwan Pokhara Lumbini Tour Package",
+    seoDescription:
+      "Request a private 9-day Kathmandu, Chitwan, Pokhara and Lumbini itinerary with a professional driver. A flexible Nepal circuit with written quotation before confirmation.",
   },
 ];
 

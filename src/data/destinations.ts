@@ -159,6 +159,74 @@ export const destinations: Destination[] = [
       "Request a private car with a driver in Pokhara for lake visits, viewpoints and onward travel. Arrange Kathmandu to Pokhara transfers and local sightseeing on inquiry.",
   },
   {
+    slug: "mustang",
+    name: "Mustang",
+    region: "Gandaki Province",
+    summary:
+      "A dry, high-altitude valley beyond the Annapurnas, known for Jomsom, Marpha, Kagbeni and distinct Himalayan culture.",
+    intro: [
+      "Mustang's lower valley feels quite different from the green hills of central Nepal: wind-swept cliffs, apple orchards, whitewashed villages and broad views of the Annapurna and Dhaulagiri ranges. Jomsom, Marpha and Kagbeni are the best-known stops along the Kali Gandaki corridor.",
+      "Road travel here needs realistic planning. The approach from Pokhara is a mountain journey where weather, landslides and local regulations can change the schedule. Upper Mustang beyond Kagbeni is a restricted area with separate permit rules, so tell us exactly where you want to go before we quote.",
+    ],
+    image: "/images/mustang-kagbeni.webp",
+    imageAlt: "Kagbeni village in the Mustang region of Nepal",
+    imageCaption:
+      "Kagbeni, Mustang. Photo: Bhattarai84, CC BY-SA 4.0, via Wikimedia Commons.",
+    highlights: [
+      {
+        title: "Kagbeni",
+        text: "A fortified village at the confluence of two valleys, with narrow lanes and a long history on the trans-Himalayan trade route.",
+      },
+      {
+        title: "Jomsom",
+        text: "A key transit town in lower Mustang with an airstrip, guesthouses and a windy valley setting.",
+      },
+      {
+        title: "Marpha",
+        text: "A compact whitewashed village known for apple orchards and traditional stone alleys.",
+      },
+      {
+        title: "Kali Gandaki landscape",
+        text: "The deep valley between the Annapurna and Dhaulagiri ranges, with changing light and dry mountain scenery.",
+      },
+    ],
+    travelNotes: [
+      "Lower Mustang is not the same as restricted Upper Mustang; permit rules differ beyond Kagbeni.",
+      "Check current restricted-area permit requirements and guide rules with official sources before travel.",
+      "Mountain roads can be delayed by landslides, wind, rain or snow; build buffer days into your plan.",
+      "Altitude is significant. Ascend gradually and seek medical advice if you have health concerns.",
+      "March–May and September–November are generally more settled than monsoon months, but conditions still vary.",
+    ],
+    bestFor: [
+      "Multi-day Mustang road journeys",
+      "Photography and mountain landscapes",
+      "Cultural visits to lower Mustang villages",
+      "Travellers comfortable with mountain roads and altitude",
+    ],
+    suggestedDuration: "4–7 days",
+    routeSlug: "kathmandu-to-muktinath",
+    faqs: [
+      {
+        question: "Can Mustang be visited by private car?",
+        answer:
+          "Lower Mustang can be reached by road, subject to current road and weather conditions. We confirm the route, overnight stops and suitable vehicle before giving a quotation. Self-drive is not offered; all road vehicles are professionally driven.",
+      },
+      {
+        question: "Do I need a special permit for Upper Mustang?",
+        answer:
+          "Yes. Travel beyond the lower Mustang checkpoints generally requires a restricted-area permit and a licensed guide arranged through a registered agency. Rules and fees change, so verify current requirements before confirming your trip.",
+      },
+      {
+        question: "How is Mustang connected to Muktinath?",
+        answer:
+          "Muktinath lies in the Mustang region on the same mountain corridor beyond Jomsom and Kagbeni. We can plan a combined route if your dates and road conditions allow.",
+      },
+    ],
+    seoTitle: "Private Car to Mustang with Driver",
+    seoDescription:
+      "Plan a professionally-driven journey to lower Mustang, Jomsom, Marpha and Kagbeni. Get a realistic mountain-road route, permit caveats and written quotation on inquiry.",
+  },
+  {
     slug: "chitwan",
     name: "Chitwan",
     region: "Bagmati Province",
@@ -293,6 +361,274 @@ export const destinations: Destination[] = [
       "Arrange a private car with a driver to Lumbini, the birthplace of the Buddha. Plan a comfortable road journey from Kathmandu or Chitwan with Majestic Rentals.",
   },
   {
+    slug: "everest-region",
+    name: "Everest Region",
+    region: "Khumbu / Sagarmatha",
+    summary:
+      "The high Himalayan Khumbu valley, known for Sagarmatha National Park, Namche Bazaar and close views of Everest and Ama Dablam.",
+    intro: [
+      "The Everest region, also called the Khumbu, is centred on Sagarmatha National Park and the villages of Namche Bazaar, Tengboche, Pheriche and Gokyo. It is one of Nepal's most iconic mountain landscapes, with trekking routes and dramatic views of Everest, Ama Dablam and neighbouring peaks.",
+      "Access works differently from most road destinations in Nepal. Travellers normally fly from Kathmandu to Lukla (weather-dependent) and continue on foot, with national park permits and a licensed trekking guide. Our role is the Kathmandu road transport around your trip; flights, trekking permits, guides and lodge bookings are arranged separately with qualified providers.",
+    ],
+    image: "/images/everest-pheriche.webp",
+    imageAlt: "The Khumbu valley near Pheriche in Sagarmatha National Park",
+    imageCaption:
+      "Khumbu valley above Pheriche, Sagarmatha National Park. Photo: Faj2323, CC BY-SA 4.0, via Wikimedia Commons.",
+    highlights: [
+      {
+        title: "Namche Bazaar",
+        text: "The main Sherpa trading town and a common acclimatisation stop on the route into the higher Khumbu.",
+      },
+      {
+        title: "Sagarmatha National Park",
+        text: "A UNESCO World Heritage Site protecting high Himalayan valleys, forests, glaciers and mountain wildlife.",
+      },
+      {
+        title: "Tengboche and Ama Dablam",
+        text: "A well-known monastery village with memorable views of Ama Dablam when skies are clear.",
+      },
+      {
+        title: "Pheriche and the upper valleys",
+        text: "The route toward Everest Base Camp and Gokyo passes high alpine settlements and glacial valleys.",
+      },
+    ],
+    travelNotes: [
+      "Lukla flights are highly weather-sensitive and can be delayed or cancelled; keep buffer days before international departures.",
+      "Sagarmatha National Park entry permits, TIMS where applicable and a licensed trekking guide are required for trekking; rules should be checked before travel.",
+      "Altitude rises quickly in the Khumbu. Acclimatisation, fitness and travel insurance with high-altitude evacuation cover are important.",
+      "We do not arrange trekking, guides, flights or accommodation as part of car rental; those are arranged separately.",
+      "March–May and September–November are the most common trekking windows, with weather still variable.",
+    ],
+    bestFor: [
+      "Travellers flying to Lukla for a Khumbu trek",
+      "Kathmandu airport and hotel transfers before or after a trek",
+      "Photography and high-Himalayan scenery",
+      "Visitors combining a trek with private Kathmandu Valley transport",
+    ],
+    suggestedDuration: "10–14 days for a trek, plus Kathmandu transfers",
+    faqs: [
+      {
+        question: "Can you drive from Kathmandu to the Everest Base Camp?",
+        answer:
+          "No. Standard road access does not reach Everest Base Camp. Most travellers fly to Lukla and trek from there, subject to weather, permits and guide requirements. We provide professional road transport in Kathmandu and on connecting road routes.",
+      },
+      {
+        question: "Do you arrange Everest trekking packages?",
+        answer:
+          "Not as part of our car rental service. We can arrange private Kathmandu transfers around your trek, while trekking permits, guides, flights and lodges should be confirmed with a licensed trekking operator.",
+      },
+      {
+        question: "Is a helicopter option available for the Everest region?",
+        answer:
+          "We handle charter inquiries on a case-by-case basis. Send your dates, group size and preferred route, and we will tell you honestly what can be arranged and provide a written quotation.",
+      },
+    ],
+    seoTitle: "Everest Region Transfers & Kathmandu Car Rental",
+    seoDescription:
+      "Arrange professional Kathmandu road transfers around your Everest region trip. Practical guidance on Lukla access, permits and why the Khumbu requires separate flight and trekking arrangements.",
+  },
+  {
+    slug: "manang",
+    name: "Manang",
+    region: "Annapurna / Gandaki",
+    summary:
+      "A high mountain valley on the Annapurna Circuit, reached by a demanding road from Besisahar and surrounded by dramatic peaks.",
+    intro: [
+      "Manang sits in the rain-shadow valley of the Marsyangdi River, surrounded by the Annapurna and Gangapurna ranges. It is known for its village settlements, monasteries, apple orchards and as an acclimatisation stop on the Annapurna Circuit.",
+      "The mountain road from Besisahar through Chame to Manang is a long, bumpy journey. Vehicle choice, departure timing and road updates matter, and landslides or seasonal weather can interrupt travel. We confirm what is practical for your dates before committing to a plan.",
+    ],
+    image: "/images/manang-valley.webp",
+    imageAlt: "Aerial view of the Manang valley and surrounding Himalayan peaks",
+    imageCaption:
+      "Manang Valley. Photo: Samir.giri, CC BY-SA 3.0, via Wikimedia Commons.",
+    highlights: [
+      {
+        title: "Manang village",
+        text: "A high-altitude settlement with traditional houses, monasteries and a relaxed acclimatisation atmosphere.",
+      },
+      {
+        title: "Gangapurna and the Annapurna massif",
+        text: "Close mountain views that change through the day; clear visibility depends on weather.",
+      },
+      {
+        title: "Marsyangdi valley",
+        text: "The river valley that shapes the road and trekking route into the high mountains.",
+      },
+      {
+        title: "Tilicho and Thorong La access",
+        text: "Popular side trips and high passes for trekkers, reached on foot with appropriate permits and guides.",
+      },
+    ],
+    travelNotes: [
+      "The Besisahar–Manang mountain road can be rough and slow; travel times are estimates, not guarantees.",
+      "Monsoon landslides and winter snow can close or delay mountain roads; check current conditions before departure.",
+      "Manang is at high altitude; plan acclimatisation and consult a doctor if you have health concerns.",
+      "Trekking beyond the road, including Tilicho Lake and Thorong La, requires permits and a licensed guide and is separate from transport.",
+      "March–May and September–November are generally the more practical travel windows.",
+    ],
+    bestFor: [
+      "Multi-day Annapurna region road journeys",
+      "Travellers acclimatising before higher trekking",
+      "Mountain photography and village visits",
+      "Guests comfortable with long, rough mountain roads",
+    ],
+    suggestedDuration: "3–5 days including approach and return",
+    faqs: [
+      {
+        question: "Can a car reach Manang?",
+        answer:
+          "Road access to Manang exists via Besisahar and Chame, but it is a mountain road that can be rough and is subject to landslides and weather. We confirm vehicle suitability and current road practicality for your travel dates.",
+      },
+      {
+        question: "Is Manang suitable for a day trip from Pokhara?",
+        answer:
+          "No. The distance and road conditions make it a multi-day journey. Plan overnight stops and allow flexibility for delays.",
+      },
+      {
+        question: "Are permits needed for Manang?",
+        answer:
+          "Permit requirements depend on your exact route and activities. Trekking beyond the road typically requires national park or conservation area permits and TIMS where applicable. Check current official rules before travelling.",
+      },
+    ],
+    seoTitle: "Private Car to Manang with Driver",
+    seoDescription:
+      "Request a professionally-driven mountain journey toward Manang with realistic road, altitude and permit guidance. Availability and vehicle suitability confirmed on inquiry.",
+  },
+  {
+    slug: "kalinchowk",
+    name: "Kalinchowk",
+    region: "Dolakha",
+    summary:
+      "A high hill shrine in Dolakha known for the Kalinchowk Bhagwati temple, winter snow and wide Himalayan views.",
+    intro: [
+      "Kalinchowk sits high above Kuri village in Dolakha district. The Kalinchowk Bhagwati Shrine draws pilgrims year-round, while winter visitors also come for the chance of snow and views toward the Gaurishankar and Jugal Himal ranges.",
+      "The road journey from the Kathmandu Valley reaches Kuri, after which visitors commonly use the cable car or walk up to the shrine. Cable car operation, road access and snow conditions all depend on weather and maintenance, so we plan the trip with flexibility.",
+    ],
+    image: "/images/kalinchowk-view.webp",
+    imageAlt: "Mountain view from Kalinchowk in Dolakha, Nepal",
+    imageCaption:
+      "View from Kalinchok mountain, Dolakha. Photo: Shreejan786, CC BY-SA 4.0, via Wikimedia Commons.",
+    highlights: [
+      {
+        title: "Kalinchowk Bhagwati Shrine",
+        text: "A well-known hilltop shrine reached from Kuri by cable car or on foot, subject to operating conditions.",
+      },
+      {
+        title: "Kuri village",
+        text: "The usual road endpoint and base for the ascent, with guesthouses and winter-season activity.",
+      },
+      {
+        title: "Himalayan views",
+        text: "Wide views across the Jugal and Rolwaling ranges on clear days; visibility is never guaranteed.",
+      },
+      {
+        title: "Winter snow",
+        text: "Snow can be part of the experience in the colder months, but conditions vary and roads can be affected.",
+      },
+    ],
+    travelNotes: [
+      "Confirm cable car operation and road status before travelling, especially in winter and monsoon.",
+      "The final ascent involves altitude and, if walking, steep steps; dress for cold and changeable weather.",
+      "Weekends, festivals and holiday periods can be crowded and affect traffic and queuing.",
+      "Overnight stays are often cold, so check heating and accommodation conditions in advance.",
+      "Snowfall and mountain views depend on weather and cannot be promised.",
+    ],
+    bestFor: [
+      "Pilgrimage visits near Kathmandu",
+      "Short winter mountain getaways",
+      "Families planning a slow two-day trip",
+      "Travellers combining Dolakha with Charikot",
+    ],
+    suggestedDuration: "1–2 days",
+    faqs: [
+      {
+        question: "Can we reach Kalinchowk by private car?",
+        answer:
+          "A private vehicle can take you from Kathmandu to the Kuri area, subject to road conditions. The final leg up to the shrine is by cable car or on foot, not by car. We confirm the plan for your dates before quoting.",
+      },
+      {
+        question: "Is the Kalinchowk cable car always operating?",
+        answer:
+          "No. Operation can be affected by weather, snow, maintenance or crowds. Check the current status before setting out, and allow time for queues.",
+      },
+      {
+        question: "Can Kalinchowk be done as a day trip?",
+        answer:
+          "It is possible with an early start, but it is a long day in the mountains and winter weather can change plans. An overnight stay in Kuri is usually more comfortable.",
+      },
+    ],
+    seoTitle: "Private Car to Kalinchowk from Kathmandu",
+    seoDescription:
+      "Arrange a professionally-driven trip from Kathmandu to Kuri for Kalinchowk Bhagwati, with practical caveats on the cable car, winter roads and mountain weather.",
+  },
+  {
+    slug: "langtang-valley",
+    name: "Langtang Valley",
+    region: "Rasuwa / Langtang National Park",
+    summary:
+      "A glacier-carved Himalayan valley north of Kathmandu, known for Langtang village, Kyanjin Gompa and mountain trekking.",
+    intro: [
+      "Langtang Valley lies inside Langtang National Park, close to the Kathmandu Valley yet dramatically alpine. The trekking route follows the Langtang Khola past villages, forests and rhododendron hillsides toward Kyanjin Gompa and its surrounding glaciers and peaks.",
+      "Road transport reaches the Syabrubesi area, the usual trailhead. From there the valley is explored on foot with the required park permits and a licensed guide. We arrange private, professionally-driven transport to and from the trailhead and confirm road conditions before departure.",
+    ],
+    image: "/images/langtang-kyanjin.webp",
+    imageAlt: "Mountain landscape around Kyanjin Valley in Langtang National Park",
+    imageCaption:
+      "Kyanjin Valley, Langtang National Park. Photo: pnepalensis, CC BY-SA 4.0, via Wikimedia Commons.",
+    highlights: [
+      {
+        title: "Langtang National Park",
+        text: "Protected Himalayan landscapes close to Kathmandu, with forests, alpine meadows and snow-covered peaks.",
+      },
+      {
+        title: "Kyanjin Gompa",
+        text: "A high valley settlement and typical turning point for the classic Langtang Valley trek.",
+      },
+      {
+        title: "Langtang village",
+        text: "A village on the valley route with a long history of rebuilding and resilience.",
+      },
+      {
+        title: "Glacier and peak views",
+        text: "Views of Langtang Lirung and surrounding ridges; visibility depends on weather and season.",
+      },
+    ],
+    travelNotes: [
+      "The road to Syabrubesi can be affected by landslides, monsoon rain and maintenance; check current conditions before travel.",
+      "Trekking inside Langtang National Park requires permits and a licensed guide; these are arranged separately from transport.",
+      "The region has been affected by past earthquakes and landslides, so follow current local advice and trail updates.",
+      "Altitude increases steadily on the trek; allow time to acclimatise and carry appropriate insurance.",
+      "March–May and September–November are generally the more settled seasons.",
+    ],
+    bestFor: [
+      "Trailhead transfers for Langtang Valley treks",
+      "Travellers wanting a Himalayan trek close to Kathmandu",
+      "Nature and mountain photography",
+      "Guests combining a trek with private Kathmandu transport",
+    ],
+    suggestedDuration: "5–8 days including the trek, plus road transfers",
+    faqs: [
+      {
+        question: "Can we drive into Langtang Valley?",
+        answer:
+          "No. Vehicles generally stop near Syabrubesi, and the valley itself is explored on foot. We provide private, professionally-driven road transfers to and from the trailhead, subject to road conditions.",
+      },
+      {
+        question: "Do you arrange Langtang trekking permits and guides?",
+        answer:
+          "No. Permits, guides, lodges and trekking arrangements should be confirmed with a licensed trekking operator. We handle the road transport around your itinerary.",
+      },
+      {
+        question: "How long is the drive from Kathmandu to Syabrubesi?",
+        answer:
+          "It is a mountain road journey that can take most of a day and is vulnerable to delays. We confirm a realistic departure time and route for your travel date.",
+      },
+    ],
+    seoTitle: "Langtang Valley Trailhead Transfers with Driver",
+    seoDescription:
+      "Arrange private road transport from Kathmandu to the Langtang Valley trailhead, with practical notes on permits, road conditions and why the valley itself is trekked on foot.",
+  },
+  {
     slug: "muktinath",
     name: "Muktinath",
     region: "Mustang",
@@ -358,6 +694,72 @@ export const destinations: Destination[] = [
     seoTitle: "Muktinath by Private Car: Destination Guide",
     seoDescription:
       "Plan a private professionally-driven journey to Muktinath with Majestic Rentals. Discuss route, season, overnight stops and vehicle suitability on inquiry.",
+  },
+  {
+    slug: "nagarkot",
+    name: "Nagarkot",
+    region: "Bhaktapur / Kathmandu Valley",
+    summary:
+      "A quiet hill station east of Kathmandu, popular for sunrise views, fresh air and an easy mountain-view escape.",
+    intro: [
+      "Nagarkot is a hilltop settlement about an hour's drive from the Kathmandu Valley, known for sunrise views across the Himalayan range when the weather is clear. It is a simple way to add open air and a slower night to a city itinerary without a long road journey.",
+      "The drive winds up from the valley floor, so traffic and road conditions still matter. A private car gives you flexibility for an early sunrise departure or a relaxed midday arrival, and pairs naturally with Bhaktapur or Changunarayan.",
+    ],
+    image: "/images/nagarkot-sunrise.webp",
+    imageAlt: "Sunrise over the Himalayan foothills at Nagarkot, Nepal",
+    imageCaption:
+      "Sunrise at Nagarkot. Photo: NSaad (WMF), CC BY-SA 4.0, via Wikimedia Commons.",
+    highlights: [
+      {
+        title: "Sunrise viewpoints",
+        text: "The main reason many travellers visit, offering wide views toward the eastern Himalayas on clear mornings.",
+      },
+      {
+        title: "Hill-station walks",
+        text: "Gentle paths and viewpoints around the ridge, with cooler air than the Kathmandu Valley floor.",
+      },
+      {
+        title: "Bhaktapur on the way",
+        text: "The historic city of Bhaktapur sits close to the route and fits well into the same day.",
+      },
+      {
+        title: "Changunarayan",
+        text: "An ancient temple area near the foothills that can be combined with a Nagarkot trip.",
+      },
+    ],
+    travelNotes: [
+      "Sunrise and mountain views depend entirely on weather, cloud cover and seasonal haze.",
+      "Mornings can be cold, especially in winter; pack warm layers for sunrise.",
+      "Traffic leaving Kathmandu can be heavy on weekends and holidays.",
+      "Road conditions on the hill approach should be checked during monsoon and winter.",
+    ],
+    bestFor: [
+      "Short escapes from Kathmandu",
+      "Couples and families wanting a relaxed night out of the city",
+      "Sunrise photography when weather allows",
+      "Combining with Bhaktapur heritage visits",
+    ],
+    suggestedDuration: "1–2 days",
+    faqs: [
+      {
+        question: "How far is Nagarkot from Kathmandu?",
+        answer:
+          "Nagarkot is a short hill drive east of Kathmandu, but the exact travel time depends on city traffic and the approach road. We confirm timing for your date and departure point.",
+      },
+      {
+        question: "Can we combine Nagarkot and Bhaktapur in one day?",
+        answer:
+          "Yes. Bhaktapur fits naturally on the route, and we can plan a day trip with both or suggest an overnight stay in Nagarkot for sunrise.",
+      },
+      {
+        question: "Are mountain views guaranteed?",
+        answer:
+          "No. Nagarkot is known for its panoramic position, but cloud, haze and rain can obscure the peaks. We plan the timing realistically rather than promising a view.",
+      },
+    ],
+    seoTitle: "Private Car to Nagarkot from Kathmandu",
+    seoDescription:
+      "Book a professionally-driven car to Nagarkot for a sunrise hill escape near Kathmandu, optionally combined with Bhaktapur. Timing and availability confirmed on inquiry.",
   },
 ];
 

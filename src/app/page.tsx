@@ -8,11 +8,11 @@ import {
   ShieldCheck,
   Star,
 } from "lucide-react";
-import { PackageCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
 import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { FleetMarquee } from "@/components/fleet-marquee";
+import { PackageMarquee } from "@/components/package-marquee";
 import { JsonLd } from "@/components/json-ld";
 import { QuickInquiryCard } from "@/components/quick-inquiry-card";
 import { SectionHeading } from "@/components/section-heading";
@@ -297,7 +297,7 @@ export default function HomePage() {
 
       <GoogleReviewsSection />
 
-      <section className="border-y border-navy-100 bg-navy-50/60 py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -313,14 +313,8 @@ export default function HomePage() {
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {tourPackages.map((tourPackage) => (
-              <PackageCard
-                key={tourPackage.slug}
-                tourPackage={tourPackage}
-              />
-            ))}
-          </div>
+
+          <PackageMarquee packages={tourPackages} />
         </div>
       </section>
 

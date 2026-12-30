@@ -4,7 +4,13 @@ import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /** Small interactive controller for the server-rendered fleet row. */
-export function FleetMarqueeControls({ containerId }: { containerId: string }) {
+export function FleetMarqueeControls({
+  containerId,
+  label = "fleet",
+}: {
+  containerId: string;
+  label?: string;
+}) {
   const pausedRef = useRef(false);
   const resumeTimer = useRef<number | null>(null);
 
@@ -95,7 +101,7 @@ export function FleetMarqueeControls({ containerId }: { containerId: string }) {
     <div className="mb-4 flex justify-end gap-2">
       <button
         type="button"
-        aria-label="Scroll fleet left"
+        aria-label={`Scroll ${label} left`}
         onClick={() => nudge(-1)}
         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-200 bg-white text-navy-900 shadow-sm transition-colors hover:border-navy-400 hover:bg-navy-50"
       >
@@ -103,7 +109,7 @@ export function FleetMarqueeControls({ containerId }: { containerId: string }) {
       </button>
       <button
         type="button"
-        aria-label="Scroll fleet right"
+        aria-label={`Scroll ${label} right`}
         onClick={() => nudge(1)}
         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-200 bg-white text-navy-900 shadow-sm transition-colors hover:border-navy-400 hover:bg-navy-50"
       >

@@ -118,8 +118,8 @@ export default function TourPackagesPage() {
                 Duration
               </p>
               <p className="mt-1 text-sm leading-6 text-navy-950">
-                From three days in the Kathmandu Valley to a week across three
-                destinations.
+                From short valley escapes to multi-day Nepal circuits, planned
+                around your arrival and departure.
               </p>
             </div>
             <div className="rounded-2xl border border-navy-100 bg-navy-50/70 p-5">
@@ -128,8 +128,8 @@ export default function TourPackagesPage() {
                 Destinations
               </p>
               <p className="mt-1 text-sm leading-6 text-navy-950">
-                Kathmandu, Patan, Bhaktapur, Pokhara and Chitwan, with other
-                routes on request.
+                Kathmandu, Nagarkot, Pokhara, Chitwan, Lumbini and Muktinath,
+                with other routes on request.
               </p>
             </div>
             <div className="rounded-2xl border border-navy-100 bg-navy-50/70 p-5">

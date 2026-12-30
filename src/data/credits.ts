@@ -81,6 +81,55 @@ export const imageCredits: ImageCredit[] = [
       "https://commons.wikimedia.org/wiki/File:Boudha_Stupa_2018_04.jpg",
   },
   {
+    file: "/images/mustang-kagbeni.webp",
+    title: "Kaagbeni, Mustang, Nepal (resized WebP)",
+    author: "Bhattarai84",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Kaagbeni,_Mustang,_Nepal.jpg",
+  },
+  {
+    file: "/images/everest-pheriche.webp",
+    title: "120408 Pheriche Pano 4k (resized WebP)",
+    author: "Faj2323",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:120408_Pheriche_Pano_4k.jpg",
+  },
+  {
+    file: "/images/manang-valley.webp",
+    title: "Bird Eye View of Manang Valley (resized WebP)",
+    author: "Samir.giri",
+    license: "CC BY-SA 3.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Bird_Eye_View_of_Manang_Valley.jpg",
+  },
+  {
+    file: "/images/kalinchowk-view.webp",
+    title: "A view from Kalinchok mountain, Dolakha (resized WebP)",
+    author: "Shreejan786",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:A_view_from_Kalinchok_mountain,_Dolakha.jpg",
+  },
+  {
+    file: "/images/langtang-kyanjin.webp",
+    title:
+      "Around Kyanjin Valley, Langtang National Park, Rasuwa, Nepal 24 (resized WebP)",
+    author: "pnepalensis",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Around_Kyanjin_Valley,_Langtang_National_Park,_Rasuwa,_Nepal_24.jpg",
+  },
+  {
+    file: "/images/nagarkot-sunrise.webp",
+    title: "Sunrise at Nagarkot, Nepal 3 (resized WebP)",
+    author: "NSaad (WMF)",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Sunrise_at_Nagarkot,_Nepal_3.jpg",
+  },
+  {
     file: "/images/og-default.jpg",
     title: "Social sharing image derived from Prithvi Highway at Ghansikuwa",
     author: "Anup Sadi (photograph); Majestic Rentals (composition)",
