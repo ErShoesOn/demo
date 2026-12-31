@@ -770,6 +770,110 @@ export const tourPackages: TourPackage[] = [
     seoDescription:
       "Request a private 9-day Kathmandu, Chitwan, Pokhara and Lumbini itinerary with a professional driver. A flexible Nepal circuit with written quotation before confirmation.",
   },
+  {
+    slug: "kathmandu-pokhara-manang",
+    name: "Kathmandu, Pokhara & Manang",
+    duration: "8 days / 7 nights",
+    summary:
+      "A private high-mountain road itinerary linking Kathmandu, lakeside Pokhara and the Manang valley with realistic time for the approach and altitude.",
+    intro: [
+      "This eight-day outline combines Kathmandu's heritage, Pokhara's lakeside break and the high valley of Manang on the Annapurna Circuit. It is designed for travellers who want to reach the Manang area by road without compressing the journey into an unrealistic day.",
+      "The road from Pokhara via Besisahar and Chame into Manang is a demanding mountain route where landslides, weather and maintenance can change timing. We confirm the vehicle, overnight stops and practical route for your dates before giving a written quotation.",
+    ],
+    image: "/images/manang-valley.webp",
+    imageAlt: "Aerial view of the Manang valley and surrounding Himalayan peaks",
+    imageCaption:
+      "Manang Valley. Photo: Samir.giri, CC BY-SA 3.0, via Wikimedia Commons.",
+    destinations: ["Kathmandu", "Pokhara", "Manang"],
+    bestFor: [
+      "Travellers wanting a private road journey into the Annapurna high valley",
+      "Guests acclimatising before trekking around Manang",
+      "Mountain photography and high-altitude village visits",
+      "Visitors comfortable with long, rough mountain roads",
+    ],
+    itinerary: [
+      {
+        day: "Day 1",
+        title: "Arrival in Kathmandu",
+        text: "Airport pickup and hotel transfer. Use the day to rest and prepare for the changing altitudes ahead.",
+      },
+      {
+        day: "Day 2",
+        title: "Kathmandu Valley highlights",
+        text: "A private day of selected heritage sites around the valley, paced around traffic and your interests.",
+      },
+      {
+        day: "Day 3",
+        title: "Drive to Pokhara",
+        text: "Travel by road to Pokhara with planned stops. The evening is free by Phewa Lake.",
+      },
+      {
+        day: "Day 4",
+        title: "Pokhara at your pace",
+        text: "A flexible local day for viewpoints, lakeside areas or nearby attractions, adjusted for weather.",
+      },
+      {
+        day: "Day 5",
+        title: "Toward Manang via Besisahar and Chame",
+        text: "Begin the mountain-road section toward Manang. The exact overnight stop depends on road conditions and departure timing; we keep the day unhurried rather than rushing the climb.",
+      },
+      {
+        day: "Day 6",
+        title: "Manang village and acclimatisation",
+        text: "Time in and around Manang village to acclimatise, visit local monasteries and enjoy views of the surrounding Annapurna and Gangapurna ridges when skies are clear.",
+      },
+      {
+        day: "Day 7",
+        title: "Return drive toward Pokhara",
+        text: "Descend the Marsyangdi valley by road, with the option to break the journey at a suitable stop if conditions require it.",
+      },
+      {
+        day: "Day 8",
+        title: "Return to Kathmandu or onward travel",
+        text: "Drive back to Kathmandu for your hotel or airport transfer, or continue with an onward plan arranged in advance.",
+      },
+    ],
+    included: [
+      "Private professionally-driven vehicle for the agreed route",
+      "Airport pickup and drop-off as scheduled",
+      "Intercity transfers between Kathmandu, Pokhara and the Manang road corridor",
+      "Written itinerary and quotation before confirmation",
+    ],
+    notIncluded: [
+      "Hotels, meals and accommodation along the route",
+      "Trekking permits, TIMS where applicable, guides and entrance fees",
+      "Activities beyond the road itinerary, including Tilicho Lake and Thorong La",
+      "Travel insurance and personal expenses",
+    ],
+    notes: [
+      "The Besisahar–Chame–Manang mountain road can be rough and slow; travel times are estimates, not guarantees.",
+      "Monsoon landslides and winter snow can close or delay the road; check current conditions before departure.",
+      "Manang sits at high altitude. Plan time to acclimatise and seek medical advice if you have health concerns.",
+      "Trekking beyond the road requires permits and a licensed guide and is arranged separately from transport.",
+      "March–May and September–November are generally the more practical travel windows.",
+      "This is an indicative outline, not a fixed package or guaranteed departure.",
+    ],
+    faqs: [
+      {
+        question: "Can a private car reach Manang?",
+        answer:
+          "Road access to Manang exists via Besisahar and Chame, but it is a demanding mountain road subject to landslides and weather. We confirm vehicle suitability, overnight stops and current road practicality for your dates before quoting.",
+      },
+      {
+        question: "Is Manang suitable as a day trip from Pokhara?",
+        answer:
+          "No. The distance and road conditions make it a multi-day journey. Plan overnight stops and allow flexibility for delays.",
+      },
+      {
+        question: "Are Tilicho Lake or Thorong La part of this itinerary?",
+        answer:
+          "No. This outline covers private road transport to the Manang area and back. Trekking beyond the road requires national park or conservation area permits, TIMS where applicable, and a licensed guide arranged separately.",
+      },
+    ],
+    seoTitle: "Kathmandu Pokhara Manang Tour Package",
+    seoDescription:
+      "Request a private 8-day Kathmandu, Pokhara and Manang road itinerary with a professional driver. Realistic mountain-road planning, altitude notes and a written quotation before confirmation.",
+  },
 ];
 
 export function getTourPackage(slug: string) {

@@ -129,8 +129,8 @@ export default function TourPackagesPage() {
                 Destinations
               </p>
               <p className="mt-1 text-sm leading-6 text-navy-950">
-                Kathmandu, Nagarkot, Pokhara, Chitwan, Lumbini and Muktinath,
-                with other routes on request.
+                Kathmandu, Nagarkot, Pokhara, Chitwan, Lumbini, Muktinath and
+                Manang, with other routes on request.
               </p>
             </div>
             <div className="rounded-2xl border border-navy-100 bg-navy-50/70 p-5">
