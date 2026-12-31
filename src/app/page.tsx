@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
+  Clock,
   MapPin,
   ShieldCheck,
   Star,
@@ -106,7 +107,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#F5F9FF] pb-10 pt-20 sm:pb-14 sm:pt-24">
+      <section className="bg-white py-2 sm:py-3">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="relative z-10 -mt-14 -mb-14 grid divide-y divide-[#e3edf5] overflow-hidden rounded-2xl border border-[#dbe8f2] bg-white shadow-[0_14px_34px_rgba(26,72,108,0.10)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+            {[
+              { icon: ShieldCheck, title: "Book worry-free!", text: "Written quotation before confirmation", href: "/contact#inquiry" },
+              { icon: Clock, title: "Cancel easily", text: "Notify us 8 hours prior", href: "/contact#inquiry" },
+              { icon: MapPin, title: "Kathmandu & beyond", text: "Nationwide Nepal on request", href: "/destinations" },
+              { icon: Star, title: "Honest reviews", text: "Verified reviews only", href: "/reviews" },
+            ].map(({ icon: Icon, title, text, href }) => (
+              <Link key={title} href={href} className="flex min-h-[112px] items-center justify-center gap-4 px-6 py-6 text-left transition-colors hover:bg-[#f8fbff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3476E1]">
+                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#e5f8ed] text-[#10B768]">
+                  <Icon className="h-7 w-7" aria-hidden="true" />
+                </span>
+                <span className="flex flex-col leading-tight">
+                  <strong className="text-[1.05rem] font-bold text-[#102a43]">{title}</strong>
+                  <span className="mt-1.5 text-sm font-medium text-[#60758a]">{text}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#F5F9FF] pb-10 pt-24 sm:pb-14 sm:pt-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-8 max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-700">
@@ -153,24 +177,6 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-6 grid divide-y divide-[#e3edf5] overflow-hidden rounded-lg border border-[#dbe8f2] bg-white shadow-[0_10px_28px_rgba(26,72,108,0.08)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                {[
-                  { icon: ShieldCheck, title: "Book worry-free!", text: "Written quotation before confirmation", href: "/contact#inquiry" },
-                  { icon: MapPin, title: "Kathmandu & beyond", text: "Nationwide Nepal on request", href: "/destinations" },
-                  { icon: Star, title: "Honest reviews", text: "Verified reviews only", href: "/reviews" },
-                ].map(({ icon: Icon, title, text, href }) => (
-                  <Link key={title} href={href} className="flex min-h-[74px] items-center justify-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[#f8fbff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3476E1]">
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e5f8ed] text-[#10B768]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="flex flex-col leading-tight">
-                      <strong className="text-[0.95rem] font-bold text-[#102a43]">{title}</strong>
-                      <span className="mt-1 text-xs font-medium text-[#60758a]">{text}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
             </div>
           </div>
         </div>
