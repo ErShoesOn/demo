@@ -31,6 +31,8 @@ export type SiteConfig = {
     address: string;
     /** Google Business Profile / Google Maps URL only when verified. */
     mapsUrl: string;
+    /** Google Maps embed URL (Share > Embed a map) only when verified. */
+    mapsEmbedUrl: string;
     /** e.g. "Daily, 7:00 AM – 8:00 PM NPT" only when confirmed. */
     hours: string;
   };
@@ -53,7 +55,9 @@ export const siteConfig: SiteConfig = {
     whatsapp: "9779801085455",
     email: "majesticrentalsnp@gmail.com",
     address: "",
-    mapsUrl: "",
+    mapsUrl: "https://www.google.com/maps/place/Majestic+Rentals/@27.674718,85.3128644,13z/data=!4m2!3m1!1s0x445ff4617b2cfb7d:0xbaa5832566821e6",
+    mapsEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28267.02184863958!2d85.31286440908632!3d27.674717976845958!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x445ff4617b2cfb7d%3A0xbaa5832566821e6!2sMajestic%20Rentals!5e0!3m2!1sen!2snp!4v1798692993493!5m2!1sen!2snp",
     hours: "",
   },
   social: [
@@ -61,6 +65,7 @@ export const siteConfig: SiteConfig = {
       label: "Google",
       href: "https://share.google/JD1NWPVo8eccFhNhk",
     },
+    { label: "Instagram", href: "https://www.instagram.com/majesticrentalsnp" },
     { label: "Facebook", href: "https://www.facebook.com/MajesticRentalsNepal" },
   ],
   allowIndexing: true,

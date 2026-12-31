@@ -1,5 +1,6 @@
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site";
+import { googleReviewsProfile } from "@/data/testimonials";
 import { absoluteUrl } from "@/lib/seo";
 
 type Crumb = {
@@ -8,19 +9,18 @@ type Crumb = {
 };
 
 export function organizationSchema() {
-  const contactPoint: Record<string, string> = {
+  const contactPoint: Record<string, unknown> = {
     "@type": "ContactPoint",
     contactType: "customer service",
     areaServed: "NP",
-    availableLanguage: "English",
+    availableLanguage: ["en", "ne"],
+    ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
+    ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
   };
-
-  if (siteConfig.contact.phone) contactPoint.telephone = siteConfig.contact.phone;
-  if (siteConfig.contact.email) contactPoint.email = siteConfig.contact.email;
 
   const hasContact = Boolean(siteConfig.contact.phone || siteConfig.contact.email);
 
-  const base: Record<string, unknown> = {
+  return {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${siteConfig.url}/#organization`,
@@ -28,6 +28,7 @@ export function organizationSchema() {
     legalName: siteConfig.legalName,
     url: siteConfig.url,
     description: siteConfig.description,
+    image: `${siteConfig.url}/images/og-default.jpg`,
     areaServed: [
       { "@type": "City", name: "Kathmandu" },
       { "@type": "Country", name: "Nepal" },
@@ -54,20 +55,17 @@ export function organizationSchema() {
     ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
   };
-
-  return base;
 }
 
 export function localBusinessSchema() {
-  const contactPoint: Record<string, string> = {
+  const contactPoint: Record<string, unknown> = {
     "@type": "ContactPoint",
     contactType: "customer service",
     areaServed: "NP",
-    availableLanguage: "en",
+    availableLanguage: ["en", "ne"],
+    ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
+    ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
   };
-
-  if (siteConfig.contact.phone) contactPoint.telephone = siteConfig.contact.phone;
-  if (siteConfig.contact.email) contactPoint.email = siteConfig.contact.email;
 
   const roadServices = services.filter((service) => service.icon !== "helicopter");
 
@@ -79,7 +77,7 @@ export function localBusinessSchema() {
     legalName: siteConfig.legalName,
     url: siteConfig.url,
     description: siteConfig.description,
-    image: `${siteConfig.url}/images/mr-mark.png`,
+    image: `${siteConfig.url}/images/og-default.jpg`,
     telephone: siteConfig.contact.phone || undefined,
     email: siteConfig.contact.email || undefined,
     address: {
@@ -91,12 +89,33 @@ export function localBusinessSchema() {
       addressRegion: "Bagmati Province",
       addressCountry: "NP",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 27.674717976845958,
+      longitude: 85.31286440908632,
+    },
     areaServed: [
       { "@type": "City", name: "Kathmandu" },
       { "@type": "City", name: "Pokhara" },
       { "@type": "City", name: "Chitwan" },
       { "@type": "City", name: "Lumbini" },
       { "@type": "Country", name: "Nepal" },
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
+        closes: "23:59",
+      },
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -119,8 +138,16 @@ export function localBusinessSchema() {
     },
     knowsLanguage: ["en", "ne"],
     ...(siteConfig.contact.mapsUrl ? { hasMap: siteConfig.contact.mapsUrl } : {}),
-    ...(siteConfig.contact.hours ? { openingHours: siteConfig.contact.hours } : {}),
     priceRange: "$$",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: googleReviewsProfile.rating.toFixed(1),
+      bestRating: "5",
+      worstRating: "1",
+      ratingCount: googleReviewsProfile.count,
+      reviewCount: googleReviewsProfile.count,
+      url: googleReviewsProfile.url,
+    },
     sameAs: [
       ...siteConfig.social.map((item) => item.href),
       ...(siteConfig.contact.mapsUrl ? [siteConfig.contact.mapsUrl] : []),

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { ButtonLink } from "@/components/button-link";
 import { ContactEnquiryForm } from "@/components/contact-enquiry-form";
 import { JsonLd } from "@/components/json-ld";
@@ -14,7 +14,7 @@ import {
   siteConfig,
 } from "@/data/site";
 import { vehicleCategories } from "@/data/vehicles";
-import { breadcrumbSchema, howToSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, howToSchema } from "@/lib/schema";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 const WHATSAPP_NUMBER = "9779801085455";
@@ -41,6 +41,24 @@ const contactPageSchema = {
   isPartOf: { "@id": absoluteUrl("/#website") },
   about: { "@id": absoluteUrl("/#localbusiness") },
 };
+
+const contactFaqs = [
+  {
+    question: "Is a driver always included?",
+    answer:
+      "Yes. Majestic Rentals is professionally driven only. We do not offer self-drive rentals.",
+  },
+  {
+    question: "How is the price decided?",
+    answer:
+      "We provide a written quotation based on vehicle category, route, duration and waiting time. The price is confirmed before your trip.",
+  },
+  {
+    question: "Is a message a confirmed booking?",
+    answer:
+      "No. Sending an enquiry starts the process. Availability and terms are confirmed in writing before anything is finalised.",
+  },
+];
 
 export default function ContactPage() {
   const phone = phoneHref();
@@ -117,73 +135,7 @@ export default function ContactPage() {
                   with bookings, availability checks, and travel questions.
                 </p>
 
-                <div className="mt-5 space-y-3 text-sm">
-                  {phone ? (
-                    <a
-                      href={phone}
-                      className="flex items-center gap-3 rounded-xl border border-navy-200 bg-white px-4 py-3 font-semibold text-navy-950 transition-colors hover:border-navy-950"
-                    >
-                      <Phone
-                        className="h-4 w-4 text-gold-700"
-                        aria-hidden="true"
-                      />
-                      {siteConfig.contact.phone}
-                    </a>
-                  ) : null}
-                  {email ? (
-                    <a
-                      href={email}
-                      className="flex items-center gap-3 rounded-xl border border-navy-200 bg-white px-4 py-3 font-semibold text-navy-950 transition-colors hover:border-navy-950"
-                    >
-                      <Mail
-                        className="h-4 w-4 text-gold-700"
-                        aria-hidden="true"
-                      />
-                      {siteConfig.contact.email}
-                    </a>
-                  ) : null}
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-xl border border-navy-200 bg-white px-4 py-3 font-semibold text-navy-950 transition-colors hover:border-navy-950"
-                  >
-                    <MessageCircle
-                      className="h-4 w-4 text-gold-700"
-                      aria-hidden="true"
-                    />
-                    Message on WhatsApp
-                  </a>
-                  <div className="flex items-start gap-3 rounded-xl border border-navy-200 bg-white px-4 py-3">
-                    <MapPin
-                      className="mt-0.5 h-4 w-4 shrink-0 text-gold-700"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="font-semibold text-navy-950">
-                        {siteConfig.contact.address || siteConfig.hub}
-                      </p>
-                      <p className="mt-0.5 text-xs leading-5 text-slate-500">
-                        {siteConfig.contact.address
-                          ? "Verified business address"
-                          : "Service hub. Full address will be published when verified."}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 rounded-xl border border-navy-200 bg-white px-4 py-3">
-                    <Clock
-                      className="mt-0.5 h-4 w-4 shrink-0 text-gold-700"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="font-semibold text-navy-950">Availability</p>
-                      <p className="mt-0.5 text-xs leading-5 text-slate-500">
-                        We are available 24x7 for enquiries, booking support,
-                        and trip coordination.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+
 
                 {!hasPublicContactDetails() ? (
                   <div className="mt-5">
@@ -195,41 +147,75 @@ export default function ContactPage() {
                   </div>
                 ) : null}
 
-                {siteConfig.contact.mapsUrl ? (
-                  <a
-                    href={siteConfig.contact.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 underline decoration-gold-400 decoration-2 underline-offset-4"
-                  >
-                    Open location in Google Maps
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                ) : null}
+                <div className="mt-6">
+                  <div className="flex flex-wrap gap-3">
+                    {phone ? (
+                      <a
+                        href={phone}
+                        aria-label="Call us"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 transition-colors hover:border-navy-950 hover:text-gold-700"
+                      >
+                        <Phone className="h-5 w-5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    {email ? (
+                      <a
+                        href={email}
+                        aria-label="Email us"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 transition-colors hover:border-navy-950 hover:text-gold-700"
+                      >
+                        <Mail className="h-5 w-5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="WhatsApp"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-navy-200 bg-white text-[#25a05a] transition-colors hover:border-navy-950"
+                    >
+                      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    </a>
+                    {siteConfig.social.map((social) => (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 transition-colors hover:border-navy-950 hover:text-gold-700"
+                      >
+                        {social.label === "Instagram" ? (
+                          <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                            <circle cx="12" cy="12" r="4.2" />
+                            <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+                          </svg>
+                        ) : social.label === "Facebook" ? (
+                          <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="currentColor">
+                            <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20A10 10 0 0 0 22 12.06Z" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="currentColor">
+                            <path d="M21.35 11.1H12.18v2.96h5.27c-.23 1.5-1.8 4.4-5.27 4.4-3.17 0-5.76-2.62-5.76-5.86s2.59-5.86 5.76-5.86c1.8 0 3.01.77 3.7 1.43l2.52-2.43C16.78 4.2 14.73 3.2 12.18 3.2 7.32 3.2 3.4 7.16 3.4 12s3.92 8.8 8.78 8.8c5.07 0 8.44-3.56 8.44-8.58 0-.58-.06-1.02-.14-1.46l-.13.34Z" />
+                          </svg>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                </div>
 
-                {siteConfig.social.length > 0 ? (
-                  <div className="mt-6">
-                    <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-navy-500 mb-3">
-                      Follow us
-                    </h3>
-                    <div className="flex gap-3">
-                      {siteConfig.social.map((social) => (
-                        <a
-                          key={social.label}
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-xl border border-navy-200 bg-white px-4 py-3 font-semibold text-navy-950 transition-colors hover:border-navy-950 hover:text-gold-700"
-                        >
-                          {social.label === "Google" ? (
-                            <span className="text-gold-700">G</span>
-                          ) : (
-                            <span className="text-[#1877f2]">f</span>
-                          )}
-                          {social.label}
-                        </a>
-                      ))}
-                    </div>
+                {siteConfig.contact.mapsEmbedUrl ? (
+                  <div className="mt-6 overflow-hidden rounded-2xl border border-navy-200 bg-white">
+                    <iframe
+                      src={siteConfig.contact.mapsEmbedUrl}
+                      title="Majestic Rentals location on Google Maps"
+                      className="h-[220px] w-full"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
                   </div>
                 ) : null}
               </div>
@@ -274,34 +260,15 @@ export default function ContactPage() {
             description="Direct answers to the questions travellers ask most often."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-2xl border border-navy-100 bg-white p-5">
-              <h3 className="text-sm font-bold text-navy-950">
-                Is a driver always included?
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
-                Yes. Majestic Rentals is professionally driven only. We do not
-                offer self-drive rentals.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-navy-100 bg-white p-5">
-              <h3 className="text-sm font-bold text-navy-950">
-                How is the price decided?
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
-                We provide a written quotation based on vehicle category, route,
-                duration and waiting time. The price is confirmed before your
-                trip.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-navy-100 bg-white p-5">
-              <h3 className="text-sm font-bold text-navy-950">
-                Is a message a confirmed booking?
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
-                No. Sending an enquiry starts the process. Availability and
-                terms are confirmed in writing before anything is finalised.
-              </p>
-            </div>
+            {contactFaqs.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-2xl border border-navy-100 bg-white p-5"
+              >
+                <h3 className="text-sm font-bold text-navy-950">{faq.question}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -332,6 +299,7 @@ export default function ContactPage() {
               },
             ],
           }),
+          faqSchema(contactFaqs),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Contact", path: "/contact" },
