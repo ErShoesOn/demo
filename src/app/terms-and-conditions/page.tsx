@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
-import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -11,11 +10,11 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
   description:
-    "Draft terms for Majestic Rentals inquiries and professionally-driven rentals, covering quotations, bookings, vehicle categories, changes and liability. Pending legal review.",
+    "Terms for Majestic Rentals inquiries and professionally-driven rentals in Kathmandu and Nepal, covering quotations, bookings, vehicle categories, changes and cancellations.",
   path: "/terms-and-conditions",
 });
 
-const lastUpdated = "6 November 2026";
+const lastUpdated = "31 December 2026";
 
 export default function TermsPage() {
   return (
@@ -23,20 +22,17 @@ export default function TermsPage() {
       <PageHero
         eyebrow="Legal"
         title="Terms & Conditions"
-        description="How inquiries, quotations and professionally-driven rentals are intended to work. These terms are a draft and are marked for legal review before the site is treated as launch-ready."
+        description="How inquiries, quotations and professionally-driven rentals with Majestic Rentals work."
         crumbs={[{ label: "Terms & Conditions" }]}
       />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <Notice title="Draft pending legal and business review">
-            These terms describe the intended process for this website. Payment,
-            cancellation and liability positions must be confirmed by the owner
-            and reviewed by a qualified legal adviser before launch. They should
-            not be treated as a final contract. Last updated: {lastUpdated}.
-          </Notice>
+          <p className="text-sm font-medium text-slate-500">
+            Last updated: {lastUpdated}
+          </p>
 
-          <div className="mt-10 space-y-10 text-base leading-8 text-slate-600">
+          <div className="mt-8 space-y-10 text-base leading-8 text-slate-600">
             <section>
               <h2 className="text-xl font-bold text-navy-950">
                 1. About these terms
@@ -121,9 +117,10 @@ export default function TermsPage() {
               <p className="mt-3">
                 Payment methods, deposit requirements, change terms and
                 cancellation terms are confirmed in writing with your quotation.
-                Formal payment and cancellation policies are not yet published in
-                these draft terms. Do not send payment until you have an accepted
-                quotation and written confirmation from our team.
+                Do not send payment until you have an accepted quotation and
+                written confirmation from our team. To cancel, notify us at least
+                8 hours before the scheduled pickup unless your written quotation
+                states otherwise.
               </p>
               <p className="mt-3">
                 If you need to change a confirmed itinerary, contact us as early
@@ -223,8 +220,8 @@ export default function TermsPage() {
               </p>
               <p className="mt-3">
                 The insurance position and any specific liability terms for a
-                confirmed journey should be set out in the quotation or service
-                documentation. This draft does not create insurance coverage or
+                confirmed journey are set out in the quotation or service
+                documentation. These terms do not create insurance coverage or
                 promise a particular level of cover.
               </p>
             </section>
@@ -269,9 +266,8 @@ export default function TermsPage() {
                 13. Governing law
               </h2>
               <p className="mt-3">
-                These terms are intended to be governed by the laws of Nepal, with
-                disputes subject to the courts of Nepal. This position is part of
-                the draft and should be confirmed during legal review.
+                These terms are governed by the laws of Nepal, with disputes
+                subject to the courts of Nepal.
               </p>
             </section>
 
@@ -280,10 +276,10 @@ export default function TermsPage() {
                 14. Changes to these terms
               </h2>
               <p className="mt-3">
-                We may update these terms as the business details and policies are
-                confirmed. The last updated date at the top of the page will
-                change when a substantive revision is made. The terms that apply
-                to a confirmed booking are the ones provided with that booking.
+                We may update these terms from time to time. The last updated
+                date at the top of the page will change when a substantive
+                revision is made. The terms that apply to a confirmed booking are
+                the ones provided with that booking.
               </p>
             </section>
 
@@ -299,8 +295,8 @@ export default function TermsPage() {
                 >
                   contact page
                 </Link>
-                . Verified business details will be added once they are
-                confirmed.
+                . Our phone, email, WhatsApp and business location are listed on
+                the contact page.
               </p>
               <div className="mt-5">
                 <ButtonLink href="/contact" variant="secondary" size="md">

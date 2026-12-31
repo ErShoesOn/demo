@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Destinations Across Nepal",
   description:
-    "Destination guides for Kathmandu, Pokhara, Mustang, Chitwan, Lumbini, Everest Region, Manang, Kalinchowk, Langtang Valley, Muktinath and Nagarkot, with practical transport notes and private professionally-driven travel options.",
+    "Destination guides for Chitwan, Everest Region, Kalinchowk, Kathmandu, Langtang Valley, Lumbini, Manang, Muktinath, Mustang, Nagarkot, Pathivara and Pokhara, with practical transport notes and private professionally-driven travel options.",
   path: "/destinations",
 });
 
@@ -25,7 +25,7 @@ export default function DestinationsPage() {
       <PageHero
         eyebrow="Destinations"
         title="Where would you like to go?"
-        description="From the Kathmandu Valley and Nagarkot to lakeside Pokhara, lowland Chitwan and Lumbini, and the mountain routes toward Mustang, Manang, Kalinchowk, Langtang and the Everest region. Explore the practical side of each destination before you plan the journey."
+        description="From the Kathmandu Valley and Nagarkot to lakeside Pokhara, lowland Chitwan and Lumbini, and the mountain routes toward Pathivara, Mustang, Manang, Kalinchowk, Langtang and the Everest region. Explore the practical side of each destination before you plan the journey."
         crumbs={[{ label: "Destinations" }]}
         actions={
           <>

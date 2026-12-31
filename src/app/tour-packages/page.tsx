@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Nepal Tour Packages with a Private Driver",
   description:
-    "Explore indicative private tour itineraries for the Kathmandu Valley, Pokhara and Chitwan. Professionally-driven transport with a written quotation before confirmation.",
+    "Explore indicative private tour itineraries for the Kathmandu Valley, Pokhara and Chitwan, with starting transport rates shown and a written quotation before confirmation.",
   path: "/tour-packages",
 });
 
@@ -26,7 +26,7 @@ export default function TourPackagesPage() {
       <PageHero
         eyebrow="Tour packages"
         title="Private itineraries, planned around the road."
-        description="These outlines show how a private professionally-driven journey across Nepal can fit together. They are planning frameworks, not fixed products: dates, pace, vehicle and inclusions are confirmed with your quotation."
+        description="These outlines show how a private professionally-driven journey across Nepal can fit together. Starting transport rates are shown for each itinerary; dates, pace, vehicle and final inclusions are confirmed in your written quotation."
         crumbs={[{ label: "Tour Packages" }]}
         actions={
           <>
@@ -46,7 +46,7 @@ export default function TourPackagesPage() {
           <SectionHeading
             eyebrow="Indicative outlines"
             title="Start with a shape, then make it yours."
-            description="Each outline lists a suggested rhythm rather than a rigid schedule. We adjust the days, stops and vehicle category once we understand your arrival and departure plans."
+            description="Each outline lists a suggested rhythm rather than a rigid schedule, with a starting rate shown for the listed duration. We adjust the days, stops and vehicle category once we understand your arrival and departure plans."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {tourPackages.map((tourPackage) => (
@@ -77,10 +77,11 @@ export default function TourPackagesPage() {
               </div>
             </div>
             <div className="space-y-5">
-              <Notice title="No fixed prices on this page">
-                A package price depends on the vehicle, dates, number of days,
-                waiting time, overnight arrangements and route. We send a
-                written quotation after checking availability.
+              <Notice title="Starting rates shown">
+                The amount shown on each outline is the starting transport rate
+                for the listed duration. Your final written quotation depends on
+                the vehicle category, exact route, dates, waiting time and
+                overnight arrangements.
               </Notice>
               <Notice title="Not a guaranteed departure" tone="light">
                 These are not scheduled group tours and there is no live

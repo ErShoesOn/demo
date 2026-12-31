@@ -88,9 +88,9 @@ export const routes: RouteGuide[] = [
           "Yes. Tell us your return date and whether you want the same vehicle to wait or a separate pickup. We will quote the arrangement clearly.",
       },
     ],
-    seoTitle: "Kathmandu to Pokhara Private Car",
+    seoTitle: "Kathmandu to Pokhara Private Car Rental",
     seoDescription:
-      "Plan a private car from Kathmandu to Pokhara with a professional driver. Route guidance, typical travel time, suggested stops and an inquiry form for a written quotation.",
+      "Travel comfortably from Kathmandu to Pokhara in a private car, SUV, or 4WD with an experienced highway driver. Door-to-door hotel drop & scenic stops.",
   },
   {
     slug: "kathmandu-to-chitwan",

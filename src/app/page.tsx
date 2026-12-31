@@ -16,6 +16,7 @@ import { FleetMarquee } from "@/components/fleet-marquee";
 import { PackageMarquee } from "@/components/package-marquee";
 import { JsonLd } from "@/components/json-ld";
 import { QuickInquiryCard } from "@/components/quick-inquiry-card";
+import { RateTables } from "@/components/rate-tables";
 import { SectionHeading } from "@/components/section-heading";
 import { homepageFaqs } from "@/data/faqs";
 import { tourPackages } from "@/data/packages";
@@ -24,9 +25,9 @@ import { faqSchema, howToSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Car Rental Company in Kathmandu & Nepal | Majestic Rentals",
+  title: "Car Rental in Nepal with Driver | Majestic Rentals Kathmandu",
   description:
-    "Looking for a car rental company in Kathmandu and Nepal? Majestic Rentals provides professionally-driven cars, airport transfers and intercity travel nationwide. Rated 5.0 on Google (43 reviews). Get a written quotation.",
+    "Book private cars, EVs, luxury SUVs & 4WDs with professional drivers in Kathmandu, Pokhara & Chitwan. 24/7 airport pickups. Get a fast quote today.",
   path: "/",
   absoluteTitle: true,
 });
@@ -300,6 +301,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <RateTables className="border-y border-navy-100 bg-[#F5F9FF] py-16 sm:py-20" />
 
       <GoogleReviewsSection />
 
@@ -309,7 +311,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Tour packages"
               title="Start with a route. We will shape the detail."
-              description="Indicative itineraries for travellers who want a starting point. Each one is adapted to your dates, pace and interests before it becomes a quotation."
+              description="Indicative itineraries for travellers who want a starting point. Each one is adapted to your dates, pace and interests before it becomes a written quotation."
             />
             <Link
               href="/tour-packages"

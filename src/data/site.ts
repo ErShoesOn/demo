@@ -81,6 +81,7 @@ export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Our Fleet", href: "/fleet" },
   { label: "Helicopter", href: "/helicopter" },
+  { label: "Destinations", href: "/destinations" },
   { label: "Tour Packages", href: "/tour-packages" },
   { label: "Contact", href: "/contact" },
 ];
@@ -144,11 +145,3 @@ export function emailHref(subject = "Rental inquiry"): string | null {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 }
 
-export function hasPublicContactDetails() {
-  return Boolean(
-    siteConfig.contact.phone ||
-      siteConfig.contact.whatsapp ||
-      siteConfig.contact.email ||
-      siteConfig.contact.address,
-  );
-}

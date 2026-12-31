@@ -6,6 +6,7 @@ import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
 import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
+import { RateTables } from "@/components/rate-tables";
 import { SectionHeading } from "@/components/section-heading";
 import { routes } from "@/data/routes";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -94,6 +95,12 @@ export default function RoutesPage() {
           </div>
         </div>
       </section>
+
+      <RateTables
+        showValley={false}
+        heading="Starting rates for popular outstation routes"
+        className="border-t border-navy-100 bg-[#F5F9FF] py-16 sm:py-20"
+      />
 
       <CtaBand
         title="Tell us the full route."

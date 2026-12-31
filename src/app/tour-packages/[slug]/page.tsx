@@ -11,7 +11,12 @@ import { JsonLd } from "@/components/json-ld";
 import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
-import { getTourPackage, tourPackages } from "@/data/packages";
+import {
+  formatNpr,
+  getTourPackage,
+  packageStartingPriceNpr,
+  tourPackages,
+} from "@/data/packages";
 import {
   breadcrumbSchema,
   faqSchema,
@@ -111,10 +116,10 @@ export default async function TourPackagePage({ params }: PageProps) {
                     aria-hidden="true"
                   />
                   <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-navy-500">
-                    Travel style
+                    Starting transport rate
                   </p>
-                  <p className="mt-1 text-sm font-bold text-navy-950">
-                    Private, professionally-driven
+                  <p className="mt-1 text-base font-bold text-[#b23300]">
+                    From {formatNpr(packageStartingPriceNpr(tourPackage))}
                   </p>
                 </div>
               </div>
@@ -195,11 +200,12 @@ export default async function TourPackagePage({ params }: PageProps) {
               </div>
 
               <div className="mt-10">
-                <Notice title="Indicative, not fixed">
-                  This page describes a possible itinerary, not a guaranteed
-                  product. Opening hours, access rules, road conditions and
-                  activity availability can change. We confirm the final plan in
-                  writing before you commit.
+                <Notice title="Indicative itinerary and starting rate">
+                  The amount shown is a starting transport rate for the suggested
+                  duration. Hotels, meals, activities, permits and entrance fees
+                  are separate, and the final vehicle, route and quotation are
+                  confirmed in writing. Opening hours, access rules and road
+                  conditions can change.
                 </Notice>
               </div>
 
@@ -286,7 +292,7 @@ export default async function TourPackagePage({ params }: PageProps) {
                 </ul>
               </div>
 
-              <Notice title="professionally-driven only" tone="light">
+              <Notice title="Professional driver included" tone="light">
                 Every vehicle is provided with a driver. We do not offer
                 self-drive rentals or shared group departures.
               </Notice>
@@ -322,6 +328,7 @@ export default async function TourPackagePage({ params }: PageProps) {
             name: tourPackage.name,
             description: tourPackage.seoDescription,
             path: `/tour-packages/${tourPackage.slug}`,
+            startingPriceNpr: packageStartingPriceNpr(tourPackage),
             itinerary: tourPackage.itinerary.map((day) => ({
               title: `${day.day}: ${day.title}`,
               text: day.text,

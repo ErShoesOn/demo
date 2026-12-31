@@ -9,8 +9,10 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
+import { RateTables } from "@/components/rate-tables";
 import { SectionHeading } from "@/components/section-heading";
 import { destinations } from "@/data/destinations";
+import { outstationRates } from "@/data/rates";
 import { getRoute, routes } from "@/data/routes";
 import {
   breadcrumbSchema,
@@ -56,6 +58,13 @@ export default async function RoutePage({ params }: PageProps) {
     (item) => item.name.toLowerCase() === route.to.toLowerCase(),
   );
   const relatedRoutes = routes.filter((item) => item.slug !== route.slug);
+  const rateRowBySlug: Record<string, string> = {
+    "kathmandu-to-pokhara": "Kathmandu – Pokhara",
+    "kathmandu-to-chitwan": "Kathmandu – Chitwan (Sauraha)",
+    "kathmandu-to-lumbini": "Kathmandu – Lumbini",
+  };
+  const highlightRow = rateRowBySlug[route.slug];
+  const hasListedRate = outstationRates.some((row) => row.label === highlightRow);
 
   return (
     <>
@@ -247,6 +256,18 @@ export default async function RoutePage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      <RateTables
+        showValley={false}
+        highlightRow={highlightRow}
+        heading={`Starting rates: ${route.from} to ${route.to}`}
+        extraNote={
+          hasListedRate
+            ? undefined
+            : `${route.from} – ${route.to} is quoted on inquiry based on road conditions, vehicle category and travel date.`
+        }
+        className="border-t border-navy-100 bg-[#F5F9FF] py-16 sm:py-20"
+      />
 
       <CtaBand
         title={`Plan the ${route.from} to ${route.to} journey.`}

@@ -24,7 +24,7 @@ export type Destination = {
   seoDescription: string;
 };
 
-export const destinations: Destination[] = [
+const destinationEntries: Destination[] = [
   {
     slug: "kathmandu",
     name: "Kathmandu",
@@ -87,9 +87,77 @@ export const destinations: Destination[] = [
           "Many visitors find it easier to have a driver for multiple stops, unfamiliar roads and parking. It also lets you focus on the visit rather than navigation.",
       },
     ],
-    seoTitle: "Car Rental in Kathmandu with Driver",
+    seoTitle: "Private Car Hire in Kathmandu Valley",
     seoDescription:
-      "Request a professionally-driven car rental in Kathmandu for airport transfers, city travel, heritage visits and business itineraries. Availability confirmed on inquiry.",
+      "Hire an EV or SUV with a local driver for full-day Kathmandu sightseeing, business meetings, or Patan & Bhaktapur tours. Written quotation on inquiry.",
+  },
+  {
+    slug: "pathivara",
+    name: "Pathivara",
+    region: "Taplejung / Koshi Province",
+    summary:
+      "The high hill shrine of Pathibhara Devi (Mukkumlung) in eastern Nepal, reached by road to Kaflepati and a steep final walk to the temple.",
+    intro: [
+      "Pathivara, also known as Pathibhara Devi Temple or Mukkumlung, stands at about 3,794 m above sea level above Phungling in Taplejung district. It is a major pilgrimage site for Hindus, Buddhists and the Limbu (Yakthung) community, with wide views toward Kanchenjunga and Kumbhakarna on clear days.",
+      "Vehicles cannot reach the shrine. The road journey brings you from Phungling to Kaflepati, after which pilgrims walk up through forest to Upper Phedi and the temple. Road conditions, altitude and weather make an unhurried plan important, and we confirm the practical route and vehicle for your dates before quoting.",
+    ],
+    image: "/images/pathivara-taplejung.webp",
+    imageAlt: "Pathivara Devi Temple area in Taplejung, eastern Nepal",
+    imageCaption:
+      "Pathivara Taplejung. Photo: Hari gurung77, CC BY-SA 4.0, via Wikimedia Commons.",
+    highlights: [
+      {
+        title: "Pathibhara Devi Temple",
+        text: "A revered hilltop shrine also known as Mukkumlung, reached on foot from the Kaflepati roadhead.",
+      },
+      {
+        title: "Kaflepati roadhead",
+        text: "The usual vehicle endpoint, roughly 19 km by road from Phungling, with a steep forest trail continuing to the shrine.",
+      },
+      {
+        title: "Upper Phedi",
+        text: "A rest stop on the ascent with simple lodges and tea shops, commonly used for an overnight break.",
+      },
+      {
+        title: "Kanchenjunga views",
+        text: "Clear weather can bring views of Kanchenjunga and Kumbhakarna from the ridge; visibility is never guaranteed.",
+      },
+    ],
+    travelNotes: [
+      "A vehicle takes you as far as Kaflepati; the final climb to the temple is on foot and takes several hours.",
+      "Do not rely on the proposed cable car: its operation and status have been disputed and subject to change.",
+      "Altitude rises quickly to nearly 3,800 m. Walk slowly, dress for cold and carry water, and seek medical advice if you have health concerns.",
+      "Flights to Suketar are limited and weather-dependent; flying to Bhadrapur and continuing by road is a common alternative.",
+      "March–May and September–November are generally the more practical travel windows, though mountain weather remains changeable.",
+      "Peak pilgrimage periods can be crowded, affecting road travel, accommodation and trail queues.",
+    ],
+    bestFor: [
+      "Pilgrimage journeys in eastern Nepal",
+      "Travellers combining Taplejung with Ilam or Bhadrapur",
+      "Private road transport to the Phungling and Kaflepati area",
+      "Visitors comfortable with high altitude and steep walking",
+    ],
+    suggestedDuration: "3–5 days including the climb and return",
+    faqs: [
+      {
+        question: "Can a car drive all the way to Pathivara Temple?",
+        answer:
+          "No. A private vehicle can take you from Phungling toward the Kaflepati roadhead, subject to road conditions. From there the shrine is reached on foot via Upper Phedi, a steep walk of several hours.",
+      },
+      {
+        question: "Is the Pathivara cable car operating?",
+        answer:
+          "It has not been in regular public operation and its status has been disputed. Plan for the walking route and confirm current local advice before travelling.",
+      },
+      {
+        question: "How do we reach Pathivara from Kathmandu?",
+        answer:
+          "Common options include a flight to Bhadrapur followed by the road journey via Ilam to Phungling, or a limited flight to Suketar when scheduled. Tell us your dates, group size and comfort needs so we can suggest a realistic transport plan.",
+      },
+    ],
+    seoTitle: "Private Car to Pathivara Temple, Taplejung",
+    seoDescription:
+      "Plan professionally-driven road transport toward Pathivara (Pathibhara Devi / Mukkumlung) in Taplejung, with practical notes on Kaflepati, the final walk, altitude and weather.",
   },
   {
     slug: "pokhara",
@@ -762,6 +830,10 @@ export const destinations: Destination[] = [
       "Book a professionally-driven car to Nagarkot for a sunrise hill escape near Kathmandu, optionally combined with Bhaktapur. Timing and availability confirmed on inquiry.",
   },
 ];
+
+export const destinations: Destination[] = [...destinationEntries].sort(
+  (a, b) => a.name.localeCompare(b.name),
+);
 
 export function getDestination(slug: string) {
   return destinations.find((destination) => destination.slug === slug);

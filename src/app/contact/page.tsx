@@ -3,16 +3,10 @@ import { Mail, MessageCircle, Phone } from "lucide-react";
 import { ButtonLink } from "@/components/button-link";
 import { ContactEnquiryForm } from "@/components/contact-enquiry-form";
 import { JsonLd } from "@/components/json-ld";
-import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { services } from "@/data/services";
-import {
-  emailHref,
-  hasPublicContactDetails,
-  phoneHref,
-  siteConfig,
-} from "@/data/site";
+import { emailHref, phoneHref, siteConfig } from "@/data/site";
 import { vehicleCategories } from "@/data/vehicles";
 import { breadcrumbSchema, faqSchema, howToSchema } from "@/lib/schema";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -136,16 +130,6 @@ export default function ContactPage() {
                 </p>
 
 
-
-                {!hasPublicContactDetails() ? (
-                  <div className="mt-5">
-                    <Notice title="Contact details being verified">
-                      The phone, email and full address are not published yet.
-                      WhatsApp is available now; direct contact links will
-                      appear here once verified.
-                    </Notice>
-                  </div>
-                ) : null}
 
                 <div className="mt-6">
                   <div className="flex flex-wrap gap-3">

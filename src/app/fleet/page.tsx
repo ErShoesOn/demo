@@ -13,9 +13,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Car Fleet in Kathmandu & Nepal",
+  title: "4WD Jeep Rental Nepal (Prado, Hilux)",
   description:
-    "Explore Majestic Rentals fleet of professionally-driven cars available from our Kathmandu base for city travel and intercity journeys across Nepal. Availability confirmed on inquiry.",
+    "Hire chauffeur-driven 4WD vehicles with expert hill drivers for Muktinath, Mustang, Manang & rough mountain roads. Well-maintained fleet in Kathmandu.",
   path: "/fleet",
 });
 

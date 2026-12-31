@@ -10,7 +10,11 @@ import {
 import type { Article } from "@/data/blog";
 import { formatArticleDate } from "@/data/blog";
 import type { Destination } from "@/data/destinations";
-import type { TourPackage } from "@/data/packages";
+import {
+  formatNpr,
+  packageStartingPriceNpr,
+  type TourPackage,
+} from "@/data/packages";
 import type { RouteGuide } from "@/data/routes";
 import type { Service } from "@/data/services";
 import type { VehicleCategory } from "@/data/vehicles";
@@ -178,6 +182,11 @@ export function PackageCard({ tourPackage }: { tourPackage: TourPackage }) {
         <p className="mt-4 text-xs font-medium text-navy-700">
           {tourPackage.destinations.join(" · ")}
         </p>
+        <div className="mt-4 rounded-xl bg-navy-50/80 px-3.5 py-2.5">
+          <p className="text-base font-bold text-[#b23300]">
+            From {formatNpr(packageStartingPriceNpr(tourPackage))}
+          </p>
+        </div>
         <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-navy-900">
           View itinerary
           <ArrowRight

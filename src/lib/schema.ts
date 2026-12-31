@@ -302,11 +302,13 @@ export function touristTripSchema({
   description,
   path,
   itinerary,
+  startingPriceNpr,
 }: {
   name: string;
   description: string;
   path: string;
   itinerary?: { title: string; text: string }[];
+  startingPriceNpr?: number;
 }) {
   return {
     "@context": "https://schema.org",
@@ -316,6 +318,18 @@ export function touristTripSchema({
     url: absoluteUrl(path),
     touristType: "Leisure and business travellers",
     provider: { "@id": `${siteConfig.url}/#organization` },
+    ...(startingPriceNpr
+      ? {
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "NPR",
+            price: startingPriceNpr,
+            url: absoluteUrl(path),
+            description:
+              "Indicative starting transport rate. Final quotation confirmed in writing.",
+          },
+        }
+      : {}),
     ...(itinerary?.length
       ? {
           itinerary: {

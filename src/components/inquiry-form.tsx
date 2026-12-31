@@ -151,13 +151,6 @@ function InquiryResult({ state }: { state: InquiryState }) {
               copy it manually.
             </p>
           ) : null}
-          {!whatsapp && !email ? (
-            <p className="mt-3 text-xs leading-5 text-slate-600">
-              Phone, WhatsApp and email details are still being verified for
-              this deployment. Keep this summary and send it once those details
-              are published.
-            </p>
-          ) : null}
         </div>
       ) : null}
 

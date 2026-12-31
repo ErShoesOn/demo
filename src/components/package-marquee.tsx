@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FleetMarqueeControls } from "@/components/fleet-marquee-controls";
-import type { TourPackage } from "@/data/packages";
+import {
+  formatNpr,
+  packageStartingPriceNpr,
+  type TourPackage,
+} from "@/data/packages";
 
 const PACKAGE_CONTAINER_ID = "package-marquee";
 
@@ -43,7 +47,10 @@ export function PackageMarquee({ packages }: { packages: TourPackage[] }) {
               <p className="text-base font-bold tracking-[-0.01em] text-navy-950">
                 {tourPackage.name}
               </p>
-              <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700">
+              <p className="mt-2 text-sm font-bold text-[#b23300]">
+                From {formatNpr(packageStartingPriceNpr(tourPackage))}
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700">
                 View itinerary
               </span>
             </div>

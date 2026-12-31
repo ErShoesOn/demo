@@ -175,7 +175,7 @@ export async function submitInquiry(
       status: "handoff",
       summary,
       message:
-        "Your inquiry details are ready, but automatic delivery is not configured on this deployment yet. Your inquiry has not been sent. Copy the summary below and send it to our team using the contact details on this page, or keep it and try again once contact details are published.",
+        "Your inquiry details are ready, but automatic delivery is not configured yet. Your inquiry has not been sent. Copy the summary below and send it to our team through WhatsApp or the contact details on this page.",
     };
   }
 

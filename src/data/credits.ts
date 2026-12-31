@@ -130,6 +130,14 @@ export const imageCredits: ImageCredit[] = [
       "https://commons.wikimedia.org/wiki/File:Sunrise_at_Nagarkot,_Nepal_3.jpg",
   },
   {
+    file: "/images/pathivara-taplejung.webp",
+    title: "Pathivara Taplejung (resized WebP)",
+    author: "Hari gurung77",
+    license: "CC BY-SA 4.0",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Pathivara_Taplejung.jpg",
+  },
+  {
     file: "/images/og-default.jpg",
     title: "Social sharing image derived from Prithvi Highway at Ghansikuwa",
     author: "Anup Sadi (photograph); Majestic Rentals (composition)",

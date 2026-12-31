@@ -180,7 +180,7 @@ export default async function ServicePage({ params }: PageProps) {
               </div>
 
               {service.icon !== "helicopter" ? (
-                <Notice title="professionally-driven only" tone="light">
+                <Notice title="Professional driver included" tone="light">
                   Every Majestic Rentals vehicle is provided with a driver. We do
                   not offer self-drive rentals.
                 </Notice>

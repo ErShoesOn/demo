@@ -240,7 +240,7 @@ export default async function VehicleCategoryPage({ params }: PageProps) {
       <JsonLd
         data={[
           serviceSchema({
-            name: `${category.name} with professionally`,
+            name: `${category.name} with a professional driver`,
             description: category.seoDescription,
             path: `/fleet/${category.slug}`,
             serviceType: "professionally-driven vehicle rental",

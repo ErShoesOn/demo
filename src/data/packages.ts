@@ -21,9 +21,28 @@ export type TourPackage = {
 };
 
 /**
- * These outlines are planning frameworks, not fixed products. Do not add
- * prices or guaranteed inclusions until the owner confirms them.
+ * These outlines are planning frameworks, not fixed products. The transport
+ * base rate is confirmed at NPR 12,000 per day; each package's starting amount
+ * is calculated as duration (days) x this daily rate. Final quotations are
+ * confirmed in writing.
  */
+export const TOUR_PACKAGE_DAILY_RATE_NPR = 12_000;
+
+export function packageDays(duration: string): number {
+  const match = duration.match(/^(\d+)\s*days?/i);
+  return match ? Number(match[1]) : 1;
+}
+
+export function packageStartingPriceNpr(
+  tourPackage: Pick<TourPackage, "duration">,
+): number {
+  return packageDays(tourPackage.duration) * TOUR_PACKAGE_DAILY_RATE_NPR;
+}
+
+export function formatNpr(amount: number): string {
+  return `NPR ${amount.toLocaleString("en-US")}`;
+}
+
 export const tourPackages: TourPackage[] = [
   {
     slug: "kathmandu-valley-heritage",
@@ -100,7 +119,7 @@ export const tourPackages: TourPackage[] = [
     ],
     seoTitle: "Kathmandu Valley Heritage Tour Package",
     seoDescription:
-      "Request a private 3-day Kathmandu Valley heritage itinerary covering Durbar Square, Boudhanath, Patan and Bhaktapur with a professionally-driven vehicle.",
+      "Request a private 3-day Kathmandu Valley heritage itinerary covering Durbar Square, Boudhanath, Patan and Bhaktapur with a professional driver.",
   },
   {
     slug: "kathmandu-nagarkot-escape",

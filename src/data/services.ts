@@ -389,9 +389,9 @@ const coreServices: Service[] = [
           "Yes. We arrange both airport pickups and drop-offs. For departures, we agree a pickup time based on your flight and the traffic conditions expected that day.",
       },
     ],
-    seoTitle: "Kathmandu Airport Transfer & Pickup",
+    seoTitle: "Kathmandu Airport Pickup & Transfer",
     seoDescription:
-      "Request a private Kathmandu airport transfer with a professional driver. Arrival pickup and departure drop-off at Tribhuvan International Airport, coordinated around your flight.",
+      "Reliable 24/7 Tribhuvan Airport (TIA) private transfers to Kathmandu, Lalitpur & Bhaktapur hotels. Clean cars, flight coordination & written quotations.",
   },
   {
     slug: "corporate-transport",
@@ -399,7 +399,7 @@ const coreServices: Service[] = [
     navLabel: "Corporate Transport",
     icon: "corporate",
     summary:
-      "professionally-driven transport for meetings, client visits, conferences and multi-day business itineraries.",
+      "Private corporate transport with a professional driver for meetings, client visits, conferences and multi-day business itineraries.",
     intro:
       "Reliable movement is part of a productive business trip. We arrange private vehicles with drivers for single transfers, full-day assignments and multi-day corporate itineraries. Tell us the schedule and we will propose a practical plan.",
     image: "/images/fleet/toyota-prado-cutout.webp",
@@ -457,7 +457,7 @@ const coreServices: Service[] = [
     ],
     seoTitle: "Corporate Car Rental in Kathmandu",
     seoDescription:
-      "professionally-driven corporate transport in Kathmandu and across Nepal. Private vehicles for meetings, client visits, conferences and multi-day business itineraries.",
+      "Corporate car rental with a professional driver in Kathmandu and across Nepal. Private vehicles for meetings, client visits, conferences and multi-day business itineraries.",
   },
   {
     slug: "wedding-event-transport",
@@ -518,9 +518,9 @@ const coreServices: Service[] = [
           "Earlier is better, especially during peak wedding and festival periods. Send your date and schedule and we will confirm availability.",
       },
     ],
-    seoTitle: "Wedding Car Rental in Kathmandu",
+    seoTitle: "Luxury Wedding Car Rental Kathmandu",
     seoDescription:
-      "Request wedding and event transport in Kathmandu with a professional driver. Private vehicles for wedding parties, receptions, guest movement and special occasions.",
+      "Arrive in style with chauffeur-driven luxury SUVs and premium vehicles for weddings and VIP events in Kathmandu Valley. Decor on request.",
   },
   {
     slug: "intercity-travel",

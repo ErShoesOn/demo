@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
-import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -11,11 +10,11 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How Majestic Rentals handles inquiry information, technical logs, cookies and third-party services. This policy is pending legal review before publication.",
+    "How Majestic Rentals collects, uses and protects inquiry information, technical logs and cookies on this website.",
   path: "/privacy-policy",
 });
 
-const lastUpdated = "6 November 2026";
+const lastUpdated = "31 December 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -23,20 +22,17 @@ export default function PrivacyPolicyPage() {
       <PageHero
         eyebrow="Legal"
         title="Privacy Policy"
-        description="What information this website collects, why it is collected and how it is handled. This policy is a draft and is marked for legal review before the site is treated as launch-ready."
+        description="What information this website collects, why it is collected and how it is handled."
         crumbs={[{ label: "Privacy Policy" }]}
       />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <Notice title="Draft pending legal review">
-            This policy describes the website as currently built. It has not been
-            reviewed by a qualified legal adviser. The owner should have it
-            reviewed and update it before collecting inquiries in production.
-            Last updated: {lastUpdated}.
-          </Notice>
+          <p className="text-sm font-medium text-slate-500">
+            Last updated: {lastUpdated}
+          </p>
 
-          <div className="mt-10 space-y-10 text-base leading-8 text-slate-600">
+          <div className="mt-8 space-y-10 text-base leading-8 text-slate-600">
             <section>
               <h2 className="text-xl font-bold text-navy-950">
                 1. Who we are
@@ -48,16 +44,16 @@ export default function PrivacyPolicyPage() {
                 someone who sends an inquiry.
               </p>
               <p className="mt-3">
-                Our verified business address, registration details and direct
-                contact details are not yet published. Until they are confirmed,
-                the inquiry form is the intended contact route. See the{" "}
+                Our phone, email, WhatsApp and Kathmandu business location are
+                listed on the{" "}
                 <Link
                   href="/contact"
                   className="font-semibold text-navy-900 underline decoration-gold-400 decoration-2 underline-offset-4"
                 >
                   contact page
-                </Link>{" "}
-                for the current options.
+                </Link>
+                . You can reach us through the inquiry form or any of those
+                channels.
               </p>
             </section>
 
@@ -109,10 +105,10 @@ export default function PrivacyPolicyPage() {
                 record.
               </p>
               <p className="mt-3">
-                No analytics, advertising pixels or third-party tracking scripts
-                are configured on this website at the time of this draft. If
-                analytics are added later, this policy should be updated and any
-                consent requirement addressed before activation.
+                We do not use analytics, advertising pixels or third-party
+                tracking scripts on this website. If we add them later, we will
+                update this policy and address any consent requirement before
+                activation.
               </p>
             </section>
 
@@ -149,17 +145,16 @@ export default function PrivacyPolicyPage() {
                 5. How inquiry information is delivered
               </h2>
               <p className="mt-3">
-                The website validates the form on the server and sends the
-                inquiry to a delivery endpoint only when one has been configured
-                by the site owner. If no delivery endpoint is configured, the
-                form does not claim that the inquiry was sent. Instead, it shows
-                the details so you can copy them and contact us directly.
+                The website validates the form on the server before accepting an
+                inquiry. Where an inquiry delivery integration is configured,
+                the submitted details are sent to that service so our team can
+                respond. Otherwise, the form prepares a summary of your details
+                that you can send directly to us through WhatsApp or email.
+                Sending an inquiry is a request, not a confirmed booking.
               </p>
               <p className="mt-3">
-                The delivery endpoint may be a form service, an email automation
-                service or another secure integration chosen by the owner. Those
-                providers process the information on our behalf and have their
-                own privacy terms.
+                Any delivery service we use processes the information on our
+                behalf and has its own privacy terms.
               </p>
             </section>
 
@@ -194,11 +189,10 @@ export default function PrivacyPolicyPage() {
                 7. Retention
               </h2>
               <p className="mt-3">
-                Inquiry information should be kept only as long as needed to
-                respond, plan a journey, maintain necessary business records and
-                meet legal obligations. Retention periods are not yet formalised
-                in this draft. The owner should set and document them before
-                launch.
+                We keep inquiry information only as long as needed to respond,
+                plan a journey, maintain necessary business records and meet
+                legal obligations. Specific retention periods depend on the
+                purpose and applicable legal requirements.
               </p>
             </section>
 
@@ -207,12 +201,11 @@ export default function PrivacyPolicyPage() {
                 8. Cookies and similar technologies
               </h2>
               <p className="mt-3">
-                This website does not set advertising or analytics cookies at the
-                time of this draft. Hosting or security infrastructure may use
-                essential technical storage needed to serve the site and protect
-                it from abuse. If non-essential cookies are introduced later,
-                this policy and any required consent mechanism should be updated
-                first.
+                This website does not set advertising or analytics cookies.
+                Hosting or security infrastructure may use essential technical
+                storage needed to serve the site and protect it from abuse. If
+                non-essential cookies are introduced later, we will update this
+                policy and any required consent mechanism before activation.
               </p>
               <p className="mt-3">
                 Fonts are bundled with the website build rather than loaded from
@@ -283,8 +276,7 @@ export default function PrivacyPolicyPage() {
                 13. Changes to this policy
               </h2>
               <p className="mt-3">
-                This policy may be updated as the business details, delivery
-                method and legal requirements are confirmed. The last updated
+                This policy may be updated from time to time. The last updated
                 date at the top of the page will change when a substantive
                 revision is made.
               </p>
@@ -302,8 +294,8 @@ export default function PrivacyPolicyPage() {
                 >
                   contact page
                 </Link>{" "}
-                and mark it as a privacy request. Verified phone, email and
-                postal details will be added here once they have been confirmed.
+                and mark it as a privacy request. Our phone, email, WhatsApp and
+                business location are listed on the contact page.
               </p>
               <div className="mt-5">
                 <ButtonLink href="/contact" variant="secondary" size="md">

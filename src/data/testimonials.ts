@@ -15,7 +15,8 @@ export type Testimonial = {
  * public 5-star review copied verbatim from Majestic Rentals' official Google
  * Business Profile (https://share.google/JD1NWPVo8eccFhNhk). Review texts were
  * checked on 24 December 2026; profile review count was updated to 43 per owner
- * update (review texts for newly added reviews not yet provided/verified here).
+ * update. The newest review below was added on 31 December 2026 from an
+ * owner-provided screenshot of the Google Business Profile.
  */
 export const googleReviewsProfile = {
   rating: 5.0,
@@ -26,6 +27,15 @@ export const googleReviewsProfile = {
 const googleSource = googleReviewsProfile.url;
 
 export const testimonials: Testimonial[] = [
+  {
+    name: "Vishal Vishwakarma",
+    quote:
+      "Excellent car rental service with well-maintained vehicles, affordable and reasonable pricing, and professional service. Highly recommended for a smooth and hassle-free experience!",
+    date: "31 mins ago",
+    rating: 5,
+    source: "Google",
+    sourceUrl: googleSource,
+  },
   {
     // Displayed English translation of the original Nepali review (Google "Translated by Google").
     name: "Samir Pokhrel",

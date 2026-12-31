@@ -5,12 +5,10 @@ import { ButtonLink } from "@/components/button-link";
 import { CheckList } from "@/components/check-list";
 import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
-import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import {
   emailHref,
-  hasPublicContactDetails,
   phoneHref,
   serviceAreas,
   siteConfig,
@@ -289,16 +287,6 @@ export default function AboutPage() {
                   </div>
                 ) : null}
               </dl>
-
-              {!hasPublicContactDetails() ? (
-                <div className="mt-5">
-                  <Notice title="Still being verified">
-                    Registered address, company registration details and direct
-                    contact information will be published once they are
-                    confirmed. Until then, please use the inquiry form.
-                  </Notice>
-                </div>
-              ) : null}
 
               <ButtonLink
                 href="/contact"
