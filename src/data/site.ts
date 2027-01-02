@@ -45,9 +45,9 @@ export const siteConfig: SiteConfig = {
   name: "Majestic Rentals",
   legalName: "Majestic Rentals",
   url: "https://www.majesticrentals.com.np",
-  tagline: "Premium professionally-driven car rentals across Nepal",
+  tagline: "Nepal's EV car rental company — professionally driven",
   description:
-    "Majestic Rentals is a Kathmandu-based car rental company in Nepal offering professionally-driven cars, airport transfers, intercity travel and helicopter charter inquiries. Rated 5.0 on Google from 43 reviews. Send an inquiry for availability and a written quotation.",
+    "Majestic Rentals is a Kathmandu-based EV car rental company in Nepal offering professionally-driven electric vehicles, SUVs and 4WDs for airport transfers, intercity travel and helicopter charter inquiries. Rated 5.0 on Google from 43 reviews. Send an inquiry for availability and a written quotation.",
   locale: "en_NP",
   hub: "Kathmandu, Nepal",
   contact: {
@@ -122,7 +122,7 @@ export const serviceAreas = [
 ] as const;
 
 export const defaultWhatsAppMessage =
-  "Hello Majestic Rentals, I would like to inquire about a professionally-driven rental. My travel date, pickup point and destination are:";
+  "Hello Majestic Rentals, I would like to inquire about an EV/professionally-driven rental. My travel date, pickup point and destination are:";
 
 function normalisePhone(value: string) {
   return value.replace(/[^\d+]/g, "");

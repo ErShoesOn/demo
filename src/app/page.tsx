@@ -26,9 +26,9 @@ import { faqSchema, howToSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Car Rental in Nepal with Driver | Majestic Rentals Kathmandu",
+  title: "EV Car Rental in Nepal with Driver | Majestic Rentals Kathmandu",
   description:
-    "Book private cars, EVs, luxury SUVs & 4WDs with professional drivers in Kathmandu, Pokhara & Chitwan. 24/7 airport pickups. Get a fast quote today.",
+    "Book electric cars, EVs, SUVs & 4WDs with professional drivers in Kathmandu, Pokhara & Chitwan. Nepal's EV car rental company. 24/7 airport pickups. Get a fast quote today.",
   path: "/",
   absoluteTitle: true,
 });
@@ -86,12 +86,12 @@ export default function HomePage() {
               Majestic Rentals
             </p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-7xl">
-              Discover Nepal,
-              <span className="block text-[#FFB088]">Travel With Comfort.</span>
+              Nepal&apos;s EV Car Rental,
+              <span className="block text-[#FFB088]">Driven With Care.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-white/86 sm:text-lg">
-              Private chauffeur-driven car rentals, airport transfers,
-              helicopter charters, and custom trips across Nepal.
+              Private chauffeur-driven electric vehicles, SUVs &amp; 4WDs for
+              airport transfers, intercity travel and custom trips across Nepal.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
@@ -103,7 +103,7 @@ export default function HomePage() {
               </Link>
             </div>
             <p className="mt-6 text-sm font-medium text-white/75">
-              Car Rentals • Airport Transfers • Helicopter Services • Tour Packages
+              EV Rentals • Airport Transfers • SUV &amp; 4WD • Helicopter Services
             </p>
           </div>
         </div>
@@ -162,10 +162,11 @@ export default function HomePage() {
                   href="/car-rental-kathmandu"
                   className="font-semibold text-[#143A77] underline decoration-[#FC4F01] decoration-2 underline-offset-2 hover:text-[#cc3c00]"
                 >
-                  Majestic Rentals is a Kathmandu-based car rental company in Nepal
+                  Majestic Rentals is a Kathmandu-based EV car rental company in Nepal
                 </Link>{" "}
-                providing professionally-driven cars for airport transfers, city
-                travel and intercity journeys across the country.
+                providing professionally-driven electric vehicles, SUVs and 4WDs
+                for airport transfers, city travel and intercity journeys across
+                the country.
               </p>
               <ul className="mt-5 space-y-3">
                 {[
@@ -307,7 +308,7 @@ export default function HomePage() {
       </section>
 
       <RateTables className="border-y border-navy-100 bg-[#F5F9FF] py-16 sm:py-20">
-        <TripAtAGlance />
+        <TripAtAGlance showSampleTrips={false} />
       </RateTables>
 
       <GoogleReviewsSection />
@@ -375,7 +376,7 @@ export default function HomePage() {
       <JsonLd
         data={[
           howToSchema({
-            name: "How to arrange a professionally-driven car rental in Nepal",
+            name: "How to arrange a professionally-driven EV car rental in Nepal",
             description:
               "Send your travel details, receive a written quotation, and confirm your journey with Majestic Rentals.",
             steps: [

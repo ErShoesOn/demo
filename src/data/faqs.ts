@@ -8,9 +8,9 @@ export type FaqGroup = {
 
 const localSearchFaqs: Faq[] = [
   {
-    question: "Which is a reliable car rental company in Kathmandu and Nepal?",
+    question: "Which is a reliable EV car rental company in Kathmandu and Nepal?",
     answer:
-      "Majestic Rentals is a Kathmandu-based car rental company in Nepal providing professionally-driven cars, airport transfers and intercity travel. Our official Google Business Profile has a 5.0 rating from 43 reviews. Availability, vehicle category and a written quotation are confirmed on inquiry.",
+      "Majestic Rentals is a Kathmandu-based EV car rental company in Nepal providing professionally-driven electric vehicles, SUVs and 4WDs for airport transfers, city travel and intercity journeys. Our official Google Business Profile has a 5.0 rating from 43 reviews. Availability, vehicle category and a written quotation are confirmed on inquiry.",
   },
   {
     question: "Where in Nepal can I rent a car from Majestic Rentals?",

@@ -22,9 +22,9 @@ import {
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Car Rental in Kathmandu & Nepal with Driver",
+  title: "EV Car Rental in Kathmandu & Nepal with Driver",
   description:
-    "Hire a professionally-driven car in Kathmandu and across Nepal with Majestic Rentals. Airport transfers, city travel and intercity journeys with a written quotation. 5.0 on Google from 43 reviews.",
+    "Hire a professionally-driven EV, SUV or 4WD in Kathmandu and across Nepal with Majestic Rentals. Airport transfers, city travel and intercity journeys with published starting rates and a written quotation. 5.0 on Google from 43 reviews.",
   path: "/car-rental-kathmandu",
 });
 
@@ -32,9 +32,9 @@ const roadServices = services.filter((service) => service.icon !== "helicopter")
 
 const kathmanduFaqs = [
   {
-    question: "Which car rental company in Kathmandu and Nepal should I choose?",
+    question: "Which EV car rental company in Kathmandu and Nepal should I choose?",
     answer:
-      "Majestic Rentals is a Kathmandu-based car rental company in Nepal that provides professionally-driven cars, airport transfers and intercity travel. Our official Google Business Profile has a 5.0 rating from 43 verified reviews. We confirm availability, vehicle category and a written quotation before any booking.",
+      "Majestic Rentals is a Kathmandu-based EV car rental company in Nepal that provides professionally-driven electric vehicles, SUVs and 4WDs for airport transfers, city travel and intercity journeys. Our official Google Business Profile has a 5.0 rating from 43 verified reviews. We confirm availability, vehicle category and a written quotation before any booking.",
   },
   {
     question: "Do you offer self-drive car rental in Kathmandu?",
@@ -95,8 +95,8 @@ export default function CarRentalKathmanduPage() {
     <>
       <PageHero
         eyebrow="Kathmandu & Nepal"
-        title="Car Rental Company in Kathmandu & Nepal"
-        description="Professionally-driven airport transfers from NPR 2,500, valley day hires from NPR 5,500 and intercity road journeys across Nepal, with published starting rates and a 15-vehicle fleet."
+        title="EV Car Rental Company in Kathmandu & Nepal"
+        description="Professionally-driven electric vehicles, SUVs and 4WDs from NPR 2,500 for airport transfers, valley day hires from NPR 5,500 and intercity road journeys across Nepal, with published starting rates and a 15-vehicle fleet."
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Car Rental in Kathmandu" },
@@ -118,8 +118,8 @@ export default function CarRentalKathmanduPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
             eyebrow="Direct answer"
-            title="Private, professionally-driven car rental from our Kathmandu base"
-            description="We arrange a private vehicle and driver for travellers who want a clear plan and published starting rates. Pickups are available at Tribhuvan International Airport, hotels and addresses across Kathmandu Valley, and from Pokhara, Chitwan and Lumbini on request."
+            title="Private, professionally-driven EV car rental from our Kathmandu base"
+            description="We arrange a private EV, SUV or 4WD with a professional driver for travellers who want a clear plan and published starting rates. Pickups are available at Tribhuvan International Airport, hotels and addresses across Kathmandu Valley, and from Pokhara, Chitwan and Lumbini on request."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {quickFacts.map(({ icon: Icon, label, value, text }) => (
@@ -275,9 +275,9 @@ export default function CarRentalKathmanduPage() {
       <JsonLd
         data={[
           serviceSchema({
-            name: "Car Rental in Kathmandu and Nepal",
+            name: "EV Car Rental in Kathmandu and Nepal",
             description:
-              "Professionally-driven car rental from Kathmandu for airport transfers, city travel and intercity journeys across Nepal, confirmed with a written quotation.",
+              "Professionally-driven EV, SUV and 4WD rental from Kathmandu for airport transfers, city travel and intercity journeys across Nepal, confirmed with a written quotation.",
             path: "/car-rental-kathmandu",
           }),
           faqSchema(kathmanduFaqs),

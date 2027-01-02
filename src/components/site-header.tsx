@@ -66,7 +66,7 @@ export function SiteHeader() {
                   ? "/images/main-logo-light.png"
                   : "/images/main-logo.png"
               }
-              alt="Majestic Rentals — premium professionally-driven car rentals in Nepal"
+              alt="Majestic Rentals — EV car rental company in Nepal"
               width={1280}
               height={360}
               sizes="180px"

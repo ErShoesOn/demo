@@ -12,9 +12,9 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Verified Google Reviews | Kathmandu Car Rental Company",
+  title: "Verified Google Reviews | Kathmandu EV Car Rental Company",
   description:
-    "Read verified Google reviews of Majestic Rentals, a car rental company in Kathmandu, Nepal. We publish only genuine feedback and never invent names, quotes, ratings or dates.",
+    "Read verified Google reviews of Majestic Rentals, an EV car rental company in Kathmandu, Nepal. We publish only genuine feedback and never invent names, quotes, ratings or dates.",
   path: "/reviews",
 });
 

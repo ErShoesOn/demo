@@ -15,7 +15,7 @@ export function SiteFooter() {
             >
               <Image
                 src="/images/main-logo-light.png"
-                alt="Majestic Rentals — premium professionally-driven car rentals in Nepal"
+                alt="Majestic Rentals — EV car rental company in Nepal"
                 width={1280}
                 height={360}
                 sizes="180px"
@@ -23,9 +23,9 @@ export function SiteFooter() {
               />
             </Link>
             <p className="mt-5 text-sm leading-7 text-navy-100/75">
-              Majestic Rentals provides professionally driven car rental, airport
-              transfer, and private travel services across Nepal from its base in
-              Kathmandu.
+              Majestic Rentals is an EV car rental company providing professionally
+              driven electric vehicles, SUVs and 4WDs for airport transfers and
+              private travel across Nepal from its base in Kathmandu.
             </p>
           </div>
 
@@ -85,7 +85,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-navy-300 sm:flex-row sm:items-center sm:justify-center">
-          <p>© 2026 {siteConfig.name}. All rights reserved.</p>
+          <p>© 2027 {siteConfig.name}. All rights reserved.</p>
         </div>
       </div>
     </footer>

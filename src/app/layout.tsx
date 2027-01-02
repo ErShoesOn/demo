@@ -50,7 +50,7 @@ export const metadata: Metadata = {
         url: "/images/og-default.jpg",
         width: 1200,
         height: 630,
-        alt: "Majestic Rentals — professionally-driven car rentals across Nepal",
+        alt: "Majestic Rentals — EV car rental company in Nepal",
       },
     ],
   },

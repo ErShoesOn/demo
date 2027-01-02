@@ -19,7 +19,7 @@ export function GET() {
     "",
     "## Direct answer",
     "",
-    `${siteConfig.name} is a car rental company based in Kathmandu, Nepal. It provides professionally-driven cars for airport transfers, city travel, business transport and intercity journeys across Nepal, along with inquiry-led helicopter charters and tour packages. Self-drive rentals are not offered.`,
+    `${siteConfig.name} is an EV car rental company based in Kathmandu, Nepal. It provides professionally-driven electric vehicles, SUVs and 4WDs for airport transfers, city travel, business transport and intercity journeys across Nepal, along with inquiry-led helicopter charters and tour packages. Self-drive rentals are not offered.`,
     `Verified Google rating: ${googleReviewsProfile.rating.toFixed(1)} out of 5 from ${googleReviewsProfile.count} Google reviews ([Official Google Business Profile](${googleReviewsProfile.url})).`,
     "",
     "- Canonical URL: " + url,

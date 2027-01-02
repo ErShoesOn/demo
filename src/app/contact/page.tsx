@@ -18,9 +18,9 @@ function buildWhatsAppUrl(message: string): string {
 }
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Our Kathmandu Car Rental Team",
+  title: "Contact Our Kathmandu EV Car Rental Team",
   description:
-    "Contact Majestic Rentals, a car rental company in Kathmandu, Nepal, for professionally-driven cars, airport transfers and intercity travel. Share your trip details for a written quotation.",
+    "Contact Majestic Rentals, an EV car rental company in Kathmandu, Nepal, for professionally-driven electric vehicles, SUVs and 4WDs, airport transfers and intercity travel. Share your trip details for a written quotation.",
   path: "/contact",
 });
 

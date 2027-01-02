@@ -13,9 +13,9 @@ import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Car Rental FAQs in Kathmandu & Nepal",
+  title: "EV Car Rental FAQs in Kathmandu & Nepal",
   description:
-    "Answers about professionally-driven car rentals in Kathmandu and Nepal, vehicle categories, airport transfers, intercity travel, quotations, changes and cancellations.",
+    "Answers about professionally-driven EV car rentals in Kathmandu and Nepal, vehicle categories, airport transfers, intercity travel, quotations, changes and cancellations.",
   path: "/faqs",
 });
 

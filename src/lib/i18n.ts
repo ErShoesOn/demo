@@ -109,9 +109,9 @@ export type Translations = Record<TranslationKey, string>;
 
 const en: Translations = {
   "site.name": "Majestic Rentals",
-  "site.tagline": "Premium professionally-driven car rentals across Nepal",
+  "site.tagline": "Nepal's EV car rental company — professionally driven",
   "site.description":
-    "Majestic Rentals arranges premium professionally-driven car rentals, helicopter charter requests, airport transfers and private travel across Nepal. Based in Kathmandu, serving travellers nationwide. Send an inquiry for availability and a quotation.",
+    "Majestic Rentals is a Kathmandu-based EV car rental company arranging professionally-driven electric vehicles, SUVs and 4WDs, helicopter charter requests, airport transfers and private travel across Nepal. Send an inquiry for availability and a quotation.",
   "nav.home": "Home",
   "nav.about": "About",
   "nav.fleet": "Our Fleet",

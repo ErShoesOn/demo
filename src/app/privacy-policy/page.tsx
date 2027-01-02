@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy-policy",
 });
 
-const lastUpdated = "31 December 2026";
+const lastUpdated = "2 January 2027";
 
 export default function PrivacyPolicyPage() {
   return (
