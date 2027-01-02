@@ -66,7 +66,7 @@ export default function HomePage() {
       <section className="relative isolate bg-[#0f2344]">
         <div aria-hidden="true" className="absolute inset-0">
           <Image
-            src="/images/hero-section-v2.webp"
+            src="/images/hero-section-v3.webp"
             alt=""
             fill
             loading="eager"
