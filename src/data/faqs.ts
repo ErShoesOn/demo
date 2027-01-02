@@ -20,7 +20,7 @@ const localSearchFaqs: Faq[] = [
   {
     question: "How much does it cost to hire a car with a driver in Kathmandu?",
     answer:
-      "We do not publish road rental prices online because the cost depends on the vehicle category, route, duration, season and inclusions. Send your travel dates, pickup point and destination and we will confirm availability with a written quotation before anything is booked.",
+      "Starting rates in Nepali rupees are published on our homepage for airport transfers, valley hires and popular outstation routes. Your final written quotation depends on the vehicle category, exact pickup point, route, duration, season and inclusions such as fuel, driver allowance and waiting time. Send your travel dates and destination and we will confirm availability and the final price before anything is booked.",
   },
 ];
 

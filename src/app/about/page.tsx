@@ -95,10 +95,12 @@ export default function AboutPage() {
                   confirm a suitable vehicle with your quotation.
                 </p>
                 <p>
-                  The same principle applies to pricing and reviews. You receive
-                  a written quotation before anything is confirmed, and we
-                  publish customer feedback only when it can be verified and we
-                  have permission to share it.
+                  We publish indicative starting rates for common road services
+                  and routes, followed by a written quotation that confirms your
+                  final vehicle category, route, inclusions and price before
+                  anything is booked. Similarly, we publish customer feedback
+                  only when it can be verified and we have permission to share
+                  it.
                 </p>
               </div>
             </div>

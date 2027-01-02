@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { SectionHeading } from "@/components/section-heading";
 import {
   outstationRateColumns,
@@ -16,6 +17,7 @@ type RateTablesProps = {
   description?: string;
   extraNote?: string;
   className?: string;
+  children?: ReactNode;
 };
 
 function RateTable({
@@ -91,6 +93,7 @@ export function RateTables({
   description = "Indicative starting prices in Nepali rupees. Your written quotation confirms the exact vehicle, route and inclusions before you book.",
   extraNote,
   className = "bg-white py-16 sm:py-20",
+  children,
 }: RateTablesProps) {
   return (
     <section className={className}>
@@ -126,6 +129,7 @@ export function RateTables({
         <p className="mt-2 text-xs leading-6 text-slate-500">
           Vehicle category availability is confirmed on inquiry.
         </p>
+        {children}
       </div>
     </section>
   );

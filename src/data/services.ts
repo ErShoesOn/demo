@@ -131,7 +131,7 @@ const coreServices: Service[] = [
     goodToKnow: [
       "Helicopter charters depend on operator availability, weather and aviation requirements.",
       "Flight plans, landing points and timings are confirmed in writing before travel.",
-      "We do not publish charter prices or guarantee aircraft inventory on this website.",
+      "Indicative starting prices for our Gosaikunda and Muktinath helicopter tours are published online; custom charter pricing and aircraft inventory are confirmed in a written quotation.",
       "Baggage limits, weight restrictions and cancellation terms are shared with your quotation.",
     ],
     faqs: [

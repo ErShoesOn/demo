@@ -8,7 +8,9 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { Notice } from "@/components/notice";
 import { PageHero } from "@/components/page-hero";
+import { RateTables } from "@/components/rate-tables";
 import { SectionHeading } from "@/components/section-heading";
+import { TripAtAGlance } from "@/components/trip-at-a-glance";
 import { destinations } from "@/data/destinations";
 import { services } from "@/data/services";
 import { googleReviewsProfile } from "@/data/testimonials";
@@ -47,7 +49,7 @@ const kathmanduFaqs = [
   {
     question: "How much does car rental cost in Kathmandu and Nepal?",
     answer:
-      "Road rental prices are not published online because each quotation depends on the vehicle category, route, duration, season and inclusions such as fuel, driver allowance and waiting time. Send your travel details and we will confirm availability with a written quotation before anything is booked.",
+      "Starting rates in Nepali rupees are published on our homepage for airport transfers, half-day and full-day Kathmandu Valley hires and popular outstation routes. Your final quotation depends on the vehicle category, exact pickup point, route, duration, season and inclusions such as fuel, driver allowance and waiting time. Send your travel details and we will confirm availability with a written quotation before anything is booked.",
   },
   {
     question: "Which destinations in Nepal can I travel to with a driver?",
@@ -94,7 +96,7 @@ export default function CarRentalKathmanduPage() {
       <PageHero
         eyebrow="Kathmandu & Nepal"
         title="Car Rental Company in Kathmandu & Nepal"
-        description="Majestic Rentals is a Kathmandu-based car rental company providing professionally-driven cars for airport transfers, city travel and intercity journeys across Nepal. Every trip is confirmed with a written quotation."
+        description="Professionally-driven airport transfers from NPR 2,500, valley day hires from NPR 5,500 and intercity road journeys across Nepal, with published starting rates and a 15-vehicle fleet."
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Car Rental in Kathmandu" },
@@ -117,7 +119,7 @@ export default function CarRentalKathmanduPage() {
           <SectionHeading
             eyebrow="Direct answer"
             title="Private, professionally-driven car rental from our Kathmandu base"
-            description="We arrange a private vehicle and driver for travellers who want a clear plan, honest availability and a written quotation before confirming. Pickups can be arranged from Tribhuvan International Airport, hotels and addresses in Kathmandu, and from other cities on request."
+            description="We arrange a private vehicle and driver for travellers who want a clear plan and published starting rates. Pickups are available at Tribhuvan International Airport, hotels and addresses across Kathmandu Valley, and from Pokhara, Chitwan and Lumbini on request."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {quickFacts.map(({ icon: Icon, label, value, text }) => (
@@ -180,6 +182,10 @@ export default function CarRentalKathmanduPage() {
           </div>
         </div>
       </section>
+
+      <RateTables className="border-y border-navy-100 bg-[#F5F9FF] py-16 sm:py-20">
+        <TripAtAGlance />
+      </RateTables>
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">

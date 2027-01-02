@@ -65,7 +65,7 @@ export default function ServicesPage() {
               <SectionHeading
                 eyebrow="What to expect"
                 title="A clear arrangement, before the journey begins."
-                description="We do not publish a live price list because the right quote depends on the route, duration, vehicle and waiting time. Instead, we confirm the details that determine the cost."
+                description="We publish indicative starting rates for common road services and routes. Your final written quotation confirms the details that determine the cost, including vehicle category, route, duration and waiting time."
               />
               <div className="mt-7">
                 <CheckList

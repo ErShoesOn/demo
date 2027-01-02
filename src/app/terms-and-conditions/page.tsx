@@ -97,10 +97,11 @@ export default function TermsPage() {
                 charges should be stated where relevant.
               </p>
               <p className="mt-3">
-                We do not publish fixed prices on this website because the cost
-                depends on the vehicle, dates, duration, distance, waiting time
-                and route. A quotation is prepared for the requirements you
-                provide. Changes to the route, dates, passenger count, luggage or
+                Starting rates shown on this website are indicative only and
+                are not fixed prices. The final cost depends on the vehicle
+                category, dates, duration, distance, waiting time and route. A
+                written quotation is prepared for the requirements you provide.
+                Changes to the route, dates, passenger count, luggage or
                 duration may change the price.
               </p>
               <p className="mt-3">

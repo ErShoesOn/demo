@@ -18,6 +18,7 @@ import { JsonLd } from "@/components/json-ld";
 import { QuickInquiryCard } from "@/components/quick-inquiry-card";
 import { RateTables } from "@/components/rate-tables";
 import { SectionHeading } from "@/components/section-heading";
+import { TripAtAGlance } from "@/components/trip-at-a-glance";
 import { homepageFaqs } from "@/data/faqs";
 import { tourPackages } from "@/data/packages";
 import { vehicleCategories } from "@/data/vehicles";
@@ -141,7 +142,11 @@ export default function HomePage() {
               Tell Us About Your Trip
             </h2>
             <p className="mt-3 text-[15px] leading-7 text-slate-600">
-              Cars, helicopters or custom trips — choose what you are looking for, share your details, and send an enquiry. We’ll confirm availability and follow up with a written quotation.
+              Airport transfers from NPR 2,500, half-day Kathmandu Valley hire
+              from NPR 5,500 and Pokhara transfers from NPR 14,000 — all with a
+              professional driver and fuel. Pickups from Tribhuvan International
+              Airport and hotels across the Kathmandu Valley, with outstation
+              travel across Nepal on request.
             </p>
           </div>
 
@@ -164,10 +169,10 @@ export default function HomePage() {
               </p>
               <ul className="mt-5 space-y-3">
                 {[
-                  { title: "Written Quotations", text: "Know the route, vehicle and included terms upfront." },
-                  { title: "Kathmandu and Beyond", text: "Private intercity travel across Nepal on request." },
-                  { title: "Professional Drivers", text: "Every vehicle is arranged with a professional driver." },
-                  { title: "Verified Reviews Only", text: "We do not publish invented ratings or testimonials." },
+                  { title: "Published Starting Rates", text: "Airport, valley and outstation prices listed in NPR below." },
+                  { title: "15 Fleet Vehicles", text: "Compact EVs, electric SUVs and 4WDs; 10–14 seater vans on request." },
+                  { title: "24/7 Airport Pickups", text: "Tribhuvan International Airport and Kathmandu Valley hotels." },
+                  { title: "Real Road Distances", text: "Pokhara approx. 200 km (6–8 hrs); Chitwan approx. 150 km (5–7 hrs)." },
                 ].map(({ title, text }) => (
                   <li key={title} className="flex items-start gap-3 rounded-[10px] border border-[#dbe8f4] bg-white px-4 py-3 shadow-[0_6px_18px_-12px_rgba(20,58,119,0.35)]">
                     <span aria-hidden="true" className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0e7a49] text-[13px] font-bold leading-none text-white shadow-[0_5px_12px_rgba(14,122,73,0.24)]">✓</span>
@@ -301,7 +306,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <RateTables className="border-y border-navy-100 bg-[#F5F9FF] py-16 sm:py-20" />
+      <RateTables className="border-y border-navy-100 bg-[#F5F9FF] py-16 sm:py-20">
+        <TripAtAGlance />
+      </RateTables>
 
       <GoogleReviewsSection />
 

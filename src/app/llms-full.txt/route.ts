@@ -99,7 +99,7 @@ export function GET() {
     "## Important policies",
     "",
     "- All road vehicles are provided with a professional driver; self-drive rentals are not offered.",
-    "- Road rental prices are not published online; availability and a written quotation are provided on inquiry.",
+    "- Indicative road rental starting rates are published on the homepage and route pages; vehicle category availability and the final written quotation are confirmed on inquiry.",
     "- Sending an inquiry or WhatsApp message does not create a confirmed booking or reserve a vehicle or helicopter.",
     "- Helicopter flights are arranged through operators and depend on weather, air traffic, weight limits and aviation requirements; flights may be delayed, adjusted or cancelled for safety.",
     "- EV rentals are not offered as a separate service; electric vehicles are included in the fleet list above.",
